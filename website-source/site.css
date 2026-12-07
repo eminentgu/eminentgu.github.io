@@ -24,7 +24,7 @@
 .portfolio-header .portfolio-shell { min-height: 3.75rem; }
 .portfolio-brand { font-weight: 600; letter-spacing: -.055em; }
 .site-nav,.web-nav { display: flex; align-items: center; gap: 1.25rem; }
-.portfolio-brand { margin-right: auto; }
+.portfolio-brand { margin-right: auto; white-space: nowrap; flex-shrink: 0; }
 .site-nav nav { display: flex; align-items: center; gap: 1.2rem; }
 .site-nav nav a,.language-switch,.menu-toggle,.web-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gray); font-size: .88rem; }
 .site-nav nav a[aria-current],.site-nav a:hover,.language-switch:hover { color: var(--accent); }
@@ -33,6 +33,7 @@
 .folio,.byline,.result-line,.conference-print figcaption { font-size: .82rem; color: var(--gray); }
 .identity { min-height: min(52rem, calc(100svh - 3.75rem)); display: grid; grid-template-columns: 1fr .92fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 7rem); }
 .identity h1 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15em; margin: .17em 0 .21em; font-size: clamp(4rem, 7.6vw, 7.8rem); line-height: 1.06; letter-spacing: -.065em; }
+.identity h1 > * { white-space: nowrap; }
 .identity h1 span { font: 400 .26em serif; letter-spacing: .07em; }
 .roles { font-size: clamp(1rem, 1.38vw, 1.2rem); font-weight: 600; letter-spacing: -.022em; }
 .intro,.map-copy>p:last-child,.branch-lead { text-wrap: pretty; }

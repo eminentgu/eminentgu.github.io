@@ -8,7 +8,7 @@ export const Hero: React.FC = () => {
   <section className="identity wrap" id="hero" tabIndex={-1} aria-labelledby="name">
     <div className="identity-copy">
       <p className="folio">{t("Personal homepage ", "个人主页 ")}<span>/</span>{t(" Hong Kong", " 香港")}</p>
-      <h1 id="name">{t("Xiang Gu","顾翔")}<span>{t("顧翔","Xiang Gu")}</span></h1>
+      <h1 id="name"><strong>{t("Xiang Gu","顾翔")}</strong><span>{t("顧翔","Xiang Gu")}</span></h1>
       <p className="roles">{t("MSc student at The University of Hong Kong", "香港大学数据科学硕士在读")}<br />{t("AI Research Intern at Amber Group", "Amber Group AI 研究实习生")}</p>
       <p className="intro">{t("I study how agents learn skills they can use with a new partner, in software and in the physical world.", "我研究智能体如何习得技能，以及换一位协作者或进入真实环境后，这些技能能否继续发挥作用。")}</p>
       <div className="profile-dossier">
