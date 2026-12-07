@@ -1,4 +1,4 @@
-import { SegmentedControl } from 'glisse';
+import { GallerySwitch } from './components/GallerySwitch';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { slidesHref } from './slides';
 
@@ -43,7 +43,7 @@ const languages = [
 ];
 export function LanguageSwitch() {
   const { lang, change } = useLocale();
-  return <SegmentedControl className="language-switch" size="md" items={languages} value={lang}
+  return <GallerySwitch className="language-switch" items={languages} value={lang}
     onValueChange={value => { if (value === 'en' || value === 'zh') change(value); }}
     aria-label={lang === 'zh' ? '显示语言' : 'Display language'} />;
 }

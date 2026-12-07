@@ -52,6 +52,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   });
   const current = matches.find(e => e.id === selected) || matches[0];
 
+  const cover = current?.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current?.image || current?.thumbnail;
   const at = matches.indexOf(current);
   const previous = matches[(at - 1 + matches.length) % matches.length];
   const next = matches[(at + 1) % matches.length];
@@ -125,16 +126,30 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   if (dx < 0) select(next.id, 1); else select(previous.id, -1);
                 }
               }}>
-              <Glass variant="regular" tint="#ffffff" className="reader-glass" aria-hidden="true" />
-              <div className="record-credit"><WorkMark entry={current} />
-                <p className="byline">{current.meta} <span> / </span> {current.role}</p></div>
-              <h3 id={current.id}>{current.title}</h3>
-              {current.id === 'work-amber' && <AmberCase />}
-              <div className={"record-body" + (current.image && current.id !== 'work-amber' ? " illustrated" : "")}>
-              {current.image && current.id !== 'work-amber' && <a className="record-figure" href={current.image} aria-label={t('Open full-size figure for ','查看大图：') + current.title}><img src={current.image} alt={current.alt} loading="lazy" /></a>}
-              <div><dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-              {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
-              </div></div>
+              <Glass variant="regular" className="reader-glass">
+                <div className="record-cover">
+                  {cover && <img data-glisse-backdrop="" className="record-cover-image" src={cover} alt="" loading="lazy" />}
+                  <Glass variant="regular" className="record-titlebar">
+                    <div className="record-credit">
+                      <WorkMark entry={current} />
+                      <p className="byline">{current.meta} <span> / </span> {current.role}</p>
+                    </div>
+                    <h3 id={current.id}>{current.title}</h3>
+                  </Glass>
+                </div>
+                <div className="record-content">
+                  {current.id === 'work-amber' && <AmberCase />}
+                  <div className={"record-body" + (current.image && current.id !== 'work-amber' ? " illustrated" : "")}>
+                    {current.image && current.id !== 'work-amber' && <a className="record-figure" href={current.image} aria-label={t('Open full-size figure for ','查看大图：') + current.title}>
+                      <img data-glisse-backdrop="" src={current.image} alt={current.alt} loading="lazy" />
+                    </a>}
+                    <div>
+                      <dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+                      {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
+                    </div>
+                  </div>
+                </div>
+              </Glass>
             </article>
             </div></div>
           </div> : <div className="no-matches"><p>{t('No matches for “' + query + '”.','没有找到与「' + query + '」匹配的记录。')}</p><button type="button" onClick={() => setQuery('')}>{t("Clear search","清空搜索")}</button></div>}
