@@ -1,17 +1,9 @@
-
-import React from 'react';
-
-interface FooterProps {
-  name: string;
-}
-
-export const Footer: React.FC<FooterProps> = ({ name }) => {
-  const currentYear = new Date().getFullYear();
+export function Footer({ name }: { name: string }) {
   return (
-    <footer className="portfolio-footer portfolio-shell">
-      <p className="text-sm text-slate-500">
-        &copy; {currentYear} {name}. All rights reserved.
-      </p>
+    <footer className="portfolio-footer wrap" id="contact">
+      <div><p className="folio">Contact</p><p>Open to PhD and research engineering opportunities in Hong Kong for 2027.</p></div>
+      <a className="text-link" href="mailto:XiangGu2003@icloud.com">XiangGu2003@icloud.com ↗</a>
+      <small>© {new Date().getFullYear()} {name}</small>
     </footer>
   );
-};
+}
