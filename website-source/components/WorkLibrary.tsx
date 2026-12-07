@@ -1,3 +1,4 @@
+import { WorkCards } from './WorkCards';
 import { useEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
 
@@ -70,22 +71,18 @@ export function WorkLibrary() {
         <div id="work-results" role="tabpanel" aria-labelledby={tabs[tab].id}>
           <p className="result-line" role="status">{query.trim() ? matches.length + ' matching records' : tab === 0 ? '5 peer-reviewed papers · 2 preprints · 2 submitted manuscripts' : '4 internships · 2 projects'}</p>
           {current ? <div className="catalog">
-            <div className="catalog-index" aria-label="Matching records">
-              {matches.map(e => <button type="button" key={e.id} className="index-card" aria-pressed={e.id === current.id} aria-controls="record-detail"
-                onClick={() => {
-                  setSelected(e.id);
-                  window.history.replaceState(null, '', '#' + e.id);
-                }}>
-                  {(e.thumbnail || e.image) && <img src={e.thumbnail || e.image} alt="" loading="lazy" />}
-                  <span><small>{e.meta}</small><strong>{e.title.split(' · ')[0]}</strong><span className="record-subtitle">{e.title.split(' · ')[1]}</span></span>
-                </button>)}
-            </div>
-            <article className="record-detail" id="record-detail" aria-labelledby={current.id}>
+            <WorkCards entries={matches} active={current.id} select={id => {
+              setSelected(id);
+              window.history.replaceState(null, '', '#' + id);
+            }} />
+            <article key={current.id} className="record-detail" id="record-detail" aria-labelledby={current.id}>
               <p className="byline">{current.meta} <span> / </span> {current.role}</p>
               <h3 id={current.id}>{current.title}</h3>
+              <div className={"record-body" + (current.image ? " illustrated" : "")}>
               {current.image && <a className="record-figure" href={current.image} aria-label={'Open full-size figure for ' + current.title}><img src={current.image} alt={current.alt} loading="lazy" /></a>}
-              <dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+              <div><dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
               {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
+              </div></div>
             </article>
           </div> : <div className="no-matches"><p>No matches for “{query}”.</p><button type="button" onClick={() => setQuery('')}>Clear search</button></div>}
         </div>
