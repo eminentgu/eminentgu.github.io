@@ -1,3 +1,4 @@
+import { Button } from 'glisse';
 import { Fragment, useEffect, useState } from 'react';
 import { academic, experience } from '../workEntries';
 import { chineseWork } from '../workZh';
@@ -36,8 +37,8 @@ export function ResearchTree() {
           <h3>{t(q.title,q.zh)}</h3>
           <div className="path-works">{q.ids.map(id => {
             const name = localized(id).title.split(' · ')[0];
-            return <button type="button" key={id} aria-pressed={id === selected} aria-controls="research-preview"
-              onClick={() => setSelected(id)}>{id === 'pub-aaai2026' ? 'AAAI · MRPD' : name}</button>;
+            return <Button type="button" size="md" variant={id === selected ? 'filled' : 'glass'} key={id} aria-pressed={id === selected} aria-controls="research-preview"
+              onClick={() => setSelected(id)}>{id === 'pub-aaai2026' ? 'AAAI · MRPD' : name}</Button>;
           })}</div>
         </section>
         {active && <article id="research-preview" className="research-preview" aria-live="polite">

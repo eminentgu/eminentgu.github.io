@@ -1,3 +1,4 @@
+import { SegmentedControl } from 'glisse';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { slidesHref } from './slides';
 
@@ -36,8 +37,13 @@ export function useLocale() {
   return { lang, change, t: (en: string, zh: string) => lang === 'zh' ? zh : en,
     slidePath: lang === 'zh' ? slidesHref.replace('index.html','zh.html') : slidesHref };
 }
+const languages = [
+  { value: 'en', label: <abbr lang="en" title="English">EN</abbr> },
+  { value: 'zh', label: <span lang="zh-CN">中文</span> },
+];
 export function LanguageSwitch() {
   const { lang, change } = useLocale();
-  return <button className="language-switch" type="button" lang={lang === 'zh' ? 'en' : 'zh-CN'}
-    onClick={() => change(lang === 'zh' ? 'en' : 'zh')}>{lang === 'zh' ? 'English' : '中文'}</button>;
+  return <SegmentedControl className="language-switch" size="md" items={languages} value={lang}
+    onValueChange={value => { if (value === 'en' || value === 'zh') change(value); }}
+    aria-label={lang === 'zh' ? '显示语言' : 'Display language'} />;
 }

@@ -110,10 +110,10 @@ export function DarkSide({ onBack }: DarkSideProps) {
             <p>{t(project.sector[0],project.sector[1])}</p><h2 lang="en">{project.name}</h2>
           </div>
           <ProjectLoupe key={project.imageUrl} src={project.imageUrl} />
-          <div className="scene-controls">
-            <SegmentedControl items={choices} size="lg" value={project.name} onValueChange={setSelected}
-              aria-label={t('Choose an investment','选择投资项目')} />
-          </div>
+        </div>
+        <div className="scene-controls">
+          <SegmentedControl items={choices} size="lg" value={project.name} onValueChange={setSelected}
+            aria-label={t('Choose an investment','选择投资项目')} />
         </div>
         <div className="project-notes" key={selected}>
           <div><p>{t('Investment stage','参与轮次')}</p><h3>{t(project.round,project.roundZh)}</h3></div>

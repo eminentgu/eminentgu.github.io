@@ -1,4 +1,4 @@
-import { Glass } from 'glisse';
+import { Button, Glass, Slider } from 'glisse';
 import { animate } from 'motion/mini';
 import { AmberCase } from './AmberCase';
 import { NeighborCard, WorkCards, WorkMark } from './WorkCards';
@@ -92,22 +92,26 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
             <WorkCards detailId={detailId} entries={matches} active={current.id} select={select} />
             <div className="card-deck" role="region" aria-label={title} tabIndex={0}
               onKeyDown={event => {
+                if (event.defaultPrevented || (event.target as Element).closest('input,[role="radiogroup"]')) return;
                 if (matches.length < 2 || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
                 event.preventDefault();
                 if (event.key === 'ArrowRight') select(next.id, 1); else select(previous.id, -1);
               }}>
-            <Glass variant="regular" className="deck-tools" role="group" aria-label={t("Record navigation","切换条目")}>
-              <button type="button" disabled={matches.length < 2} onClick={() => select(previous.id, -1)} aria-label={t("Previous record","上一项")}>←</button>
+            <div className="deck-tools" role="group" aria-label={t("Record navigation","切换条目")}>
+              <Button type="button" size="md" disabled={matches.length < 2} onClick={() => select(previous.id, -1)} aria-label={t("Previous record","上一项")}>←</Button>
+              {matches.length > 1 && <Slider min={1} max={matches.length} step={1} value={at + 1}
+                aria-label={papers ? t('Select a publication','选择论文') : t('Select a work record','选择工作经历')}
+                aria-valuetext={current.title} onValueChange={position => select(matches[position - 1].id)} />}
               <span role="status" aria-label={t("Record position","当前位置")}>{String(at + 1).padStart(2, '0')} / {String(matches.length).padStart(2, '0')}</span>
-              <button type="button" disabled={matches.length < 2} onClick={() => select(next.id, 1)} aria-label={t("Next record","下一项")}>→</button>
-            </Glass>
+              <Button type="button" size="md" disabled={matches.length < 2} onClick={() => select(next.id, 1)} aria-label={t("Next record","下一项")}>→</Button>
+            </div>
             <div className="deck-stage" data-single={matches.length === 1}>
               {matches.length > 2 && <NeighborCard entry={previous} side="previous" choose={() => select(previous.id, -1)} />}
               {matches.length > 1 && <NeighborCard entry={next} side="next" choose={() => select(next.id, 1)} />}
             <article key={current.id} ref={detail} className="record-detail" data-entry={current.id} id={detailId} aria-labelledby={current.id}
               onTouchStart={event => {
                 const point = event.touches[0];
-                touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button')
+                touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button,[role="radiogroup"]')
                   ? { x: point.clientX, y: point.clientY } : null;
               }}
               onTouchCancel={() => { touch.current = null; }}
@@ -121,6 +125,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   if (dx < 0) select(next.id, 1); else select(previous.id, -1);
                 }
               }}>
+              <Glass variant="regular" tint="#ffffff" className="reader-glass" aria-hidden="true" />
               <div className="record-credit"><WorkMark entry={current} />
                 <p className="byline">{current.meta} <span> / </span> {current.role}</p></div>
               <h3 id={current.id}>{current.title}</h3>
