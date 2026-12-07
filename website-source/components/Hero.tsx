@@ -20,7 +20,7 @@ export const Hero: React.FC = () => {
       <GitHubActivity />
       </div>
 
-      <div className="actions"><a className="solid-link" href="#portfolio-work">{t("Browse my work ", "浏览我的工作 ")}<span aria-hidden="true">↓</span></a><a className="text-link" href={slidesHref}>{t("Portfolio slides ↗", "学术作品集 ↗")}</a></div>
+      <div className="actions"><a className="solid-link" href="#publications">{t("Publications", "科研成果")}</a><a className="experience-link" href="#experience">{t("Work experience", "工作经历")}</a><a className="text-link" href={slidesHref}>{t("Portfolio slides ↗", "学术作品集 ↗")}</a></div>
       <div className="social"><a href="/documents/xianggu_resume.pdf">{t("Résumé (PDF)", "英文简历（PDF）")}</a><a href="mailto:XiangGu2003@icloud.com">{t("Email", "邮箱")}</a><a href="https://hk.linkedin.com/in/xianggu2003">LinkedIn</a><a href="https://x.com/eminentgu">X</a></div>
     </div>
     <figure className="conference-print" id="notes">

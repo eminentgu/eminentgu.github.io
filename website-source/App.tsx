@@ -8,9 +8,10 @@ import { DarkSide } from './components/DarkSide';
 import { useLocale } from './locale';
 
 const navLinks = [
-  { href: '#hero', label: 'Profile' },
-  { href: '#portfolio-work', label: 'Selected work' },
-  { href: '#research', label: 'PhD proposal' },
+  { href: '#hero', label: 'Profile', zh: '个人简介' },
+  { href: '#publications', label: 'Publications', zh: '科研成果' },
+  { href: '#experience', label: 'Experience', zh: '工作经历' },
+  { href: '#research', label: 'PhD proposal', zh: '博士课题' },
 ];
 
 // Previously shared bookmarks that now live in the full research showcase.
@@ -60,10 +61,11 @@ export default function App() {
   return (
     <div className="portfolio">
       <a className="skip" href="#hero">{t("Skip to profile","跳到个人介绍")}</a>
-      <Header name={t("Xiang Gu","顾翔")} navLinks={navLinks.map((link,i) => ({ ...link,label:t(link.label,["个人简介","代表工作","博士课题"][i]) }))} activeSection={activeSection} slidesHref={slidesHref} />
+      <Header name={t("Xiang Gu","顾翔")} navLinks={navLinks.map(link => ({ ...link, label:t(link.label,link.zh) }))} activeSection={activeSection} slidesHref={slidesHref} />
       <main>
         <Hero />
-        <WorkLibrary />
+        <WorkLibrary section="publications" />
+        <WorkLibrary section="experience" />
         <ResearchMap />
       </main>
       <Footer name={t("Xiang Gu","顾翔")} />
