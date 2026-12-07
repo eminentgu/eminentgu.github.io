@@ -140,7 +140,7 @@
 .deck-tools button:hover:enabled { background: #e8ebef; }
 .deck-tools button:disabled { opacity: .28; }
 .deck-tools span,.byline { font: .72rem/1.5 ui-monospace,monospace; color: var(--gray); }
-.deck-stage { --gutter: clamp(3.8rem,7.5vw,7.6rem); isolation: isolate; position: relative; display: grid; padding: .85rem var(--gutter) 1.6rem; overflow: clip; }
+.deck-stage { --gutter: clamp(3.8rem,7.5vw,7.6rem); isolation: isolate; position: relative; display: grid; grid-template-columns: minmax(0,1fr); padding: .85rem var(--gutter) 1.6rem; overflow: clip; }
 .record-detail { z-index: 1; min-width: 0; position: relative; border: 1px solid #d5d5d8; border-radius: .85rem; padding: clamp(1.25rem,3vw,2.6rem); background: #fff; box-shadow: 0 12px 28px -19px #30303940; touch-action: pan-y pinch-zoom; }
 .record-credit { display: flex; gap: .65rem; align-items: center; }
 .neighbor { position: absolute; top: 2.1rem; width: max(34%,11rem); height: calc(100% - 5.5rem); border-radius: .75rem; overflow: hidden; text-align: left; background: #f0f0f2; color: #55555b; border: 1px solid #d4d4d8; transition: transform .22s,background .22s; }
@@ -203,7 +203,7 @@
 .record-detail[data-entry="work-amber"] dd { margin-top: .3rem; font-size: .91rem; }
 
 @media (max-width: 760px) {
-  .amber-case,.record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: 1fr; }
+  .amber-case,.record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: minmax(0,1fr); }
   .amber-identity { display: grid; grid-template-columns: 36% minmax(0,1fr); align-items: stretch; }
   .amber-identity img { width: 82%; max-width: 6rem; margin: auto; }
   .amber-metrics { gap: .15rem; }
