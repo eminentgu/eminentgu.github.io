@@ -1,4 +1,3 @@
-import { GlassPanel } from './GlassPanel';
 import { GallerySwitch } from './GallerySwitch';
 import { useState } from 'react';
 import { useLocale } from '../locale';
@@ -31,17 +30,11 @@ export function AmberCase() {
   const systems = lang === 'zh' ? chinese : english;
   const [index, setIndex] = useState(0);
   const system = systems[index];
-  return <GlassPanel className="amber-case">
-    <div className="amber-banner">
-      <img className="amber-art" data-glisse-backdrop="" src="/media/ambr-agents.webp" alt="" loading="lazy" />
-      <GlassPanel variant="clear" className="amber-titlebar">
-        <img className="amber-brand" src="/media/ambr-logo.svg" width="123" height="40" alt="AMBR" />
-        <GallerySwitch className="amber-switch" aria-label={t("Explore Amber systems","浏览 Amber 系统")}
-          aria-controls="amber-diagram" items={systems.map((s, i) => ({ value: String(i), label: s.name }))}
-          value={String(index)} onValueChange={value => setIndex(Number(value))} />
-      </GlassPanel>
-    </div>
-    <div id="amber-diagram" key={system.name} className="amber-system amber-diagram" aria-live="polite">
+  return <section className="amber-case" aria-label={t('Amber Group systems', 'Amber Group 系统')}>
+    <GallerySwitch className="amber-switch" aria-label={t('Explore Amber systems', '浏览 Amber 系统')}
+      aria-controls="amber-diagram" items={systems.map((item, i) => ({ value: String(i), label: item.name }))}
+      value={String(index)} onValueChange={value => setIndex(Number(value))} />
+    <div id="amber-diagram" className="amber-system amber-diagram" aria-live="polite">
       <div className="amber-summary">
         <h4>{system.title}</h4>
         <div className="amber-metrics"><strong>{system.metric}</strong><span>{system.context}</span><small>{system.evidence}</small></div>
@@ -52,5 +45,5 @@ export function AmberCase() {
         <span>{t("Read the architecture slide ↗","查看架构原页 ↗")}</span>
       </a> : <ol>{system.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol>}
     </div>
-  </GlassPanel>;
+  </section>;
 }

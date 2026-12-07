@@ -2,7 +2,6 @@ import { GlassPanel } from './GlassPanel';
 import { useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { ProjectLoupe } from './ProjectLoupe';
-import { Glass } from 'glisse';
 import { LanguageSwitch, useLocale } from '../locale';
 
 interface DarkSideProps {
@@ -105,18 +104,18 @@ export function DarkSide({ onBack }: DarkSideProps) {
           '我的投资从链上应用延伸到分布式 AI、机器人与商业航天。')}</p>
       </div>
       <section className="web-gallery" aria-label={t('Investment portfolio','投资项目')}>
-        <GlassPanel className="gallery-card">
+        <GlassPanel variant="clear" className="gallery-card">
           <div className="project-scene">
             <img key={project.name} data-glisse-backdrop="" className="project-image" src={project.imageUrl}
               alt={t(project.alt[0],project.alt[1])} fetchPriority="high" />
-            <Glass variant="regular" className="project-title" aria-live="polite" aria-atomic="true">
-              <p>{t(project.sector[0],project.sector[1])}</p><h2 lang="en">{project.name}</h2>
-            </Glass>
             <ProjectLoupe key={project.imageUrl} src={project.imageUrl} />
           </div>
           <div className="scene-controls">
             <GallerySwitch items={choices} value={project.name} onValueChange={setSelected}
               aria-label={t('Choose an investment','选择投资项目')} />
+          </div>
+          <div className="project-title" aria-live="polite" aria-atomic="true">
+              <p>{t(project.sector[0],project.sector[1])}</p><h2 lang="en">{project.name}</h2>
           </div>
           <div className="project-notes" key={selected}>
             <div><p>{t('Investment stage','参与轮次')}</p><h3>{t(project.round,project.roundZh)}</h3></div>

@@ -1,8 +1,9 @@
 import { GlassPanel } from './GlassPanel';
-import { Button, Glass, Slider } from 'glisse';
+import { Button, Glass } from 'glisse';
+import { GallerySwitch } from './GallerySwitch';
 import { animate } from 'motion/mini';
 import { AmberCase } from './AmberCase';
-import { NeighborCard, WorkCards, WorkMark } from './WorkCards';
+import { NeighborCard, WorkMark } from './WorkCards';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
 
@@ -29,6 +30,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const direction = useRef(1);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const library = useRef<HTMLElement>(null);
+  const selector = useRef<HTMLDivElement>(null);
 
 
   useEffect(() => {
@@ -53,7 +55,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   });
   const current = matches.find(e => e.id === selected) || matches[0];
 
-  const cover = current?.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current?.image || current?.thumbnail;
+  const cover = current?.id === 'work-amber' ? undefined
+    : current?.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current?.image || current?.thumbnail;
   const at = matches.indexOf(current);
   const previous = matches[(at - 1 + matches.length) % matches.length];
   const next = matches[(at + 1) % matches.length];
@@ -62,6 +65,16 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
     setSelected(id);
     window.history.replaceState(null, '', '#' + id);
   }
+
+  useLayoutEffect(() => {
+    const rail = selector.current;
+    const item = rail?.querySelector('[role="radio"][data-selected]');
+    if (!rail || !item) return;
+    const { left, right } = item.getBoundingClientRect();
+    const bounds = rail.getBoundingClientRect();
+    if (left < bounds.left) rail.scrollLeft += left - bounds.left;
+    if (right > bounds.right) rail.scrollLeft += right - bounds.right;
+  }, [current?.id, query, lang]);
 
   useLayoutEffect(() => {
     const panel = detail.current;
@@ -91,7 +104,11 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
         <div>
           <p className="result-line" role="status">{query.trim() ? t(matches.length + ' matching records', '找到 ' + matches.length + ' 项') : papers ? t('5 peer-reviewed papers · 2 preprints · 2 submitted manuscripts','5 篇同行评审论文 · 2 篇预印本 · 2 篇已投稿') : t('4 internships · 2 projects','4 段实习 · 2 个项目')}</p>
           {current ? <div className="catalog">
-            <WorkCards detailId={detailId} entries={matches} active={current.id} select={select} />
+            <div className="record-selector" ref={selector}>
+              <GallerySwitch className="record-switch" aria-label={title} aria-controls={detailId}
+                items={matches.map(entry => ({ value: entry.id, label: entry.title.split(' · ')[0] }))}
+                value={current.id} onValueChange={id => select(id)} />
+            </div>
             <div className="card-deck" role="region" aria-label={title} tabIndex={0}
               onKeyDown={event => {
                 if (event.defaultPrevented || (event.target as Element).closest('input,[role="radiogroup"]')) return;
@@ -101,9 +118,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               }}>
             <div className="deck-tools" role="group" aria-label={t("Record navigation","切换条目")}>
               <Button type="button" size="md" disabled={matches.length < 2} onClick={() => select(previous.id, -1)} aria-label={t("Previous record","上一项")}>←</Button>
-              {matches.length > 1 && <Slider min={1} max={matches.length} step={1} value={at + 1}
-                aria-label={papers ? t('Select a publication','选择论文') : t('Select a work record','选择工作经历')}
-                aria-valuetext={current.title} onValueChange={position => select(matches[position - 1].id)} />}
               <span role="status" aria-label={t("Record position","当前位置")}>{String(at + 1).padStart(2, '0')} / {String(matches.length).padStart(2, '0')}</span>
               <Button type="button" size="md" disabled={matches.length < 2} onClick={() => select(next.id, 1)} aria-label={t("Next record","下一项")}>→</Button>
             </div>
@@ -116,8 +130,24 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button,[role="radiogroup"]')
                   ? { x: point.clientX, y: point.clientY } : null;
               }}
-              onTouchCancel={() => { touch.current = null; }}
+              onTouchMove={event => {
+                const start = touch.current;
+                if (!start || event.touches.length !== 1 || matches.length < 2) {
+                  event.currentTarget.style.removeProperty('--card-drag');
+                  return;
+                }
+                const point = event.touches[0];
+                const dx = point.clientX - start.x;
+                if (Math.abs(dx) > 8 && Math.abs(dx) > 1.6 * Math.abs(point.clientY - start.y)) {
+                  event.currentTarget.style.setProperty('--card-drag', Math.max(-36, Math.min(36, dx * .4)) + 'px');
+                }
+              }}
+              onTouchCancel={event => {
+                touch.current = null;
+                event.currentTarget.style.removeProperty('--card-drag');
+              }}
               onTouchEnd={event => {
+                event.currentTarget.style.removeProperty('--card-drag');
                 const start = touch.current;
                 touch.current = null;
                 if (!start || matches.length < 2 || event.touches.length || window.getSelection()?.toString()) return;
@@ -127,10 +157,10 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   if (dx < 0) select(next.id, 1); else select(previous.id, -1);
                 }
               }}>
-              <GlassPanel className="reader-glass">
+              <GlassPanel variant="clear" className="reader-glass">
                 <div className="record-cover">
                   {cover && <img data-glisse-backdrop="" className="record-cover-image" src={cover} alt="" loading="lazy" />}
-                  <Glass variant="regular" className="record-titlebar">
+                  <Glass variant="clear" className="record-titlebar">
                     <div className="record-credit">
                       <WorkMark entry={current} />
                       <p className="byline">{current.meta} <span> / </span> {current.role}</p>
