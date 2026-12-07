@@ -1,3 +1,4 @@
+import { Glass } from 'glisse';
 import { useState } from 'react';
 import type { NavLink } from '../types';
 import { LanguageSwitch, useLocale } from '../locale';
@@ -7,6 +8,7 @@ export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProp
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
   return <header className="portfolio-header"><div className="portfolio-shell site-nav">
+      <Glass variant="clear" className="header-glass" aria-hidden="true" />
     <a className="portfolio-brand" href="#hero" onClick={() => setOpen(false)}>{name}</a>
     <nav id="site-navigation" data-open={open} aria-label={t('Main navigation','主导航')}>
       {navLinks.map(({href,label}) => <a key={href} href={href} onClick={() => setOpen(false)}

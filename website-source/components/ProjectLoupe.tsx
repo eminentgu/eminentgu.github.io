@@ -1,3 +1,4 @@
+import { Glass } from 'glisse';
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { useLocale } from '../locale';
 
@@ -45,11 +46,13 @@ export function ProjectLoupe({ src }: { src: string }) {
     style={{ '--lens-x': '53cqw', '--lens-y': '50cqh' } as CSSProperties}
     onPointerDown={pointAt} onPointerMove={pointAt}>
     {open && <div aria-hidden="true" className="loupe-window"><img src={src} alt="" draggable={false} /></div>}
+    <Glass variant="clear" className="loupe-controls">
     <button type="button" className="loupe-toggle" aria-label={label} aria-pressed={open}
     title={label} onClick={() => setOpen(!open)} onKeyDown={handleKey}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
         <circle cx="10" cy="10" r="6.5" /><path d="m15 15 5.5 5.5M7.5 10h5" />{!open && <path d="M10 7.5v5" />}
       </svg>
     </button>
+    </Glass>
   </div>;
 }
