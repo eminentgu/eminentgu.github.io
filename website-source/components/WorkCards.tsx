@@ -19,16 +19,17 @@ export function WorkMark({ entry }: { entry: WorkEntry }) {
 }
 
 interface Props {
+  detailId: string;
   entries: readonly WorkEntry[];
   active: string;
   select: (id: string) => void;
 }
 
-export function WorkCards({ entries, active, select }: Props) {
+export function WorkCards({ entries, active, select, detailId }: Props) {
   const { t } = useLocale();
   return <div className="catalog-index" role="group" aria-label={t("Matching records","匹配的条目")}>
     {entries.map(entry => <button type="button" key={entry.id} className="index-card"
-      aria-pressed={entry.id === active} aria-controls="record-detail" onClick={() => select(entry.id)} title={entry.title}>
+      aria-pressed={entry.id === active} aria-controls={detailId} onClick={() => select(entry.id)} title={entry.title}>
       <WorkMark entry={entry} /><span><strong>{entry.title.split(' · ')[0]}</strong>
         <small>{entry.id.startsWith('work-') ? entry.role.split(' · ')[0] : entry.meta}</small></span>
     </button>)}
