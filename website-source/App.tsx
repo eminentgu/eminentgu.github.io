@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { GitHubActivity } from './components/GitHubActivity';
+import { WorkLibrary } from './components/WorkLibrary';
 import { ResearchMap } from './components/ResearchMap';
 import { Footer } from './components/Footer';
 import { DarkSide } from './components/DarkSide';
@@ -9,10 +9,8 @@ import { slidesHref } from './slides';
 
 const navLinks = [
   { href: '#hero', label: 'Profile' },
-  { href: '#research', label: 'Research' },
-  { href: '#publications', label: 'Papers' },
-  { href: '#github', label: 'GitHub' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#portfolio-work', label: 'Selected work' },
+  { href: '#research', label: 'PhD proposal' },
 ];
 
 // Previously shared bookmarks that now live in the full research showcase.
@@ -64,7 +62,7 @@ export default function App() {
       <Header name="Xiang Gu" navLinks={navLinks} activeSection={activeSection} slidesHref={slidesHref} />
       <main>
         <Hero />
-        <GitHubActivity />
+        <WorkLibrary />
         <ResearchMap />
       </main>
       <Footer name="Xiang Gu" />
