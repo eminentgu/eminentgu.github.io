@@ -44,11 +44,14 @@ export default function App() {
       return;
     }
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActiveSection(entry.target.id);
-      }
-    }, { rootMargin: '-10% 0px -25% 0px' });
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: '-12% 0px -30% 0px' }
+    );
     navLinks.forEach(({ href }) => {
       const target = document.querySelector(href);
       if (target) observer.observe(target);
@@ -60,15 +63,20 @@ export default function App() {
 
   return (
     <div className="portfolio" data-theme="light">
-      <a className="skip" href="#hero">{t("Skip to profile","跳到个人介绍")}</a>
-      <Header name={t("Xiang Gu","顾翔")} navLinks={navLinks.map(link => ({ ...link, label:t(link.label,link.zh) }))} activeSection={activeSection} slidesHref={slidesHref} />
+      <a className="skip" href="#hero">{t('Skip to profile', '跳到个人介绍')}</a>
+      <Header
+        name={t('Xiang Gu', '顾翔')}
+        navLinks={navLinks.map(link => ({ ...link, label: t(link.label, link.zh) }))}
+        activeSection={activeSection}
+        slidesHref={slidesHref}
+      />
       <main>
         <Hero />
         <WorkLibrary section="publications" />
         <WorkLibrary section="experience" />
         <ResearchMap />
       </main>
-      <Footer name={t("Xiang Gu","顾翔")} />
+      <Footer name={t('Xiang Gu', '顾翔')} />
     </div>
   );
 }

@@ -27,8 +27,10 @@ export function GallerySwitch({ className, items, value, onValueChange, 'aria-co
     return () => observer.disconnect();
   }, [items.length]);
 
-  const rows = Array.from({ length: Math.ceil(items.length / columns) }, (_, row) =>
-    items.slice(row * columns, (row + 1) * columns));
+  const rowCount = Math.max(1, Math.ceil(items.length / columns));
+  const perRow = Math.ceil(items.length / rowCount);
+  const rows = Array.from({ length: Math.ceil(items.length / perRow) }, (_, row) =>
+    items.slice(row * perRow, (row + 1) * perRow));
   return <div ref={track} className={`choice-list ${className ?? ''}`} role="group" aria-label={label}>
     {rows.map((row, index) => <SegmentedControl key={row[0].value} size="lg" className="choice-row"
       style={{ '--segment-count': row.length } as CSSProperties}
