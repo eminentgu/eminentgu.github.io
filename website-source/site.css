@@ -76,11 +76,12 @@
 @media (max-width: 680px) {
   .identity,.map-grid,.research-pair { grid-template-columns: minmax(0,1fr); }
   .identity { min-height: auto; padding-block: 2.25rem 2.75rem; gap: 1.75rem; }
-  .identity h1 { font-size: clamp(3.7rem,14vw,5.7rem); }
+  .identity h1 { font-size: clamp(2.85rem, 12.5vw, 5.1rem); }
   .intro { margin-top: .8rem; }
   .actions { margin-top: 1.1rem; }
   .social { margin-top: .6rem; }
-  .conference-print { width: min(calc(100% - .65rem),28rem); justify-self: center; }
+  .conference-print { width: 100%; }
+  .conference-print figcaption { flex-wrap: wrap; }
   .research-map { padding: .5rem 0; }
   .portfolio-footer { display: grid; }
 }
@@ -173,9 +174,12 @@
 @media(max-width: 760px) {
   .study-plan ol,.record-body.illustrated { grid-template-columns: 1fr; }
   .work-search,.work-search input { width: 100%; }
-  .deck-stage { --gutter: clamp(.65rem,3.2vw,1.5rem); }
-  .neighbor-face { visibility: hidden; }
-  .deck-stage > .neighbor { height: 72%; max-height: 26rem; top: 2.8rem; }
+  .deck-stage { padding: .4rem 0 1.15rem; }
+  .deck-stage::before,.deck-stage > .neighbor { display: none; }
+  .record-detail { --card-inset: .85rem; }
+  .record-detail h3 { text-wrap: pretty; }
+  .reader-links { gap: 0 1rem; }
+  .reader-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .catalog-index { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .index-card { flex-direction: column; justify-content: center; gap: .25rem; padding: .4rem .15rem; text-align: center; }
   .index-card small { font-size: .68rem; }
@@ -183,19 +187,58 @@
 
 /* AMBR case study. Fleet telemetry and staging inventory belong to their own views. */
 .work-mark[data-entry="work-amber"] { background: #f3f5f6; padding: .22rem; }
-.amber-case { --lg-glass: rgb(249 253 252 / 62%); display: grid; grid-template-columns: minmax(11rem,.8fr) minmax(0,1.6fr); border-radius: 1rem; margin-bottom: 1.3rem; }
-.amber-banner { grid-column: 1 / -1; position: relative; isolation: isolate; padding: .7rem; border-radius: 1rem 1rem 0 0; background: #e0ecea; }
-.amber-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; border-radius: inherit; }
-.amber-titlebar { --lg-glass: rgb(245 252 250 / 84%); display: flex; flex-wrap: wrap; gap: .65rem; justify-content: space-between; align-items: center; border-radius: .85rem; padding: .55rem .85rem; container-type: inline-size; }
-.amber-brand { width: 5.5rem; height: auto; filter: brightness(.23); }
-.amber-metrics { display: grid; gap: .3rem; padding: clamp(.9rem,2.1vw,1.55rem); }
-.amber-metrics strong { font-size: clamp(1.35rem,2.2vw,2rem); letter-spacing: -.055em; }
-.amber-metrics span { font-size: .85rem; }
-.amber-metrics small { color: #52616a; font: .68rem/1.5 ui-monospace,monospace; }
-.amber-system { padding: clamp(.95rem,2.4vw,2rem); }
-.amber-switch-base { --choice-width: min(8.25rem,calc(50cqw - 4px)); }
+.amber-case {
+  --lg-glass: rgb(241 250 247 / 53%);
+  border-radius: 1.15rem;
+  margin-bottom: 1.3rem;
+}
+.amber-banner {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border-radius: inherit;
+  background: #d4e8e2;
+}
+.amber-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: inherit;
+}
+.amber-titlebar {
+  --lg-glass-clear: rgb(239 252 247 / 57%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: .8rem;
+  padding: .45rem .66rem;
+  container-type: inline-size;
+}
+.amber-brand { width: 4.75rem; height: auto; filter: brightness(.23); }
+.amber-system { padding: clamp(.9rem, 2.5vw, 1.65rem); }
+.amber-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.amber-metrics { display: grid; gap: .12rem; }
+.amber-metrics strong { color: #194e45; font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.amber-metrics span { font-size: .8rem; }
+.amber-metrics small { color: #475b55; font-size: .72rem; }
+.amber-switch-base.gallery-switch-base {
+  --choice-width: min(8.25rem, calc(50cqw - 2px));
+  background: rgb(245 255 252 / 40%);
+}
 .amber-switch .lg-tab-text { white-space: normal; line-height: 1.12; }
-.amber-diagram h4 { font-size: clamp(1.25rem,2.3vw,1.85rem); line-height: 1.15; letter-spacing: -.045em; margin: 1.2rem 0; }
+.amber-diagram h4 { font-size: clamp(1.22rem, 2.4vw, 1.8rem); line-height: 1.15; letter-spacing: -.04em; }
 .nex-plate { display: block; }
 .nex-plate img { width: 100%; height: auto; background: #faf9f5; border-radius: .3rem; }
 .nex-plate span { display: inline-block; color: #0066a4; font-size: .8rem; padding-block: .6rem .2rem; text-decoration: underline; text-underline-offset: .2em; }
@@ -211,10 +254,15 @@
 .record-detail[data-entry="work-amber"] dd { margin-top: .3rem; font-size: .91rem; }
 
 @media (max-width: 760px) {
-  .amber-case { display: block; }
-  .record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: minmax(0,1fr); }
-  .amber-titlebar { justify-content: flex-start; }
-  .amber-metrics { gap: .15rem; }
+  .record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .amber-banner { padding: .45rem; }
+  .amber-titlebar { padding: .4rem .55rem; }
+  .amber-brand { width: 4rem; }
+  .amber-switch-base.gallery-switch-base { --choice-width: min(6.25rem, calc(50cqw - 2px)); }
+  .amber-switch.lg-segmented { min-height: 44px; }
+  .amber-system { padding: .8rem; }
+  .amber-summary { display: grid; gap: .55rem; }
+  .nex-plate span { display: inline-flex; align-items: center; min-height: 44px; padding-block: .25rem; }
 }
 
 html { color-scheme: light; scroll-behavior: smooth; }
@@ -260,10 +308,6 @@ body { margin: 0; background: #fff; }
 
 
 }
-@media(max-width: 380px) {
-  .catalog-index { grid-template-columns: repeat(2,minmax(0,1fr)); }
-
-}
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 #experience { background: white; }
@@ -273,7 +317,21 @@ body { margin: 0; background: #fff; }
 #portfolio-work { position: absolute; top: 0; }
 .portfolio-header { background: transparent; padding-block: .38rem; border: 0; pointer-events: none; }
 .portfolio-header .portfolio-shell { pointer-events: auto; min-height: 3.15rem; padding-inline: clamp(.85rem,2.2vw,1.65rem); }
-.portfolio-header .portfolio-shell { --lg-glass: rgb(248 252 253 / 77%); border-radius: 1.35rem; }
+.portfolio-header .portfolio-shell {
+  --lg-glass-clear: rgb(245 251 255 / 32%);
+  border-radius: 1.35rem;
+}
+.portfolio-header .panel-material[data-variant="clear"] {
+  background-image: var(--lg-rim, linear-gradient(160deg, rgb(255 255 255 / 49%), transparent 37%));
+  --lg-blur: 12px;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 92%),
+    inset 0 -1px 2px rgb(255 255 255 / 60%),
+    0 0 0 1px rgb(56 77 94 / 13%), 0 9px 24px -14px rgb(32 52 72 / 55%);
+}
+.portfolio-header :is(nav a, .portfolio-brand, .web-nav > a, .web-portal, .menu-toggle) {
+  color: #172f40;
+  text-shadow: 0 1px 3px rgb(255 255 255 / 75%);
+}
 .deck-tools { width: fit-content; margin-inline: auto; border-radius: 3rem; padding: .05rem .22rem; gap: .55rem; }
 .web-portal { display: inline-flex; align-items: center; flex: none; gap: .35rem; min-height: 44px; padding: 0 .3rem; color: #19374a; font-weight: 650; font-size: .95rem; letter-spacing: -.03em; }
 .portal-arrow { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; color: white; background: #24485b; font-size: .82rem; }
@@ -323,7 +381,10 @@ body { margin: 0; background: #fff; }
 }
 @media (max-width: 760px) {
   .web-intro { display: grid; gap: 1rem; }
-  .project-scene { height: clamp(19rem,75vw,25rem); }
+  .project-scene { height: clamp(15rem, 72vw, 25rem); }
+  .project-scene .project-title { top: .75rem; left: .75rem; max-width: calc(100% - 4.75rem); padding: .65rem .75rem; }
+  .project-title h2 { font-size: clamp(1.8rem, 7.8vw, 3rem); }
+  .project-scene { --loupe-inset: .75rem; }
   .project-notes,.web-profile { grid-template-columns: 1fr; gap: 1rem; }
   .web-certs { grid-template-columns: 1fr; gap: 1.2rem; }
   .web-certs a { display: grid; grid-template-columns: 5rem 1fr; gap: 0 1rem; align-content: center; }
@@ -332,14 +393,24 @@ body { margin: 0; background: #fff; }
   .scene-controls .gallery-switch-base { --choice-width: clamp(3rem,16.7vw,5.2rem); }
 }
 @media (max-width: 450px) {
-  .portfolio-header .portfolio-shell { width: calc(100% - 1rem); padding-inline: .8rem; }
-  .site-nav { column-gap: .65rem; }
+  .portfolio { --margin: 1rem; }
+  .portfolio-header .portfolio-shell { width: calc(100% - 1rem); padding-inline: .7rem; }
+  .site-nav { column-gap: .45rem; }
+  .site-nav .portfolio-brand { font-size: .92rem; }
+  .site-nav .web-portal { padding-inline: .1rem; font-size: .83rem; }
+  .site-nav .portal-arrow { width: 1rem; height: 1rem; font-size: .72rem; }
+  .site-nav .menu-toggle { justify-content: center; min-width: 44px; }
+  .site-nav nav[data-open="true"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .6rem; }
+  .site-nav nav a { padding-inline: .4rem; }
   .language-switch-base { --choice-width: 2.1rem; }
-  .scene-controls .lg-tab-text { font-size: .7rem; }
+  .catalog-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-card { flex-direction: row; justify-content: flex-start; padding: .42rem .45rem; gap: .4rem; text-align: left; }
+  .index-card .work-mark { width: 2.15rem; }
+  .scene-controls .lg-tab-text { font-size: .75rem; }
 }
 .photo-inspector { position: absolute; inset: 0; border-radius: inherit; z-index: 2; container-type: size; pointer-events: none; }
 .photo-inspector[data-open="true"] { pointer-events: auto; cursor: crosshair; }
-.photo-inspector .loupe-glass { position: absolute; top: 1rem; right: 1rem; border-radius: 50%; pointer-events: auto; }
+.photo-inspector .loupe-glass { position: absolute; top: var(--loupe-inset, 1rem); right: var(--loupe-inset, 1rem); border-radius: 50%; pointer-events: auto; }
 .loupe-toggle { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #fff; }
 .loupe-glass svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px #17222b); }
 .loupe-window { position: absolute; top: var(--lens-y); left: var(--lens-x); translate: -50% -50%; width: clamp(7rem,13vw,11rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none; box-shadow: 0 6px 22px #10202f55; }

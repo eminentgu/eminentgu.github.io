@@ -34,23 +34,23 @@ export function AmberCase() {
   return <GlassPanel className="amber-case">
     <div className="amber-banner">
       <img className="amber-art" data-glisse-backdrop="" src="/media/ambr-agents.webp" alt="" loading="lazy" />
-      <GlassPanel className="amber-titlebar">
+      <GlassPanel variant="clear" className="amber-titlebar">
         <img className="amber-brand" src="/media/ambr-logo.svg" width="123" height="40" alt="AMBR" />
         <GallerySwitch className="amber-switch" aria-label={t("Explore Amber systems","浏览 Amber 系统")}
           aria-controls="amber-diagram" items={systems.map((s, i) => ({ value: String(i), label: s.name }))}
           value={String(index)} onValueChange={value => setIndex(Number(value))} />
       </GlassPanel>
     </div>
-    <div className="amber-metrics"><strong>{system.metric}</strong><span>{system.context}</span><small>{system.evidence}</small></div>
-    <div className="amber-system">
-      <div id="amber-diagram" key={system.name} className="amber-diagram" aria-live="polite">
+    <div id="amber-diagram" key={system.name} className="amber-system amber-diagram" aria-live="polite">
+      <div className="amber-summary">
         <h4>{system.title}</h4>
-        {index === 0 ? <a className="nex-plate" href={slidesHref + '#sys-amber'}>
-          <img src={t("/media/nex-architecture.webp","/media/nex-architecture-zh.webp")} width="1918" height="537" loading="lazy"
-            alt={t("NEX architecture. The Go control plane persists ownership, dependencies and artifacts for Centaur cloud sessions and on-device Buddy agents.","NEX 架构：Go 控制层为 Centaur 云端会话与终端 Buddy 智能体持久化存储任务归属、依赖和产物。")} />
-          <span>{t("Read the architecture slide ↗","查看架构原页 ↗")}</span>
-        </a> : <ol>{system.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol>}
+        <div className="amber-metrics"><strong>{system.metric}</strong><span>{system.context}</span><small>{system.evidence}</small></div>
       </div>
+      {index === 0 ? <a className="nex-plate" href={slidesHref + '#sys-amber'}>
+        <img src={t("/media/nex-architecture.webp","/media/nex-architecture-zh.webp")} width="1918" height="537" loading="lazy"
+          alt={t("NEX architecture. The Go control plane persists ownership, dependencies and artifacts for Centaur cloud sessions and on-device Buddy agents.","NEX 架构：Go 控制层为 Centaur 云端会话与终端 Buddy 智能体持久化存储任务归属、依赖和产物。")} />
+        <span>{t("Read the architecture slide ↗","查看架构原页 ↗")}</span>
+      </a> : <ol>{system.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol>}
     </div>
   </GlassPanel>;
 }

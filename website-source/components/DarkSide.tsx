@@ -96,7 +96,7 @@ export function DarkSide({ onBack }: DarkSideProps) {
   const [selected, setSelected] = useState(gallery[0].name);
   const project = gallery.find(({ name }) => name === selected) ?? gallery[0];
   return <div className="portfolio web-edition" data-theme="light">
-    <header className="portfolio-header"><GlassPanel className="portfolio-shell web-nav">
+    <header className="portfolio-header"><GlassPanel variant="clear" className="portfolio-shell web-nav">
       <a href="#hero">← {t('Research homepage','研究主页')}</a><LanguageSwitch /></GlassPanel></header>
     <main className="wrap">
       <div className="web-intro">
