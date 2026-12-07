@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { hierarchy, partition } from 'd3-hierarchy';
+import { arc } from 'd3-shape';
 
 type BranchGroup = { label: string; links: [string, string][] };
 
@@ -19,79 +21,92 @@ const families = [
   { id: 'physical', title: 'Physical AI', groups: physicalGroups },
 ];
 
-interface Edge {
-  node: string;
-  family: string;
-  path: string;
+interface Topic {
+  id: string;
+  label: string;
+  children?: Topic[];
 }
+const topic: Topic = {
+  id: 'root', label: 'Transferable expertise',
+  children: families.map(f => ({
+    id: f.id, label: f.title,
+    children: f.groups.map(g => ({
+      id: f.id + '-' + g.label, label: g.label,
+      children: g.links.map(([label, id]) => ({ id, label })),
+    })),
+  })),
+};
+
+const tau = 2 * Math.PI;
+const root = partition<Topic>().size([tau, 4])(hierarchy(topic).count());
+const rings = [[0, 0], [65, 100], [104, 155], [159, 199]];
+const fill = {
+  agents: ['#4a3d6a', '#b4a0ce', '#dfd4e7'],
+  physical: ['#794229', '#d7ab82', '#f1d8b9'],
+};
+const sector = arc();
+const sectors = root.descendants().slice(1).map(node => {
+  const chain = node.ancestors();
+  const family = chain.find(n => n.depth === 1)!.data.id as keyof typeof fill;
+  const [innerRadius, outerRadius] = rings[node.depth];
+  const rotation = Math.PI * 5 / 12;
+  const startAngle = node.x0 + rotation;
+  const endAngle = node.x1 + rotation;
+  const theta = (startAngle + endAngle) / 2;
+  const radius = (innerRadius + outerRadius) / 2;
+  const tangent = (theta * 180 / Math.PI) % 360;
+  const angle = tangent > 90 && tangent < 270 ? tangent + 180 : tangent;
+  return {
+    ...node.data, depth: node.depth, chain: chain.map(n => n.data.id), family,
+    d: sector({ innerRadius, outerRadius, startAngle, endAngle, padAngle: 0.014 })!,
+    color: fill[family][node.depth - 1],
+    transform: `translate(${Math.sin(theta) * radius} ${-Math.cos(theta) * radius}) rotate(${angle})`,
+  };
+});
 
 export function ResearchTree() {
-  const canvas = useRef<HTMLElement>(null);
-  const [edges, setEdges] = useState<Edge[]>([]);
-  const [trail, setTrail] = useState<string[]>([]);
-  const [entered, setEntered] = useState(false);
+  const [hover, setHover] = useState('');
+  const [focus, setFocus] = useState('');
+  const active = hover || focus;
+  const lineage = sectors.find(s => s.id === active)?.chain || [];
+  const isRelated = (id: string, chain: string[]) => !active || lineage.includes(id) || chain.includes(active);
 
-  useLayoutEffect(() => {
-    const diagram = canvas.current;
-    if (!diagram) return;
-    const nodes = Array.from(diagram.querySelectorAll<HTMLElement>('[data-node]'));
-    const lookup = new Map(nodes.map(node => [node.dataset.node, node]));
-    const measure = () => {
-      const origin = diagram.getBoundingClientRect();
-      const stacked = getComputedStyle(diagram).getPropertyValue('--stacked').trim() === '1';
-      const next: Edge[] = [];
-      for (const child of nodes) {
-        const parent = lookup.get(child.dataset.parent);
-        if (!parent) continue;
-        const a = parent.getBoundingClientRect();
-        const b = child.getBoundingClientRect();
-        let path: string;
-        if (stacked) {
-          const x = a.left - origin.left + 9, y = a.bottom - origin.top;
-          const endX = b.left - origin.left, endY = b.top - origin.top + b.height / 2;
-          const bend = Math.max(0, Math.min(9, endX - x, endY - y));
-          path = `M ${x} ${y} V ${endY - bend} Q ${x} ${endY} ${x + bend} ${endY} H ${endX}`;
-        } else {
-          const x = a.right - origin.left, y = a.top - origin.top + a.height / 2;
-          const endX = b.left - origin.left, endY = b.top - origin.top + b.height / 2;
-          const spine = (x + endX) / 2;
-          path = `M ${x} ${y} C ${spine} ${y}, ${spine} ${endY}, ${endX} ${endY}`;
-        }
-        next.push({ node: child.dataset.node!, family: child.dataset.family!, path });
-      }
-      setEdges(next);
-    };
-    measure();
-    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-    for (const node of [diagram, ...nodes]) resize?.observe(node);
-    window.addEventListener('resize', measure);
-    const reveal = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { setEntered(true); reveal.disconnect(); }
-    });
-    reveal.observe(diagram);
-    return () => { resize?.disconnect(); reveal.disconnect(); window.removeEventListener('resize', measure); };
-  }, []);
-
-  return <nav ref={canvas} className="rp-tree" data-entered={entered} aria-label="Research directions and their supporting work">
-    <svg className="tree-wires" aria-hidden="true"><g fill="none">
-      {edges.map(edge => <path key={edge.node} d={edge.path} pathLength="1" data-family={edge.family}
-        data-lit={trail.includes(edge.node)} data-muted={trail.length > 0 && !trail.includes(edge.node)} />)}
-    </g></svg>
-    <div className="tree-origin" data-node="root">Transferable expertise</div>
-    <div className="tree-families">{families.map(family =>
-      <div key={family.id} id={family.id} className="tree-family" data-family={family.id}>
-        <h3 data-node={family.id} data-parent="root" data-family={family.id} data-lit={trail.includes(family.id)}>{family.title}</h3>
-        <ul className="tree-groups">{family.groups.map(group => {
-          const key = family.id + '-' + group.label;
-          return <li key={key}><strong className="tree-group" data-parent={family.id} data-node={key} data-family={family.id} data-lit={trail.includes(key)}>{group.label}</strong>
-            <ul className="tree-projects">{group.links.map(([label,target]) =>
-              <li key={target}><a href={'#' + target} data-node={target} data-parent={key} data-family={family.id}
-                onPointerEnter={() => setTrail([family.id, key, target])} onPointerLeave={() => setTrail([])}
-                onFocus={() => setTrail([family.id, key, target])} onBlur={() => setTrail([])}>{label}</a></li>
-            )}</ul>
-          </li>;
-        })}</ul>
-      </div>
-    )}</div>
+  return <nav className="rp-tree" aria-label="Research directions and their supporting work">
+    <svg className="research-dial" viewBox="-214 -214 428 428" aria-hidden="true" focusable="false" onPointerLeave={() => setHover('')}>
+      <circle r="203.5" fill="none" stroke="#b7a9a1" strokeWidth=".65" />
+      {Array.from({ length: 60 }, (_, i) => <line key={i} x1="0" y1="-204" x2="0" y2={i % 5 ? '-206' : '-210'} stroke="#93877c" strokeWidth=".8" transform={'rotate(' + i * 6 + ')'} />)}
+      {sectors.map(s => {
+        const label = s.label.split(' · ')[0];
+        const split = s.depth === 2 && s.children?.length === 1 && label.length > 11;
+        const words = label.split(' ');
+        const graphic = <>
+          <path d={s.d} fill={s.color} />
+          <text transform={s.transform} textAnchor="middle" dominantBaseline="central"
+            fontSize={s.depth === 1 ? 12 : 10.6} fontWeight={s.depth === 1 ? 600 : 500} fill={s.depth === 1 ? 'white' : '#332b31'}>
+            {split ? <><tspan x="0" dy="-0.52em">{words[0]}</tspan><tspan x="0" dy="1.04em">{words.slice(1).join(' ')}</tspan></> : label}
+          </text>
+        </>;
+        const attrs = { className: 'dial-sector', 'data-related': isRelated(s.id, s.chain), onPointerEnter: () => setHover(s.id) };
+        return s.depth === 3
+          ? <a key={s.id} href={'#' + s.id} tabIndex={-1} {...attrs}>{graphic}</a>
+          : <g key={s.id} {...attrs}>{graphic}</g>;
+      })}
+      <circle r="59" fill="#fffaf0" stroke="#cec4b7" strokeWidth=".7" />
+      <text textAnchor="middle" fontFamily="Georgia,serif" fontStyle="italic" fontSize="15" fill="#433942">
+        <tspan x="0" y="-3">Transferable</tspan><tspan x="0" y="15">expertise</tspan>
+      </text>
+    </svg>
+    <div className="tree-register">
+      <p className="sr-only">{topic.label}</p>
+      {families.map(f => <div className="family-register" key={f.id} id={f.id}>
+        <h3>{f.title}</h3>
+        <dl>{f.groups.map(g => <div className="register-row" key={g.label}>
+          <dt>{g.label}</dt>
+          <dd>{g.links.map(([label, id]) => <a key={id} href={'#' + id} data-active={id === active}
+            onPointerEnter={() => setHover(id)} onPointerLeave={() => setHover('')}
+            onFocus={() => setFocus(id)} onBlur={() => setFocus('')}>{label}</a>)}</dd>
+        </div>)}</dl>
+      </div>)}
+    </div>
   </nav>;
 }

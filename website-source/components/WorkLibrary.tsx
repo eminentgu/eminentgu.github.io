@@ -1,5 +1,6 @@
+import { animate } from 'motion/mini';
 import { WorkCards } from './WorkCards';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
 
 const tabs = [
@@ -12,6 +13,7 @@ function normalized(value: string) {
 }
 
 export function WorkLibrary() {
+  const detail = useRef<HTMLElement>(null);
   const [tab, setTab] = useState(0);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(academic[0].id);
@@ -47,6 +49,19 @@ export function WorkLibrary() {
   });
   const current = matches.find(e => e.id === selected) || matches[0];
 
+  useLayoutEffect(() => {
+    const panel = detail.current;
+    if (!panel || !panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timing = { duration: 0.28, ease: [0.2, 0.75, 0.25, 1] as const };
+    const transitions = [animate(panel, { opacity: [0.65, 1], transform: ['translateY(7px)', 'translateY(0px)'] }, timing)];
+    const figure = panel.querySelector<HTMLElement>('.record-figure');
+    if (figure) transitions.push(animate(figure, { clipPath: ['inset(0 12% 0 0)', 'inset(0 0% 0 0)'] }, timing));
+    panel.querySelectorAll<HTMLElement>('dl > div').forEach((field, i) => {
+      transitions.push(animate(field, { opacity: [0.6, 1], transform: ['translateY(4px)', 'translateY(0px)'] }, { ...timing, delay: i * 0.035 }));
+    });
+    return () => transitions.forEach(transition => transition.stop());
+  }, [current?.id]);
+
   return (
     <section id="portfolio-work" className="work-library" ref={library} aria-labelledby="library-title">
       <div className="wrap">
@@ -75,7 +90,7 @@ export function WorkLibrary() {
               setSelected(id);
               window.history.replaceState(null, '', '#' + id);
             }} />
-            <article key={current.id} className="record-detail" id="record-detail" aria-labelledby={current.id}>
+            <article key={current.id} ref={detail} className="record-detail" id="record-detail" aria-labelledby={current.id}>
               <p className="byline">{current.meta} <span> / </span> {current.role}</p>
               <h3 id={current.id}>{current.title}</h3>
               <div className={"record-body" + (current.image ? " illustrated" : "")}>
