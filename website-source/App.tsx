@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { EducationDisplayItem } from './components/EducationItem';
 import { DarkSide } from './components/DarkSide';
 import type { NavLink, Experience, Project, EducationItem, Skill, ContactLink, RewardItem } from './types';
+import { slidesHref } from './slides';
 import { ICONS } from './constants';
 
 const App: React.FC = () => {
@@ -27,16 +28,15 @@ const App: React.FC = () => {
   ];
 
   const personalInfo = {
-    name: 'Xiang GU',
+    name: 'Xiang Gu',
     title: 'Data Science & AI Researcher',
-    location: 'Hong Kong / ShangHai, China',
+    location: 'Hong Kong · Shanghai',
     email: 'XiangGU2003@icloud.com',
     phone: '(+86) 15051776462',
     linkedin: 'https://www.linkedin.com/in/xiang-gu-084b21245',
     github: 'https://github.com/eminentgu',
     about:
       "Dedicated and results-oriented Data Science student with a strong foundation in Big Data Technology from Nanjing University of Science and Technology, and an upcoming Master of Data Science at The University of Hong Kong. My research interests focus on AI Security and Trustworthy AI, spanning Agent Security (under review), Quantization-conditioned backdoor attacks (T-IFS 2026), Multimodal Robustness Distillation (AAAI 2026), and Knowledge Distillation (ICCV 2025). Currently, I am an AI Research Intern at Amber Group in Hong Kong, contributing to the development of sophisticated Agent Systems. Proficient in English (IELTS 7.0).",
-    heroTagline: "Leveraging data and AI to drive innovation in intelligent systems.",
     phdNotice: "Actively seeking opportunities for Fall 2027 in HK/Europe/Singapore focusing on Agent Systems & Trustworthy AI. Holding IANG work visa in HK (valid until 2029)."
   };
 
@@ -284,13 +284,12 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans">
-      <Header name={personalInfo.name} title={personalInfo.title} navLinks={navLinks} activeSection={activeSection} />
+      <Header name={personalInfo.name} navLinks={navLinks} activeSection={activeSection} slidesHref={slidesHref} />
       
-      <main className="container mx-auto px-4 sm:px-6 lg:px-12 py-8 pt-24">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-12 py-8 max-w-6xl">
         <Hero 
           name={personalInfo.name} 
           title={personalInfo.title} 
-          tagline={personalInfo.heroTagline}
           location={personalInfo.location}
           contactLinks={contactLinks.slice(0,2)} 
           isTextIlluminated={illuminatedTextIds.has('hero-main-name-text')}

@@ -5,9 +5,9 @@ import { ICONS } from '../constants';
 
 export const ProjectCard: React.FC<Project> = ({ name, description, technologies, imageUrl, repoUrl, liveUrl }) => {
   return (
-    <div className="bg-slate-800 rounded-lg shadow-xl overflow-hidden flex flex-col transition-all duration-300 hover:shadow-sky-500/20 hover:scale-[1.03]">
+    <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden flex flex-col">
       {imageUrl && (
-        <img src={imageUrl} alt={name} className="w-full h-48 object-cover" />
+        <img src={imageUrl} alt="" loading="lazy" decoding="async" className="w-full h-48 object-contain bg-slate-100" />
       )}
       <div className="p-6 flex flex-col flex-grow">
         <h3 className="text-xl font-semibold text-sky-400 mb-2">{name}</h3>
