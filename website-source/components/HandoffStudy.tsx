@@ -25,8 +25,8 @@ export const HandoffStudy: React.FC = () => {
     <section id="handoff" className="handoff-study" aria-labelledby="handoff-title">
       <div className="study-intro">
         <p className="ink-label">Proposed experiment</p>
-        <h2 id="handoff-title">Look at the edit.</h2>
-        <p>I would replay the same handoff with four kinds of feedback: the worker’s own trace, a failure flag, the recipient’s edit, or a neutral message. Each worker gets the same model, tools and learning budget.</p>
+        <h3 id="handoff-title">One repair, replayed.</h3>
+        <p>I would replay the same handoff with the worker’s own trace, a failure flag, the recipient’s edit or a neutral message as feedback. Each worker gets the same model, tools and learning budget.</p>
       </div>
       <div className="study-console">
         <div className="console-heading">Illustrative handoff <span>Monthly ledger</span></div>
