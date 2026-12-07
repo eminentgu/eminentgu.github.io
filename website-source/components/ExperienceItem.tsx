@@ -5,7 +5,7 @@ import { ICONS } from '../constants';
 
 export const ExperienceItem: React.FC<Experience> = ({ role, company, period, descriptionPoints, technologies }) => {
   return (
-    <div className="bg-slate-800 p-6 rounded-lg shadow-xl transition-all duration-300 hover:shadow-sky-500/20 hover:scale-[1.02]">
+    <div className="career-entry">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3">
         <h3 className="text-xl sm:text-2xl font-semibold text-sky-400">{role}</h3>
         <p className="text-sm text-slate-400 mt-1 sm:mt-0">

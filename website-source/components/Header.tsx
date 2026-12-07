@@ -12,15 +12,16 @@ export const Header: React.FC<HeaderProps> = ({ name, navLinks, activeSection, s
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-900">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 py-3 sm:px-6 lg:px-12">
-        <a href="#hero" className="mr-auto whitespace-nowrap text-lg font-semibold">{name}</a>
-        <a href={slidesHref} className="rounded border border-sky-400/60 px-3 py-2 text-sm font-semibold text-sky-200 hover:bg-sky-950 lg:order-last">
+    <header className="portfolio-header">
+      <div className="portfolio-shell flex flex-wrap items-center gap-x-4 py-3">
+        <a href="#hero" className="portfolio-brand mr-auto whitespace-nowrap">{name}</a>
+        <a href="#web3" className="web3-link order-none lg:order-last">Web3 <span aria-hidden="true">↗</span></a>
+        <a href={slidesHref} className="nav-slides lg:order-last">
           Slides <span aria-hidden="true">↗</span>
         </a>
         <button
           type="button"
-          className="rounded px-2 py-2 text-sm text-slate-300 hover:text-white lg:hidden"
+          className="rounded px-2 py-2 text-sm lg:hidden"
           onClick={() => setMenuOpen(open => !open)}
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
@@ -37,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ name, navLinks, activeSection, s
                     href={href}
                     aria-current={current ? 'location' : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded px-2 py-2 text-sm hover:bg-slate-800 hover:text-sky-200 ${current ? 'text-sky-300' : 'text-slate-300'}`}
+                    className={`block rounded px-2 py-2 text-sm nav-item ${current ? 'is-current' : ''}`}
                   >
                     {label}
                   </a>

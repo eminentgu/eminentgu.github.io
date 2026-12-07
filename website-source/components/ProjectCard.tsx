@@ -1,54 +1,28 @@
-
 import React from 'react';
 import type { Project } from '../types';
-import { ICONS } from '../constants';
 
-export const ProjectCard: React.FC<Project> = ({ name, description, technologies, imageUrl, repoUrl, liveUrl }) => {
+export const ProjectCard: React.FC<Project> = ({ id, name, description, technologies, imageUrl, repoUrl, liveUrl }) => {
+  const parts = /^\[([^\]]+)\]\s*(.*)$/.exec(name);
+  const venue = parts?.[1];
+  const title = parts?.[2] ?? name;
+
   return (
-    <div className="bg-slate-800 rounded-lg border border-slate-700 overflow-hidden flex flex-col">
-      {imageUrl && (
-        <img src={imageUrl} alt="" loading="lazy" decoding="async" className="w-full h-48 object-contain bg-slate-100" />
-      )}
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-xl font-semibold text-sky-400 mb-2">{name}</h3>
-        <p className="text-slate-300 text-sm mb-4 flex-grow">{description}</p>
-        <div className="mb-4">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase mb-2">Keywords/Technologies:</h4>
-          <div className="flex flex-wrap gap-2">
-            {technologies.map(tech => (
-              <span key={tech} className="bg-slate-700 text-sky-300 px-2 py-1 rounded-full text-xs font-medium">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="mt-auto flex space-x-4">
-          {repoUrl && (
-            <a
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-sky-400 transition-colors duration-300 flex items-center"
-              aria-label={`GitHub repository for ${name}`}
-            >
-              {ICONS.GITHUB}
-              <span className="ml-2 text-sm">Code</span>
-            </a>
-          )}
-          {liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-sky-400 transition-colors duration-300 flex items-center"
-              aria-label={`View paper for ${name}`}
-            >
-              {ICONS.LINK}
-              <span className="ml-2 text-sm">Paper</span>
-            </a>
-          )}
+    <article id={id} className="publication-row">
+      <div className="publication-art">
+        {imageUrl && <img src={imageUrl} alt="" loading="lazy" decoding="async" />}
+      </div>
+      <div className="publication-copy">
+        {venue && <p className="publication-venue">{venue}</p>}
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <ul className="publication-topics" aria-label="Topics">
+          {technologies.map(tech => <li key={tech}>{tech}</li>)}
+        </ul>
+        <div className="publication-links">
+          {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>}
+          {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>}
         </div>
       </div>
-    </div>
+    </article>
   );
 };

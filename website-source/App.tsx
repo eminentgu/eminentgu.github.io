@@ -15,7 +15,7 @@ import { slidesHref } from './slides';
 import { ICONS } from './constants';
 
 const App: React.FC = () => {
-  const [view, setView] = useState<'light' | 'dark'>('light');
+  const [view, setView] = useState(window.location.hash === '#web3');
 
   const navLinks: NavLink[] = [
     { href: '#about', label: 'About' },
@@ -128,7 +128,7 @@ const App: React.FC = () => {
       description: "Quantization-conditioned backdoor attacks exploit model quantization states to trigger malicious behavior. We propose QuEST, a novel framework that enhances both stealth and efficiency of backdoor attacks under quantization constraints. Experiments demonstrate that QuEST improves stealth by 18.75% and reduces computational costs by 26.66% on average.",
       technologies: ['AI Security', 'Quantization', 'Backdoor Attacks', 'Stealthy Trojan'],
       liveUrl: 'https://ieeexplore.ieee.org/document/11422282',
-      imageUrl: 'https://figures.semanticscholar.org/9e676f370895a2624a5934476c7b2e25fb99f7cc/5-Figure2-1.png'
+      imageUrl: '/media/quest.webp'
     },
     {
       id: 'pub-dream',
@@ -136,7 +136,7 @@ const App: React.FC = () => {
       description: "DREAM is a framework for systematic evaluation of LLM agents against dynamic, multi-stage attacks. At its core, it uses a Cross-Environment Adversarial Knowledge Graph (CE-AKG) to maintain stateful, cross-domain understanding of vulnerabilities. This graph guides a Contextualized Guided Policy Search (C-GPS) algorithm that dynamically constructs attack chains from 1,986 atomic actions across 349 environments. Our evaluation of 12 leading LLM agents reveals a critical vulnerability: these attack chains succeed in over 70% of cases for most models, proving traditional safety measures ineffective against multi-turn contextual exploits.",
       technologies: ['LLM Agents', 'Red-teaming', 'AI Safety', 'Knowledge Graph'],
       liveUrl: 'https://arxiv.org/abs/2512.19016',
-      imageUrl: 'https://arxiv.org/html/2512.19016v1/x2.png'
+      imageUrl: '/media/dream.webp'
     },
     {
       id: 'pub-aaai2026',
@@ -145,7 +145,7 @@ const App: React.FC = () => {
       technologies: ['AI Security', '3D Point Cloud', 'Multimodal', 'Distillation'],
       repoUrl: 'https://github.com/eminentgu/MRPD',
       liveUrl: 'https://arxiv.org/abs/2511.21574v1',
-      imageUrl: 'https://arxiv.org/html/2511.21574v1/x2.png' 
+      imageUrl: '/media/mrpd.webp'
     },
     {
       id: 'pub-iccv2025',
@@ -154,14 +154,14 @@ const App: React.FC = () => {
       technologies: ['AI Security', 'Robustness Distillation', 'Adversarial Defense'],
       repoUrl: 'https://github.com/CIARD2025/CIARD',
       liveUrl: 'https://openaccess.thecvf.com/content/ICCV2025/html/Lu_CIARD_Cyclic_Iterative_Adversarial_Robustness_Distillation_ICCV_2025_paper.html',
-      imageUrl: 'https://arxiv.org/html/2509.12633v1/x2.png'
+      imageUrl: '/media/ciard.webp'
     },
     {
       id: 'pub1',
       name: '[ECAI 2024] Dynamic Multimodal Prompt Tuning: Boost Few-shot Learning with VLM-Guided Point Cloud Models',
       description: "Xiang Gu, et al. This research introduces a novel approach to enhance few-shot learning capabilities in point cloud models by leveraging Vision-Language Model (VLM) guided prompt tuning.",
       technologies: ['Point Cloud', 'Multimodal Learning', 'VLM', 'Few-shot Learning', 'AI'],
-      imageUrl: 'https://raw.githubusercontent.com/eminentgu/DMMPT/refs/heads/main/m2932/Screenshot%202024-10-09%20at%2000.55.46.png', 
+      imageUrl: '/media/dmmpt.webp',
       repoUrl: 'https://github.com/eminentgu/DMMPT', 
       liveUrl: 'https://www.researchgate.net/profile/Xiang-Gu-16/publication/385030994_Dynamic_Multimodal_Prompt_Tuning_Boost_Few-Shot_Learning_with_VLM-Guided_Point_Cloud_Models/links/6732c06969c07a411444cc69/Dynamic-Multimodal-Prompt-Tuning-Boost-Few-Shot-Learning-with-VLM-Guided-Point-Cloud-Models.pdf', 
     },
@@ -170,7 +170,7 @@ const App: React.FC = () => {
       name: '[PRCV 2024] TriEn-Net: Non-parametric Representation Learning for Large-Scale Point Cloud Semantic Segmentation',
       description: "Yifei Wang, Jixiang Miao, Xiang Gu (Fourth Author), et al. This paper presents TriEn-Net, a non-parametric method for learning representations in large-scale point cloud semantic segmentation tasks.",
       technologies: ['Point Cloud', 'Semantic Segmentation', 'Representation Learning', 'Deep Learning'],
-      imageUrl: 'https://media.springernature.com/lw685/springer-static/image/chp%3A10.1007%2F978-981-97-8508-7_29/MediaObjects/563406_1_En_29_Fig1_HTML.png?as=webp', 
+      imageUrl: '/media/triennet.webp',
       liveUrl: 'https://openreview.net/forum?id=6ta26od5lk'
     },
   ];
@@ -203,113 +203,61 @@ const App: React.FC = () => {
   ];
 
   const [activeSection, setActiveSection] = useState<string>('');
-  const [seenSections, setSeenSections] = useState<Set<string>>(new Set());
-  const [illuminatedTextIds, setIlluminatedTextIds] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const updateView = () => setView(window.location.hash === '#web3');
+    window.addEventListener('hashchange', updateView);
+    return () => window.removeEventListener('hashchange', updateView);
+  }, []);
 
   useEffect(() => {
-    if (view !== 'light') return;
+    if (view) {
+      window.scrollTo(0, 0);
+      return;
+    }
 
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
-    
-    const animationObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setSeenSections(prev => new Set(prev).add(entry.target.id));
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const illuminationObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            setIlluminatedTextIds(prev => new Set(prev).add(entry.target.id));
-          } else {
-            setIlluminatedTextIds(prev => {
-              const next = new Set(prev);
-              next.delete(entry.target.id);
-              return next;
-            });
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0.01 } 
-    );
-
-    document.querySelectorAll('section[id]').forEach((section) => {
-      navObserver.observe(section);
-      animationObserver.observe(section);
-    });
-
-    document.querySelectorAll('[data-projectable-text="true"]').forEach((el) => {
-      illuminationObserver.observe(el);
-    });
-
-    return () => {
-      document.querySelectorAll('section[id]').forEach((section) => {
-        navObserver.unobserve(section);
-        animationObserver.unobserve(section);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
       });
-      document.querySelectorAll('[data-projectable-text="true"]').forEach((el) => {
-        illuminationObserver.unobserve(el);
-      });
-    };
+    }, { rootMargin: '-25% 0px -65% 0px' });
+
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+    return () => observer.disconnect();
   }, [view]);
 
-  const toggleToDark = () => {
-    setView('dark');
-  };
+  useEffect(() => {
+    if (view) return;
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, [view]);
 
-  const toggleToLight = () => {
-    const overlay = document.getElementById('glitch-screen-overlay');
-    if (overlay) overlay.classList.remove('glitch-overlay-active');
-    setView('light');
-  };
-
-  if (view === 'dark') {
-    return <DarkSide onBack={toggleToLight} />;
+  if (view) {
+    return <DarkSide onBack={() => { window.location.hash = 'hero'; }} />;
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans">
+    <div className="portfolio min-h-screen">
       <Header name={personalInfo.name} navLinks={navLinks} activeSection={activeSection} slidesHref={slidesHref} />
       
-      <main className="container mx-auto px-4 sm:px-6 lg:px-12 py-8 max-w-6xl">
+      <main className="portfolio-shell">
         <Hero 
           name={personalInfo.name} 
           title={personalInfo.title} 
           location={personalInfo.location}
-          contactLinks={contactLinks.slice(0,2)} 
-          isTextIlluminated={illuminatedTextIds.has('hero-main-name-text')}
-          onDarkSideClick={toggleToDark}
         />
 
         <Section 
           id="about" 
           title="About Me" 
-          isInView={seenSections.has('about')}
-          isTitleIlluminated={illuminatedTextIds.has('section-about-title-text')}
+
         >
-          <div className="max-w-3xl mx-auto space-y-8">
-            <div className="bg-gradient-to-r from-sky-900/40 to-slate-800/40 border-l-4 border-sky-500 p-6 rounded shadow-lg transform transition-all duration-500 hover:scale-[1.01] hover:shadow-sky-500/10">
-              <p className="font-semibold text-sky-200 text-lg sm:text-xl flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <span className="text-3xl">🎓</span>
+          <div className="about-copy space-y-6">
+            <div className="availability">
+              <p className="font-medium">
                 <span>{personalInfo.phdNotice}</span>
               </p>
             </div>
-            <p className="text-slate-300 leading-relaxed text-lg text-center sm:text-left">
+            <p className="leading-relaxed text-lg">
               {personalInfo.about}
             </p>
           </div>
@@ -318,8 +266,7 @@ const App: React.FC = () => {
         <Section 
           id="education" 
           title="Education" 
-          isInView={seenSections.has('education')}
-          isTitleIlluminated={illuminatedTextIds.has('section-education-title-text')}
+
         >
           <div className="space-y-8">
             {educationItems.map(edu => (
@@ -331,10 +278,9 @@ const App: React.FC = () => {
         <Section 
           id="publications" 
           title="Research Publications" 
-          isInView={seenSections.has('publications')}
-          isTitleIlluminated={illuminatedTextIds.has('section-publications-title-text')}
+
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="publication-list">
             {publications.map(pub => (
               <ProjectCard key={pub.id} {...pub} />
             ))}
@@ -344,8 +290,7 @@ const App: React.FC = () => {
         <Section 
           id="experience" 
           title="Work & Research Experience" 
-          isInView={seenSections.has('experience')}
-          isTitleIlluminated={illuminatedTextIds.has('section-experience-title-text')}
+
         >
           <div className="space-y-12">
             {experiences.map(exp => (
@@ -357,8 +302,7 @@ const App: React.FC = () => {
         <Section 
           id="skills" 
           title="Skills" 
-          isInView={seenSections.has('skills')}
-          isTitleIlluminated={illuminatedTextIds.has('section-skills-title-text')}
+
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {skills.map(skill => (
@@ -370,13 +314,12 @@ const App: React.FC = () => {
         <Section 
           id="awards" 
           title="Honors & Awards" 
-          isInView={seenSections.has('awards')}
-          isTitleIlluminated={illuminatedTextIds.has('section-awards-title-text')}
+
         >
           <div className="max-w-2xl mx-auto">
             <ul className="list-none space-y-4">
               {rewardsData.map(reward => (
-                <li key={reward.id} className="bg-slate-800 p-4 rounded-lg shadow-lg">
+                <li key={reward.id} className="career-entry">
                   <h4 className="font-semibold text-sky-400 text-lg">{reward.name}</h4>
                   <p className="text-slate-400 text-sm">{reward.level}</p>
                 </li>
@@ -388,10 +331,9 @@ const App: React.FC = () => {
         <Section 
           id="contact" 
           title="Get In Touch" 
-          isInView={seenSections.has('contact')}
-          isTitleIlluminated={illuminatedTextIds.has('section-contact-title-text')}
+
         >
-           <p className="text-center text-slate-300 mb-8 text-lg">
+           <p className="mb-8 text-lg">
             Feel free to reach out! I'm always open to discussing new projects, research collaborations, or opportunities.
           </p>
           <ContactLinks links={contactLinks} />
