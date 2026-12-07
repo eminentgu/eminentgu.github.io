@@ -25,7 +25,7 @@ are excluded. No API key is needed by this portfolio source.
 
 ## Slides
 
-Both homepage buttons open `slides/index.html`. Replace
+The homepage supports shareable `?lang=en` and `?lang=zh` links. The slides open in the selected language at `slides/index.html` or `slides/zh.html`. Both decks use `slides/mobile.css` for phone reading. Replace
 `public/slides/index.html` with a static HTML document and put its relative
 assets beside it. Vite serves this directory in development and copies it
 into `dist/slides/` on build. Copy the rebuilt `dist/slides/` to the

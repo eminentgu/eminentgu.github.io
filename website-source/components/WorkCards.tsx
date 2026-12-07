@@ -1,3 +1,4 @@
+import { useLocale } from '../locale';
 import type { WorkEntry } from '../workEntries';
 
 const assets = '/slides/phd-portfolio-assets/';
@@ -11,7 +12,7 @@ const publicationMarks: Record<string, string> = {
 
 export function WorkMark({ entry }: { entry: WorkEntry }) {
   const source = entry.thumbnail || publicationMarks[entry.id];
-  const short = entry.meta.startsWith('Submitted') ? 'MS' : entry.id === 'work-whispercare' ? 'WC'
+  const short = (entry.meta.startsWith('Submitted') || entry.meta === '已投稿') ? 'MS' : entry.id === 'work-whispercare' ? 'WC'
     : entry.id === 'work-skyrail' ? 'SR' : entry.meta.split(' ')[0];
   return <span className="work-mark" data-entry={entry.id} aria-hidden="true">{source
     ? <img src={source} alt="" /> : <span>{short}</span>}</span>;
@@ -24,7 +25,8 @@ interface Props {
 }
 
 export function WorkCards({ entries, active, select }: Props) {
-  return <div className="catalog-index" role="group" aria-label="Matching records">
+  const { t } = useLocale();
+  return <div className="catalog-index" role="group" aria-label={t("Matching records","匹配的条目")}>
     {entries.map(entry => <button type="button" key={entry.id} className="index-card"
       aria-pressed={entry.id === active} aria-controls="record-detail" onClick={() => select(entry.id)} title={entry.title}>
       <WorkMark entry={entry} /><span><strong>{entry.title.split(' · ')[0]}</strong>
@@ -34,7 +36,8 @@ export function WorkCards({ entries, active, select }: Props) {
 }
 
 export function NeighborCard({ entry, side, choose }: { entry: WorkEntry; side: 'previous' | 'next'; choose: () => void }) {
-  return <button type="button" className={'neighbor ' + side} onClick={choose} aria-label={side + ': ' + entry.title}>
+  const { t } = useLocale();
+  return <button type="button" className={'neighbor ' + side} onClick={choose} aria-label={t(side + ': ',side === 'previous' ? '上一项：' : '下一项：') + entry.title}>
     <span className="neighbor-face" aria-hidden="true">
       <WorkMark entry={entry}/><strong>{entry.title.split(' · ')[0]}</strong><small>{entry.meta}</small>
       {entry.image && <img className="neighbor-figure" src={entry.image} alt="" loading="lazy" />}
