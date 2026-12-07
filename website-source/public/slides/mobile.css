@@ -1,0 +1,29 @@
+/* Portrait reading layout for the same slides and chapter links as the presentation. */
+@media screen and (max-width: 760px) {
+  html,body { height: auto; overflow: visible; }
+  .deck-viewport,.deck-stage { position: static; width: auto; height: auto; overflow: visible; transform: none !important; }
+  .slide { position: static; width: auto; height: auto; min-height: 100svh; padding: 16px 16px calc(76px + env(safe-area-inset-bottom)); gap: 14px; overflow: visible; justify-content: flex-start; overflow-wrap: anywhere; }
+  .runbar,.s-head,.s-foot { flex-wrap: wrap; height: auto; gap: 8px; }
+  .runbar-left { max-width: 65%; }
+  .runbar-right { margin-left: auto; }
+  .runbar-chapters { order: 1; flex: 0 0 100%; flex-wrap: wrap; gap: 2px; }
+  .runbar a,.runbar button,.pager button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .s-title,body.lang-zh .s-title { font-size: clamp(24px,6.7vw,34px); line-height: 1.2; }
+  .cover-slide h1 { font-size: clamp(29px,8.5vw,42px) !important; }
+  .head-tags { justify-content: flex-start; }
+  .grid-2,.grid-3,.grid-4,.paper-spread,.slide [style*="grid-template-columns"] { grid-template-columns: minmax(0,1fr) !important; gap: 14px !important; }
+  .s-body,.s-body > *, .slide .card,.fig-card,.analysis-col { flex: none !important; min-width: 0; }
+  .s-body { gap: 16px; padding-top: 4px; }
+  .fig-img-box { flex: none; }
+  .fig-img-box img,.lightbox-box img { width: 100%; height: auto; }
+  .card,.analysis-col { padding: 16px; }
+  .card:has(> svg),.card:has(.ed-table) { overflow-x: auto; }
+  .card > svg { min-width: 820px; height: auto !important; flex-shrink: 0; }
+  .ed-table { display: block; max-width: 100%; overflow-x: auto; }
+  .ed-table td,.ed-table th { min-width: 6rem; }
+  .s-foot { margin-top: auto; padding-top: 10px; }
+  .lightbox { padding: 10px; }
+  .lightbox-box { padding: 12px; }
+  .pager { opacity: 1; bottom: max(8px,env(safe-area-inset-bottom)); }
+  .pager button { min-width: 44px; font-size: 20px; }
+}

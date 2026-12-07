@@ -1,31 +1,34 @@
+import { useLocale } from "../locale";
 import React from 'react';
 import { GitHubActivity } from './GitHubActivity';
-import { slidesHref } from '../slides';
 
-export const Hero: React.FC = () => (
+export const Hero: React.FC = () => {
+  const { t, slidePath: slidesHref } = useLocale();
+  return (
   <section className="identity wrap" id="hero" tabIndex={-1} aria-labelledby="name">
     <div className="identity-copy">
-      <p className="folio">Personal homepage <span>/</span> Hong Kong</p>
-      <h1 id="name">Xiang Gu<span lang="zh-Hant">顧翔</span></h1>
-      <p className="roles">MSc student at The University of Hong Kong<br />AI Research Intern at Amber Group</p>
-      <p className="intro">I study how agents learn skills they can use with a new partner, in software and in the physical world.</p>
+      <p className="folio">{t("Personal homepage ", "个人主页 ")}<span>/</span>{t(" Hong Kong", " 香港")}</p>
+      <h1 id="name">{t("Xiang Gu","顾翔")}<span>{t("顧翔","Xiang Gu")}</span></h1>
+      <p className="roles">{t("MSc student at The University of Hong Kong", "香港大学数据科学硕士在读")}<br />{t("AI Research Intern at Amber Group", "Amber Group AI 研究实习生")}</p>
+      <p className="intro">{t("I study how agents learn skills they can use with a new partner, in software and in the physical world.", "我研究智能体如何习得技能，以及换一位协作者或进入真实环境后，这些技能能否继续发挥作用。")}</p>
       <div className="profile-dossier">
-      <dl className="profile-facts" aria-label="Education, publications and experience">
-        <div id="education"><dt>Education</dt><dd><strong>MSc</strong><span>Data Science, HKU<br />BEng, NJUST</span></dd></div>
-        <div><dt>Publications</dt><dd><strong>5</strong><span>Peer-reviewed papers<br />2 first or co-first</span></dd></div>
-        <div><dt>Experience</dt><dd><strong>4</strong><span>Industry internships<br />2024–present</span></dd></div>
+      <dl className="profile-facts" aria-label={t("Education, publications and experience", "教育、论文与经历")}>
+        <div id="education"><dt>{t("Education", "教育")}</dt><dd><strong>{t("MSc", "硕士")}</strong><span>{t("Data Science, HKU", "香港大学 · 数据科学")}<br />{t("BEng, NJUST", "南京理工大学 · 工学学士")}</span></dd></div>
+        <div><dt>{t("Publications", "论文")}</dt><dd><strong>5</strong><span>{t("Peer-reviewed papers", "篇同行评审论文")}<br />{t("2 first or co-first", "其中 2 篇第一或共同第一作者")}</span></dd></div>
+        <div><dt>{t("Experience", "经历")}</dt><dd><strong>4</strong><span>{t("Industry internships", "段业界实习")}<br />{t("2024–present", "2024 年至今")}</span></dd></div>
       </dl>
       <GitHubActivity />
       </div>
 
-      <div className="actions"><a className="solid-link" href="#portfolio-work">Browse my work <span aria-hidden="true">↓</span></a><a className="text-link" href={slidesHref}>Portfolio slides ↗</a></div>
-      <div className="social"><a href="/documents/xianggu_resume.pdf">Résumé (PDF)</a><a href="mailto:XiangGu2003@icloud.com">Email</a><a href="https://hk.linkedin.com/in/xianggu2003">LinkedIn</a><a href="https://x.com/eminentgu">X</a></div>
+      <div className="actions"><a className="solid-link" href="#portfolio-work">{t("Browse my work ", "浏览我的工作 ")}<span aria-hidden="true">↓</span></a><a className="text-link" href={slidesHref}>{t("Portfolio slides ↗", "学术作品集 ↗")}</a></div>
+      <div className="social"><a href="/documents/xianggu_resume.pdf">{t("Résumé (PDF)", "英文简历（PDF）")}</a><a href="mailto:XiangGu2003@icloud.com">{t("Email", "邮箱")}</a><a href="https://hk.linkedin.com/in/xianggu2003">LinkedIn</a><a href="https://x.com/eminentgu">X</a></div>
     </div>
     <figure className="conference-print" id="notes">
-      <a href="https://x.com/eminentgu/status/2027225743659602253" aria-label="Original AAAI 2026 conference post on X">
-        <div className="photo-window"><img src="/media/aaai-2026.webp" alt="My photo from the AAAI conference, with the conference letters in the foreground" width="1400" height="1050" fetchPriority="high" /></div>
+      <a href="https://x.com/eminentgu/status/2027225743659602253" aria-label={t("Original AAAI 2026 conference post on X", "在 X 上查看 AAAI 2026 会议原帖")}>
+        <div className="photo-window"><img src="/media/aaai-2026.webp" alt={t("My photo from the AAAI conference, with the conference letters in the foreground", "我在 AAAI 会场拍摄的照片，前景是大会标识。")} width="1400" height="1050" fetchPriority="high" /></div>
       </a>
-      <figcaption><strong>AAAI 2026</strong><a href="https://x.com/eminentgu/status/2027225743659602253">MRPD poster presentation ↗</a></figcaption>
+      <figcaption><strong>AAAI 2026</strong><a href="https://x.com/eminentgu/status/2027225743659602253">{t("MRPD poster presentation ↗", "MRPD 海报展示 ↗")}</a></figcaption>
     </figure>
   </section>
 );
+};

@@ -5,7 +5,7 @@ import { WorkLibrary } from './components/WorkLibrary';
 import { ResearchMap } from './components/ResearchMap';
 import { Footer } from './components/Footer';
 import { DarkSide } from './components/DarkSide';
-import { slidesHref } from './slides';
+import { useLocale } from './locale';
 
 const navLinks = [
   { href: '#hero', label: 'Profile' },
@@ -19,6 +19,7 @@ const showcaseChapters: Record<string, string> = {
 };
 
 export default function App() {
+  const { t, slidePath: slidesHref } = useLocale();
   const [web3, setWeb3] = useState(window.location.hash === '#web3');
   const [activeSection, setActiveSection] = useState('hero');
 
@@ -34,7 +35,7 @@ export default function App() {
     navigate();
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
-  }, []);
+  }, [slidesHref]);
 
   useEffect(() => {
     if (web3) {
@@ -58,14 +59,14 @@ export default function App() {
 
   return (
     <div className="portfolio">
-      <a className="skip" href="#hero">Skip to profile</a>
-      <Header name="Xiang Gu" navLinks={navLinks} activeSection={activeSection} slidesHref={slidesHref} />
+      <a className="skip" href="#hero">{t("Skip to profile","跳到个人介绍")}</a>
+      <Header name={t("Xiang Gu","顾翔")} navLinks={navLinks.map((link,i) => ({ ...link,label:t(link.label,["个人简介","代表工作","博士课题"][i]) }))} activeSection={activeSection} slidesHref={slidesHref} />
       <main>
         <Hero />
         <WorkLibrary />
         <ResearchMap />
       </main>
-      <Footer name="Xiang Gu" />
+      <Footer name={t("Xiang Gu","顾翔")} />
     </div>
   );
 }

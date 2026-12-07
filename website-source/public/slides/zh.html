@@ -576,6 +576,7 @@ body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
   .bar-fill { animation: none !important; transform: none !important; }
 }
 </style>
+<link rel="stylesheet" href="./mobile.css" />
 </head>
 <body class="lang-zh">
   <div class="top-progress"><div class="top-progress-fill" id="topProgressFill"></div></div>
@@ -1904,7 +1905,9 @@ body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
   const topFill = document.getElementById('topProgressFill');
   let idx = 0;
 
+  const phone = window.matchMedia('(max-width: 760px)');
   function fit() {
+    if (phone.matches) { stage.style.transform = ''; return; }
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scale = Math.min(vw / 1360, vh / 765);
@@ -1914,6 +1917,7 @@ body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
   function show(n, updateAddress = true) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    if (phone.matches) window.scrollTo(0, 0);
     const anchor = '#' + slides[idx].id;
     if (updateAddress) history.replaceState(null, '', anchor);
     const language = slides[idx].querySelector('[data-language]');
@@ -1961,7 +1965,7 @@ body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
   // Clean debounced wheel navigation
   let wheelLock = false;
   window.addEventListener('wheel', (e) => {
-    if (lb.classList.contains('open') || wheelLock) return;
+    if (phone.matches || lb.classList.contains('open') || wheelLock) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) < 30) return;
     wheelLock = true;
