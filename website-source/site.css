@@ -278,6 +278,8 @@ body { margin: 0; background: #fff; }
 }
 .deck-tools { width: fit-content; margin-inline: auto; border-radius: 3rem; padding: .05rem .22rem; gap: .55rem; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .portfolio-header :is(nav a,.menu-toggle,.web-nav a),.deck-tools span { color: #303842; }
+  .portfolio-header :is(nav a[aria-current],nav a:hover,.language-switch) { color: #0a4064; }
   .portfolio-header .portfolio-shell,.deck-tools {
     background: linear-gradient(165deg, rgba(255,255,255,.86), rgba(249,251,253,.70) 60%, rgba(235,241,246,.83));
     border-color: rgba(142,155,168,.35);
