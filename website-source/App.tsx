@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
+import { HandoffStudy } from './components/HandoffStudy';
 import { Hero } from './components/Hero';
 import { Section } from './components/Section';
 import { ProjectCard } from './components/ProjectCard';
@@ -13,7 +14,9 @@ const App: React.FC = () => {
   const [view, setView] = useState(window.location.hash === '#web3');
 
   const navLinks: NavLink[] = [
-    { href: '#experience', label: 'Engineering' },
+    { href: '#experience', label: 'Origin' },
+    { href: '#handoff', label: 'Experiment' },
+    { href: '#transfer', label: 'Transfer' },
     { href: '#publications', label: 'Papers' },
     { href: '#notes', label: 'Field notes' },
     { href: '#contact', label: 'Contact' },
@@ -119,31 +122,45 @@ const App: React.FC = () => {
       <main className="portfolio-shell">
         <Hero />
 
-        <Section id="experience" title="Systems I’ve built">
-          <div className="work-entry">
-            <p className="work-date">Apr 2026 — present</p>
-            <div><h3>Amber Group</h3><p className="work-role">AI Research Intern · Hong Kong</p>
-              <p>I built the Go layer that records task ownership and dependencies in NEX. An agent can resume a workflow in another session with its earlier decisions intact. I also worked on the links between employee profiles and versioned meeting records in WeKnora.</p>
-              <p className="work-footnote">In one week of production logs, 298 NEX agent instances recorded 18,001 runs for 261 employees.</p></div>
+        <section className="origin-spread" id="experience" aria-labelledby="origin-title">
+          <div className="origin-margin"><p className="ink-label">The observation</p><p>Amber Group<br />Hong Kong · 2026</p></div>
+          <div className="origin-text"><h2 id="origin-title">The work after<br /><em>“done.”</em></h2>
+            <p>I built the Go workflow layer for NEX at Amber. It records task ownership, dependencies and artifact versions, so another agent can pick up an interrupted job.</p>
+            <p>That record made a small failure visible. A query could pass its own checks and still leave the next worker fixing a date boundary. Meanwhile, colleagues who started with the same Buddy template were hand-curating quite different skills. What if the agent could decide which repairs were worth remembering?</p>
           </div>
-          <div className="work-entry">
-            <p className="work-date">Oct 2025 — Apr 2026</p>
-            <div><h3>NOVOAI</h3><p className="work-role">LLM Full-Stack Intern · Hong Kong</p>
-              <p>I implemented a two-agent workflow for medical insurance claims. A clerk prepares the assessment. An independent auditor checks its evidence against the original clauses in policies that can run past 100 pages.</p></div>
-          </div>
-          <div className="work-entry"><p className="work-date">2024</p><div><h3>Ximalaya & Luxshare</h3>
-            <p>At Ximalaya I built multilingual speech-data pipelines and a blind listening test for text-to-speech models. Earlier at Luxshare, I coordinated failure analysis and quality reporting for Apple Watch production.</p></div></div>
+        </section>
+
+        <HandoffStudy />
+
+        <Section id="transfer" title="Take the partner away.">
+          <p className="chapter-lead">A pair can get better together by learning a private convention. To call it expertise, I want to know what each worker can carry into its next assignment.</p>
+          <dl className="transfer-tests">
+            <div><dt>Change the partner</dt><dd>Clear the shared history. Test the worker alone and with a stranger. If the gain disappears, it depended on the original pair.</dd></div>
+            <div><dt>Exchange the skills</dt><dd>Give each worker the other’s learned procedures. If both perform just as well, there is little evidence that different specialties emerged.</dd></div>
+            <div><dt>Merge the libraries</dt><dd>Return every procedure to a common pool. Match total storage, active context and compute. Does keeping some skills separate still reduce rework on unseen tasks?</dd></div>
+          </dl>
+          <p className="measure-line">I plan to track task success, how much the recipient must revise, what old skills survive and the tokens each update costs.</p>
         </Section>
 
-        <Section id="publications" title="Selected papers">
+        <section className="trajectory" aria-labelledby="trajectory-title">
+          <p className="ink-label">Research plan</p><h2 id="trajectory-title">From one repair<br />to a lasting skill.</h2>
+          <div className="trajectory-list">
+            <article><span>Year one</span><h3>Learn what to keep.</h3><p>Start with software and audit handoffs. Keep common protocols shared. Split a bounded skill store only when a rule helps one family of tasks and harms another. At NOVOAI, building a separate auditor for medical policy clauses taught me why a recipient’s edit needs an independent check.</p></article>
+            <article><span>Year two</span><h3>Learn how to revise.</h3><p>Once a skill transfers, test whether the worker can improve the rule it uses to update, merge or retire skills. My DMMPT and MRPD work suggests a compact representation to try next: learned prompts on a frozen model.</p></article>
+            <article><span>Year three</span><h3>Move into 3D.</h3><p>Give identically configured robots a placement handoff. Can a correction about clearance or orientation help a new partner act successfully in a different layout?</p></article>
+          </div>
+          <a href={slidesHref}>Research portfolio · proposal on slides 17–20 ↗</a>
+        </section>
+
+        <Section id="publications" title="Earlier work behind the proposal">
+          <p className="chapter-lead">DREAM gave me a way to follow the consequences of one action across environments. My 3D work asks a related question about representation: how much useful knowledge can a small set of prompts carry?</p>
           <div className="publication-list">{publications.map(pub => <ProjectCard key={pub.id} {...pub} />)}</div>
-          <aside className="research-next"><h3>My PhD question</h3><p>When one agent has to redo another agent’s work, can that rework teach them to specialize? My Fall 2027 proposal tests this under a fixed capacity budget.</p><a href={slidesHref}>Read the proposal in slides 17–20 ↗</a></aside>
         </Section>
 
         <Section id="notes" title="From the conference floor">
           <div className="notes-grid">
             <article>
-              <a href="#pub-aaai2026"><img className="note-paper" src="/media/mrpd.webp" loading="lazy" alt="The multimodal distillation method from our AAAI poster" /></a>
+              <a href="https://x.com/eminentgu/status/2027225743659602253"><img src="/media/aaai-2026.webp" loading="lazy" alt="At AAAI 2026, in front of the conference sign" /></a>
               <h3>AAAI · 2026</h3>
               <p>I presented our MRPD work as a poster. I also got to give a talk for a friend’s paper at the same conference.</p>
               <a href="https://x.com/eminentgu/status/2027225743659602253">Conference photo ↗</a> · <a href="https://hk.linkedin.com/in/xianggu2003">LinkedIn ↗</a>
@@ -163,6 +180,7 @@ const App: React.FC = () => {
         <Section id="education" title="Background">
           <div id="about" className="background-copy"><p><strong>The University of Hong Kong</strong><br />MSc in Data Science · September 2025 – March 2027 (expected)</p>
           <p><strong>Nanjing University of Science and Technology</strong><br />BEng in Data Science and Big Data Technology · 2021–2025. I worked with Prof. Shuchao Pang on multimodal learning for point clouds.</p></div>
+          <details><summary>Earlier engineering work</summary><p>At Ximalaya I built speech-data pipelines and a blind listening test for multilingual text-to-speech models. At Luxshare I coordinated failure analysis and quality reporting for Apple Watch production.</p></details>
           <details id="skills"><summary>Engineering tools</summary><p>Go, PostgreSQL and pgvector for persistent workflows. Python and PyTorch for model training and evaluation.</p></details>
           <details id="awards"><summary>Honors and awards</summary><ul>{rewardsData.map(item => <li key={item.id}>{item.name} · {item.level}</li>)}</ul></details>
         </Section>

@@ -3,23 +3,16 @@ import type { Project } from '../types';
 
 export const ProjectCard: React.FC<Project> = ({ id, name, description, imageUrl, repoUrl, liveUrl }) => {
   const parts = /^\[([^\]]+)\]\s*(.*)$/.exec(name);
-  const venue = parts?.[1];
-  const title = parts?.[2] ?? name;
-
   return (
-    <article id={id} className="publication-row">
-      <div className="publication-art">
+    <details id={id} className="paper-record" open={id === 'pub-aaai2026'}>
+      <summary><span className="paper-venue">{parts?.[1]}</span><strong>{parts?.[2] ?? name}</strong></summary>
+      <div className="paper-evidence">
         {imageUrl && <img src={imageUrl} alt="" loading="lazy" decoding="async" />}
+        <div><p>{description}</p><div className="publication-links">
+          {liveUrl && <a href={liveUrl}>Paper ↗</a>}
+          {repoUrl && <a href={repoUrl}>Code ↗</a>}
+        </div></div>
       </div>
-      <div className="publication-copy">
-        {venue && <p className="publication-venue">{venue}</p>}
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <div className="publication-links">
-          {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>}
-          {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>}
-        </div>
-      </div>
-    </article>
+    </details>
   );
 };
