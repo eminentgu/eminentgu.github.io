@@ -15,8 +15,7 @@ export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProp
       <a href={slidesHref}>{t('Slides','作品集')} ↗</a>
     </nav>
     <a className="web-portal" href="#web3" aria-label={t('Web3 investment portfolio','Web3 投资作品集')}>
-      <img data-glisse-backdrop="" src="/media/vast.webp" alt="" />
-      <Glass interactive variant="clear" className="portal-lens"><span>Web3 ↗</span></Glass>
+      <span>Web3</span><span className="portal-arrow" aria-hidden="true">↗</span>
     </a>
     <LanguageSwitch /><button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-navigation"
       onClick={() => setOpen(!open)}>{open ? t('Close','收起') : t('Menu','菜单')}</button>
