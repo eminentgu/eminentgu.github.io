@@ -1,4 +1,5 @@
 import { animate } from 'motion/mini';
+import { AmberCase } from './AmberCase';
 import { NeighborCard, WorkCards, WorkMark } from './WorkCards';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
@@ -46,7 +47,7 @@ export function WorkLibrary() {
 
   const terms = normalized(query.trim()).split(/\s+/).filter(Boolean);
   const matches = tabs[tab].entries.filter(e => {
-    const text = normalized([e.title, e.meta, e.role, ...e.fields.map(f => f[1])].join(' '));
+    const text = normalized([e.title, e.meta, e.role, ...e.fields.flat(), ...e.links.map(([label]) => label)].join(' '));
     return terms.every(term => text.includes(term));
   });
   const current = matches.find(e => e.id === selected) || matches[0];
@@ -112,7 +113,7 @@ export function WorkLibrary() {
             <div className="deck-stage" data-single={matches.length === 1}>
               {matches.length > 2 && <NeighborCard entry={previous} side="previous" choose={() => select(previous.id, -1)} />}
               {matches.length > 1 && <NeighborCard entry={next} side="next" choose={() => select(next.id, 1)} />}
-            <article key={current.id} ref={detail} className="record-detail" id="record-detail" aria-labelledby={current.id}
+            <article key={current.id} ref={detail} className="record-detail" data-entry={current.id} id="record-detail" aria-labelledby={current.id}
               onTouchStart={event => {
                 const point = event.touches[0];
                 touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button')
@@ -132,8 +133,9 @@ export function WorkLibrary() {
               <div className="record-credit"><WorkMark entry={current} />
                 <p className="byline">{current.meta} <span> / </span> {current.role}</p></div>
               <h3 id={current.id}>{current.title}</h3>
-              <div className={"record-body" + (current.image ? " illustrated" : "")}>
-              {current.image && <a className="record-figure" href={current.image} aria-label={'Open full-size figure for ' + current.title}><img src={current.image} alt={current.alt} loading="lazy" /></a>}
+              {current.id === 'work-amber' && <AmberCase />}
+              <div className={"record-body" + (current.image && current.id !== 'work-amber' ? " illustrated" : "")}>
+              {current.image && current.id !== 'work-amber' && <a className="record-figure" href={current.image} aria-label={'Open full-size figure for ' + current.title}><img src={current.image} alt={current.alt} loading="lazy" /></a>}
               <div><dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
               {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
               </div></div>

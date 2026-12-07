@@ -174,35 +174,6 @@
 
 
 .map-section { background: #f3efe9; border-color: #d9d2ca; }
-/* Two open branches share one origin. The fieldwork occupies the main stem. */
-.rp-tree { margin-block: clamp(2rem,4.5vw,4rem); }
-.branch-root { font: italic clamp(1.4rem,2.5vw,2rem)/1.3 Georgia,serif; color: #403449; }
-.branch-fork { display: block; width: 100%; height: 3rem; fill: none; stroke: #85698f; }
-.branch-fork path { vector-effect: non-scaling-stroke; stroke-width: 2px; }
-.branch-fork .side-branch { stroke-width: 1px; stroke: #a89582; }
-.branch-lanes { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(1.4rem,4vw,4rem); }
-.branch-lane { min-width: 0; --branch: #775584; border-top: 2px solid var(--branch); }
-.branch-lane#physical { --branch: #826951; border-top-width: 1px; }
-.branch-lane h3 { color: #392f3e; margin: .8rem 0; font: italic clamp(1.8rem,3.4vw,3.15rem)/1.15 Georgia,serif; letter-spacing: -.045em; }
-#physical h3 { font-size: clamp(1.5rem,2.2vw,2.2rem); color: #635346; }
-.branch-feature { display: flex; align-items: center; gap: clamp(.75rem,2vw,1.6rem); padding: clamp(1.1rem,2.3vw,2rem); border-radius: .5rem; color: #fff; background: #32263c; }
-.branch-feature img { width: clamp(3rem,5.5vw,5.5rem); aspect-ratio: 1; object-fit: contain; background: white; border-radius: .32rem; padding: .32rem; }
-.branch-feature span { display: block; }
-.branch-feature small { display: block; font: .73rem/1.5 ui-monospace,monospace; }
-.branch-feature strong { display: block; font: 500 clamp(1.6rem,3vw,3rem)/1.18 Georgia,serif; letter-spacing: -.045em; }
-.branch-feature span span { margin-top: .28rem; font-size: .88rem; }
-.branch-feature b { margin: 0 0 auto auto; font-weight: 400; transition: translate .18s; }
-.branch-feature:hover b { translate: 2px -2px; }
-.branch-feature:hover strong,.branch-feature:focus-visible strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
-#physical .branch-feature { color: #392f2b; background: #faf7f1; border: 1px solid #d3c7ba; }
-.branch-twigs { padding-left: 1rem; }
-.branch-twigs > div { position: relative; padding: .82rem 0 .4rem 1.25rem; border-left: 1px solid #beafa9; }
-.branch-twigs > div::before { content: ''; position: absolute; left: 0; top: 1.48rem; width: .85rem; height: 1px; background: #beafa9; }
-.branch-twigs > div:last-child { border-image: linear-gradient(to bottom,#beafa9 1.48rem,transparent 1.48rem) 1; }
-.branch-twigs dt { font: 600 .87rem/1.5 'DM Sans',sans-serif; color: var(--branch); }
-.branch-twigs dd { display: flex; flex-wrap: wrap; gap: .1rem .9rem; }
-.branch-twigs a { font-size: .91rem; text-underline-offset: .22rem; text-decoration: underline; text-decoration-color: #bcb0a8; }
-.branch-twigs a:hover { text-decoration-color: currentColor; }
 @media(max-width: 760px) {
   .study-plan ol,.record-body.illustrated { grid-template-columns: 1fr; }
   .work-search,.work-search input { width: 100%; }
@@ -212,8 +183,85 @@
   .catalog-index { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .index-card { flex-direction: column; justify-content: center; gap: .25rem; padding: .4rem .15rem; text-align: center; }
   .index-card small { font-size: .68rem; }
-  .branch-lanes { gap: 1.2rem; grid-template-columns: minmax(0,1fr); }
-  .branch-fork { height: 1.8rem; }
-  .branch-fork .side-branch { display: none; }
-  .branch-lane#physical { margin-left: 1rem; padding-left: 1rem; border-top: none; border-left: 1px solid #b7a999; }
+}
+
+/* AMBR case study. Fleet telemetry and staging inventory belong to their own views. */
+.work-mark[data-entry="work-amber"] { background: #0a1958; padding: .22rem; }
+.amber-case { display: grid; grid-template-columns: minmax(12rem,.85fr) minmax(0,1.65fr); color: white; background: #060f3a; border-radius: .7rem; overflow: hidden; margin-bottom: 1.3rem; }
+.amber-identity { display: flex; flex-direction: column; justify-content: space-between; background: #0a1958; }
+.amber-identity img { display: block; width: 100%; aspect-ratio: 1.9; object-fit: cover; }
+.amber-metrics { display: grid; gap: .3rem; padding: clamp(.9rem,2.1vw,1.55rem); }
+.amber-metrics strong { font-size: clamp(1.35rem,2.2vw,2rem); letter-spacing: -.055em; }
+.amber-metrics span { font-size: .85rem; }
+.amber-metrics small { color: #b2c3e1; font: .68rem/1.5 ui-monospace,monospace; }
+.amber-system { padding: clamp(.95rem,2.4vw,2rem); }
+.amber-switch { display: flex; flex-wrap: wrap; gap: .2rem .8rem; border-bottom: 1px solid #354268; }
+.amber-switch button { color: #c2cee5; padding: .4rem 0 .55rem; font-size: .85rem; min-height: 44px; border-bottom: 2px solid transparent; }
+.amber-switch button[aria-pressed="true"] { color: #00e6b2; border-bottom-color: currentColor; }
+.amber-diagram h4 { font-size: clamp(1.25rem,2.3vw,1.85rem); line-height: 1.15; letter-spacing: -.045em; margin: 1.2rem 0; }
+.nex-plate { display: block; }
+.nex-plate img { width: 100%; height: auto; background: #faf9f5; border-radius: .3rem; }
+.nex-plate span { display: inline-block; color: #a1e9db; font-size: .8rem; padding-block: .6rem .2rem; text-decoration: underline; text-underline-offset: .2em; }
+.amber-diagram ol { display: grid; gap: .75rem; }
+.amber-diagram li { position: relative; padding-left: 1.05rem; }
+.amber-diagram li::before { content: ''; position: absolute; left: .08rem; top: .6rem; width: .34rem; height: .34rem; background: #00e6b2; border-radius: 50%; }
+.amber-diagram li:not(:last-child)::after { content: ''; position: absolute; left: .22rem; top: .94rem; bottom: -1.33rem; border-left: 1px solid #437074; }
+.amber-diagram li strong,.amber-diagram li span { display: block; }
+.amber-diagram li strong { font-size: .92rem; }
+.amber-diagram li span { font-size: .8rem; color: #c4d1e5; }
+.record-detail[data-entry="work-amber"] dt { color: #005d8b; }
+.record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem; }
+.record-detail[data-entry="work-amber"] dd { margin-top: .3rem; font-size: .91rem; }
+
+/* The plot and its specimen share one data selection, including on touch screens. */
+.research-atlas { --paper: #fbfaf5; --stem: #227060; --wash: #e1f1e8; margin: clamp(2rem,4vw,4rem) 0; border-block: 1px solid #adafa4; }
+.research-atlas[data-family="physical"] { --stem: #895130; --wash: #f7ebdb; }
+.atlas-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; }
+.atlas-head h3 { color: #2d3932; font: italic clamp(1.65rem,3.6vw,3.4rem)/1.12 Georgia,serif; letter-spacing: -.055em; }
+.atlas-switch { display: flex; gap: .25rem; padding: .23rem; border: 1px solid #c8c9bf; border-radius: .55rem; }
+.atlas-switch button { padding: .55rem .9rem; border-radius: .35rem; font: 600 .9rem/1.25 'DM Sans',sans-serif; color: #3c4c42; text-align: left; }
+.atlas-switch button small { display: block; font: .69rem/1.4 ui-monospace,monospace; margin-top: .15rem; }
+.atlas-switch button[aria-pressed="true"] { background: #243a32; color: white; }
+.atlas-switch button:hover:not([aria-pressed="true"]) { background: #e4e7dd; }
+.atlas-spread { background: var(--paper); display: grid; grid-template-columns: minmax(0,1.85fr) minmax(15.5rem,1fr); align-items: stretch; border-top: 1px solid #cccfc3; }
+.atlas-plot { position: relative; min-width: 0; height: clamp(25rem,34vw,32rem); margin: 1rem .75rem 1rem 1.3rem; align-self: center; }
+.atlas-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.atlas-lines path { stroke: #acb9af; stroke-width: 1.15; vector-effect: non-scaling-stroke; transition: stroke .25s,stroke-width .25s; }
+.atlas-lines path[data-lit="true"] { stroke: var(--stem); stroke-width: 2.8; }
+.atlas-junction,.atlas-tip { position: absolute; }
+.atlas-junction i,.atlas-tip i { width: .44rem; height: .44rem; border: 1px solid var(--stem); background: var(--paper); border-radius: 50%; display: block; }
+.atlas-junction i { transform: translate(-50%,-50%); }
+.atlas-junction[data-lit="true"] i { background: var(--stem); }
+.atlas-junction span { position: absolute; left: 0; bottom: .55rem; transform: translateX(-50%); white-space: nowrap; color: #445348; font: italic clamp(.9rem,1.45vw,1.24rem)/1.05 Georgia,serif; background: var(--paper); padding: 0 .25rem; }
+.atlas-tip { display: flex; align-items: center; gap: .55rem; min-height: 36px; max-width: 39%; border-radius: .3rem; padding: .25rem .55rem .25rem 0; text-align: left; color: #34443b; font-size: clamp(.81rem,1.28vw,1.1rem); line-height: 1.2; transform: translate(-.22rem,-50%); transition: color .18s,background .18s; }
+.atlas-tip i { flex: none; }
+.atlas-tip[aria-pressed="true"] { background: var(--wash); color: #152b23; font-weight: 600; }
+.atlas-tip[aria-pressed="true"] i { background: var(--stem); box-shadow: 0 0 0 3px var(--wash); }
+.atlas-tip:hover { color: var(--stem); text-decoration: underline; text-underline-offset: .2rem; }
+.atlas-preview { border-left: 1px solid #d4d6cc; padding: clamp(1.15rem,2.4vw,2.25rem); align-content: center; background: #f1f2ea; }
+.atlas-sample > img { width: 100%; height: clamp(6rem,10vw,8.5rem); margin: .8rem 0 1.05rem; }
+.atlas-figure { object-fit: contain; background: #fff; border-radius: .3rem; }
+.atlas-sample img[src$="ambr-agents.webp"] { object-fit: cover; }
+.atlas-logo { object-fit: contain; padding: .8rem; background: #fff; }
+.atlas-path,.atlas-sample > small { color: #47594c; font: .73rem/1.45 ui-monospace,monospace; }
+.atlas-path { margin-bottom: .8rem; }
+.atlas-path span { color: #818c80; }
+.atlas-sample h4 { font: 500 clamp(1.55rem,2.6vw,2.35rem)/1.05 Georgia,serif; letter-spacing: -.05em; margin: .45rem 0 .7rem; }
+.atlas-sample h4 + p { color: #405047; font-size: .91rem; line-height: 1.55; }
+.atlas-sample a { display: inline-flex; gap: .8rem; align-items: center; min-height: 44px; color: #214e40; text-decoration: underline; text-underline-offset: .22rem; font-weight: 600; font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-sample,.amber-diagram { animation: profile-enter .23s ease-out both; }
+}
+@media (max-width: 760px) {
+  .amber-case,.record-detail[data-entry="work-amber"] .record-body dl { grid-template-columns: 1fr; }
+  .amber-identity { display: grid; grid-template-columns: 36% minmax(0,1fr); align-items: stretch; }
+  .amber-identity img { height: 100%; aspect-ratio: auto; object-fit: contain; background: #0a1958; }
+  .amber-metrics { gap: .15rem; }
+  .atlas-head { align-items: flex-start; flex-direction: column; }
+  .atlas-spread { grid-template-columns: minmax(0,1fr); }
+  .atlas-preview { border-left: none; border-top: 1px solid #d4d6cc; }
+  .atlas-plot { margin: .4rem .4rem .4rem .9rem; height: 25rem; }
+  .research-atlas[data-family="physical"] .atlas-plot { height: 20rem; }
+  .atlas-tip { min-height: 44px; }
+  .atlas-sample > img { width: min(100%,16rem); height: 7rem; }
 }

@@ -24,12 +24,13 @@ export const academic: WorkEntry[] = papers.map(p => ({
 
 export const experience: WorkEntry[] = [
   {
-    id: 'work-amber', thumbnail: '/slides/phd-portfolio-assets/amber_logo.png', title: 'Amber Group · NEX & WeKnora', meta: 'Apr 2026 – present', role: 'AI Research Intern',
+    id: 'work-amber', thumbnail: '/media/ambr-logo.svg', title: 'Amber Group · NEX & WeKnora', meta: 'Apr 2026 – present', role: 'AI Research Intern',
+    image: '/media/ambr-agents.webp', alt: 'AMBR wordmark on the company’s mint-to-blue background.',
     fields: [
-      ['System', 'NEX coordinates work that crosses agents and sessions. WeKnora connects meeting records to the employee profiles they inform.'],
-      ['My contribution', 'I built the persistent Go workflow layer for ownership, task dependencies, versioned artifacts and pause/resume. I also worked on the ontology that traces profile updates back to a meeting record.'],
-      ['Research link', 'Identical agent templates developed different routines as people curated their skills. Watching a recipient repair an otherwise valid output gave me a concrete signal to study.'],
-    ], links: [['Explore the NEX architecture', slidesHref + '#sys-amber']],
+      ['NEX · Multi-agent workflows', 'I built the Go layer that keeps a task alive across agents and sessions. It records who owns the work, which tasks must finish first and which artifact a reviewer saw. After a pause, the next agent can resume from that state.'],
+      ['WeKnora · Enterprise knowledge', 'MeetingBot turns a recording into a transcript and notes. I maintained the ontology that connects each employee profile update to the version of the meeting record that supports it.'],
+      ['Research link', 'Employees started with identical Buddy agents and taught them different routines. When a colleague had to repair an agent’s handoff, I wanted to know whether the next agent could learn from that correction.'],
+    ], links: [['NEX architecture', slidesHref + '#sys-amber'], ['Meeting-to-profile ontology', slidesHref + '#sys-weknora'], ['AMBR agents', 'https://www.ambr.io/agents']],
   },
   {
     id: 'work-novoai', thumbnail: '/slides/phd-portfolio-assets/novoai_logo.png', title: 'NOVOAI · Policy verification', meta: 'Oct 2025 – Apr 2026', role: 'LLM Full-Stack Intern',
