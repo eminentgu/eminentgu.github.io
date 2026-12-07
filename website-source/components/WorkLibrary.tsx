@@ -1,4 +1,5 @@
 import { GallerySwitch } from './GallerySwitch';
+import { useCardSwipe } from './useCardSwipe';
 import { AmberCase } from './AmberCase';
 import { WorkMark } from './WorkCards';
 import { useEffect, useRef, useState } from 'react';
@@ -23,7 +24,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const detailId = section + '-detail';
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(entries[0].id);
-  const touch = useRef<{ x: number; y: number } | null>(null);
   const library = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -55,10 +55,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
     setSelected(id);
     window.history.replaceState(null, '', '#' + id);
   }
-  function moveToRecord(id: string) {
-    select(id);
-    document.getElementById(detailId)?.scrollIntoView({ block: 'start' });
-  }
+  const swipe = useCardSwipe(matches.length > 1, travel => select(travel < 0 ? previous.id : next.id));
+
 
   return (
     <section id={section} className="work-library" ref={library} aria-labelledby={section + '-title'}>
@@ -89,39 +87,15 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 if (event.key === 'ArrowRight') select(next.id);
               }}
               tabIndex={0}
-              onTouchStart={event => {
-                const point = event.touches[0];
-                touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button,[role="radiogroup"]')
-                  ? { x: point.clientX, y: point.clientY } : null;
-              }}
-              onTouchMove={event => {
-                const start = touch.current;
-                if (!start || event.touches.length !== 1 || matches.length < 2) {
-                  event.currentTarget.style.removeProperty('--card-drag');
-                  return;
-                }
-                const point = event.touches[0];
-                const dx = point.clientX - start.x;
-                if (Math.abs(dx) > 8 && Math.abs(dx) > 1.6 * Math.abs(point.clientY - start.y)) {
-                  event.currentTarget.style.setProperty('--card-drag', Math.max(-36, Math.min(36, dx * .4)) + 'px');
-                }
-              }}
-              onTouchCancel={event => {
-                touch.current = null;
-                event.currentTarget.style.removeProperty('--card-drag');
-              }}
-              onTouchEnd={event => {
-                event.currentTarget.style.removeProperty('--card-drag');
-                const start = touch.current;
-                touch.current = null;
-                if (!start || matches.length < 2 || event.touches.length || window.getSelection()?.toString()) return;
-                const dx = event.changedTouches[0].clientX - start.x;
-                const dy = event.changedTouches[0].clientY - start.y;
-                if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
-                  if (dx < 0) select(next.id); else select(previous.id);
-                }
-              }}>
-              <header className="record-titlebar">
+              {...swipe}>
+              {matches.length > 1 && <div className="deck-tools" role="group" aria-label={t('Browse records', '浏览条目')}>
+                <button type="button" onClick={() => select(previous.id)} aria-label={t('Previous record', '上一项')}>←</button>
+                <span className="deck-position">{at + 1} / {matches.length}
+                  <span className="swipe-hint"> · {t('Swipe to browse', '左右滑动切换')}</span>
+                </span>
+                <button type="button" onClick={() => select(next.id)} aria-label={t('Next record', '下一项')}>→</button>
+              </div>}
+              <header key={current.id} className="record-titlebar">
                 <div className="record-credit">
                   <WorkMark entry={current} />
                   <p className="byline">{current.meta} <span> / </span> {current.role}</p>
@@ -140,12 +114,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   </div>
                 </div>
               </div>
-              {matches.length > 1 && <footer className="deck-tools" aria-label={t('Browse records', '浏览条目')}>
-                <button type="button" onClick={() => moveToRecord(previous.id)}
-                  aria-label={t('Previous record', '上一项')}>← <span>{previous.title.split(' · ')[0]}</span></button>
-                <button type="button" onClick={() => moveToRecord(next.id)}
-                  aria-label={t('Next record', '下一项')}><span>{next.title.split(' · ')[0]}</span> →</button>
-              </footer>}
             </article>
           </div> : <div className="no-matches"><p>{t('No matches for “' + query + '”.','没有找到与「' + query + '」匹配的记录。')}</p><button type="button" onClick={() => setQuery('')}>{t("Clear search","清空搜索")}</button></div>}
         </div>

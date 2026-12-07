@@ -25,7 +25,7 @@ export const Hero: React.FC = () => {
     </div>
     <figure className="conference-print" id="notes">
       <a href="https://x.com/eminentgu/status/2027225743659602253" aria-label={t("Original AAAI 2026 conference post on X", "在 X 上查看 AAAI 2026 会议原帖")}>
-        <div className="photo-window"><img src="/media/aaai-2026.webp" alt={t("My photo from the AAAI conference, with the conference letters in the foreground", "我在 AAAI 会场拍摄的照片，前景是大会标识。")} width="1400" height="1050" fetchPriority="high" /></div>
+        <div className="photo-window"><img data-glisse-backdrop="" src="/media/aaai-2026.webp" alt={t("My photo from the AAAI conference, with the conference letters in the foreground", "我在 AAAI 会场拍摄的照片，前景是大会标识。")} width="1400" height="1050" fetchPriority="high" /></div>
       </a>
       <figcaption><strong>AAAI 2026</strong><a href="https://x.com/eminentgu/status/2027225743659602253">{t("MRPD poster presentation ↗", "MRPD 海报展示 ↗")}</a></figcaption>
     </figure>

@@ -1,5 +1,7 @@
+import { Glass } from 'glisse';
 import { useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
+import { useCardSwipe } from './useCardSwipe';
 import { ProjectLoupe } from './ProjectLoupe';
 import { LanguageSwitch, useLocale } from '../locale';
 
@@ -93,8 +95,11 @@ export function DarkSide({ onBack }: DarkSideProps) {
   const { t, lang } = useLocale();
   const [selected, setSelected] = useState(gallery[0].name);
   const project = gallery.find(({ name }) => name === selected) ?? gallery[0];
+  const index = gallery.indexOf(project);
+  const swipe = useCardSwipe(true, direction => setSelected(gallery[(index + direction + gallery.length) % gallery.length].name));
   return <div className="portfolio web-edition" data-theme="light">
     <header className="portfolio-header"><div className="portfolio-shell web-nav">
+      <Glass variant="clear" className="header-glass" aria-hidden="true" />
       <a href="#hero">← {t('Research homepage','研究主页')}</a><LanguageSwitch /></div></header>
     <main className="wrap">
       <div className="web-intro">
@@ -105,13 +110,14 @@ export function DarkSide({ onBack }: DarkSideProps) {
       <section className="web-gallery" aria-label={t('Investment portfolio','投资项目')}>
         <GallerySwitch className="project-index" items={choices} value={project.name} onValueChange={setSelected}
           aria-label={t('Choose an investment','选择投资项目')} aria-controls="project-detail" />
-        <article className="gallery-card" id="project-detail" aria-labelledby="project-name">
+        <article className="gallery-card" id="project-detail" aria-labelledby="project-name" {...swipe}>
           <div className="project-scene">
-            <img key={project.name} className="project-image" src={project.imageUrl}
+            <img key={project.name} className="project-image" data-glisse-backdrop="" src={project.imageUrl}
               alt={t(project.alt[0],project.alt[1])} fetchPriority="high" />
             <ProjectLoupe key={project.imageUrl} src={project.imageUrl} />
           </div>
           <div className="project-notes" key={selected}>
+            <span className="swipe-hint deck-position">{index + 1} / {gallery.length} · {t('Swipe to browse', '左右滑动切换')}</span>
             <header>
               <p className="project-sector">{t(project.sector[0],project.sector[1])}</p>
               <h2 id="project-name" lang="en">{project.name}</h2>
