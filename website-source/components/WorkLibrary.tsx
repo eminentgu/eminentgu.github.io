@@ -1,5 +1,5 @@
 import { animate } from 'motion/mini';
-import { WorkCards } from './WorkCards';
+import { NeighborCard, WorkCards, WorkMark } from './WorkCards';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
 
@@ -17,6 +17,8 @@ export function WorkLibrary() {
   const [tab, setTab] = useState(0);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(academic[0].id);
+  const direction = useRef(1);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const library = useRef<HTMLElement>(null);
   const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -49,11 +51,20 @@ export function WorkLibrary() {
   });
   const current = matches.find(e => e.id === selected) || matches[0];
 
+  const at = matches.indexOf(current);
+  const previous = matches[(at - 1 + matches.length) % matches.length];
+  const next = matches[(at + 1) % matches.length];
+  function select(id: string, travel = matches.findIndex(e => e.id === id) >= at ? 1 : -1) {
+    direction.current = travel;
+    setSelected(id);
+    window.history.replaceState(null, '', '#' + id);
+  }
+
   useLayoutEffect(() => {
     const panel = detail.current;
     if (!panel || !panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timing = { duration: 0.28, ease: [0.2, 0.75, 0.25, 1] as const };
-    const transitions = [animate(panel, { opacity: [0.65, 1], transform: ['translateY(7px)', 'translateY(0px)'] }, timing)];
+    const timing = { duration: 0.35, ease: [0.2, 0.75, 0.25, 1] as const };
+    const transitions = [animate(panel, { opacity: [0.65, 1], transform: [`translateX(${direction.current * 24}px) rotate(${direction.current * 1.2}deg)`, 'translateX(0px) rotate(0deg)'] }, timing)];
     const figure = panel.querySelector<HTMLElement>('.record-figure');
     if (figure) transitions.push(animate(figure, { clipPath: ['inset(0 12% 0 0)', 'inset(0 0% 0 0)'] }, timing));
     panel.querySelectorAll<HTMLElement>('dl > div').forEach((field, i) => {
@@ -86,12 +97,40 @@ export function WorkLibrary() {
         <div id="work-results" role="tabpanel" aria-labelledby={tabs[tab].id}>
           <p className="result-line" role="status">{query.trim() ? matches.length + ' matching records' : tab === 0 ? '5 peer-reviewed papers · 2 preprints · 2 submitted manuscripts' : '4 internships · 2 projects'}</p>
           {current ? <div className="catalog">
-            <WorkCards entries={matches} active={current.id} select={id => {
-              setSelected(id);
-              window.history.replaceState(null, '', '#' + id);
-            }} />
-            <article key={current.id} ref={detail} className="record-detail" id="record-detail" aria-labelledby={current.id}>
-              <p className="byline">{current.meta} <span> / </span> {current.role}</p>
+            <WorkCards entries={matches} active={current.id} select={select} />
+            <div className="card-deck" role="region" aria-label="Work reader" tabIndex={0}
+              onKeyDown={event => {
+                if (matches.length < 2 || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+                event.preventDefault();
+                if (event.key === 'ArrowRight') select(next.id, 1); else select(previous.id, -1);
+              }}>
+            <div className="deck-tools" aria-label="Record navigation">
+              <button type="button" disabled={matches.length < 2} onClick={() => select(previous.id, -1)} aria-label="Previous record">←</button>
+              <span role="status" aria-label="Record position">{String(at + 1).padStart(2, '0')} / {String(matches.length).padStart(2, '0')}</span>
+              <button type="button" disabled={matches.length < 2} onClick={() => select(next.id, 1)} aria-label="Next record">→</button>
+            </div>
+            <div className="deck-stage" data-single={matches.length === 1}>
+              {matches.length > 2 && <NeighborCard entry={previous} side="previous" choose={() => select(previous.id, -1)} />}
+              {matches.length > 1 && <NeighborCard entry={next} side="next" choose={() => select(next.id, 1)} />}
+            <article key={current.id} ref={detail} className="record-detail" id="record-detail" aria-labelledby={current.id}
+              onTouchStart={event => {
+                const point = event.touches[0];
+                touch.current = event.touches.length === 1 && !(event.target as Element).closest('a,button')
+                  ? { x: point.clientX, y: point.clientY } : null;
+              }}
+              onTouchCancel={() => { touch.current = null; }}
+              onTouchEnd={event => {
+                const start = touch.current;
+                touch.current = null;
+                if (!start || matches.length < 2 || event.touches.length || window.getSelection()?.toString()) return;
+                const dx = event.changedTouches[0].clientX - start.x;
+                const dy = event.changedTouches[0].clientY - start.y;
+                if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
+                  if (dx < 0) select(next.id, 1); else select(previous.id, -1);
+                }
+              }}>
+              <div className="record-credit"><WorkMark entry={current} />
+                <p className="byline">{current.meta} <span> / </span> {current.role}</p></div>
               <h3 id={current.id}>{current.title}</h3>
               <div className={"record-body" + (current.image ? " illustrated" : "")}>
               {current.image && <a className="record-figure" href={current.image} aria-label={'Open full-size figure for ' + current.title}><img src={current.image} alt={current.alt} loading="lazy" /></a>}
@@ -99,6 +138,7 @@ export function WorkLibrary() {
               {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
               </div></div>
             </article>
+            </div></div>
           </div> : <div className="no-matches"><p>No matches for “{query}”.</p><button type="button" onClick={() => setQuery('')}>Clear search</button></div>}
         </div>
       </div>

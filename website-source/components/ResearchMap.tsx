@@ -16,7 +16,7 @@ export const ResearchMap = () => (
           <li><h4>Keep a rule only if it transfers</h4><p>An independent verifier checks the repair on held-out tasks. Split a skill library only when a rule helps one family of tasks and hurts another. Measure the rework saved against the cost of storing and retrieving the rule.</p></li>
           <li><h4>Change the partner</h4><p>Clear the shared history and test the agent alone and with a stranger. Swap the learned skills, then merge them into an equally sized shared pool. If the gains vanish with a new partner, they depended on that pairing.</p></li>
         </ol>
-        <a className="text-link" href={slidesHref + '#proposal'}>Explore the experimental design ↗</a>
+        <a className="text-link" href={slidesHref + '#proposal-experiments'}>Explore the experimental design ↗</a>
       </div>
 
     </div>
