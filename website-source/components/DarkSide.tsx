@@ -9,17 +9,17 @@ const CERTS = [
   {
     title: "Smart Contracts",
     issuer: "University at Buffalo",
-    url: "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~B72FCO5VQ4IM/CERTIFICATE_LANDING_PAGE~B72FCO5VQ4IM.jpeg"
+    url: "/media/certificate-1.webp"
   },
   {
     title: "Blockchain Basics",
     issuer: "University at Buffalo",
-    url: "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~5UA743PXWH2C/CERTIFICATE_LANDING_PAGE~5UA743PXWH2C.jpeg"
+    url: "/media/certificate-2.webp"
   },
   {
     title: "Decentralized Applications (Dapps)",
     issuer: "The State University of New York",
-    url: "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~R8FHCKZEDDFL/CERTIFICATE_LANDING_PAGE~R8FHCKZEDDFL.jpeg"
+    url: "/media/certificate-3.webp"
   }
 ];
 
@@ -28,35 +28,35 @@ const INVESTMENTS = [
     name: "FortyTwo",
     round: "Seed Round",
     url: "https://fortytwo.network/",
-    imageUrl: "https://pbs.twimg.com/media/Gcey2ShaMAUT8NC?format=jpg&name=4096x4096",
+    imageUrl: "/media/fortytwo.webp",
     description: "FortyTwo redesigns the Mixture of Experts (MoE) LLM architecture by turning each expert into a standalone specialized model on the network. This creates a new way to build AI — an infinitely growing and evolving swarm."
   },
   {
     name: "VAST",
     round: "Series A",
     url: "https://www.vastspace.com/",
-    imageUrl: "https://pbs.twimg.com/media/G2XLGOOacAAAT3u?format=jpg&name=medium",
+    imageUrl: "/media/vast.webp",
     description: "Vast is the only operational commercial space station company to have flown and operated its own spacecraft in orbit. Building the infrastructure for the future of human presence in space."
   },
   {
     name: "Apptronik",
     round: "Series B",
     url: "https://apptronik.com/",
-    imageUrl: "https://pbs.twimg.com/media/GmVqVhba8AEPhJF?format=jpg&name=4096x4096",
+    imageUrl: "/media/apptronik.webp",
     description: "Participated in the $5B valuation Series B via SPV. Apptronik develops AI-powered humanoid robots like Apollo, designed to address the $40T physical labor market. Partnering exclusively with Google DeepMind, they are leading the frontier of embodied intelligence for global logistics and manufacturing."
   },
   {
     name: "NEURA Robotics",
     round: "Series C",
     url: "https://neura-robotics.com/",
-    imageUrl: "https://neura-robotics.com/wp-content/uploads/2026/02/4NE1_Working_2-1-scaled.webp",
+    imageUrl: "/media/neura.webp",
     description: "NEURA is the only company worldwide that designs and manufactures intelligent, cognitive robots in-house. Their mission is to expand the capabilities of collaborative robots with cognitive skills, creating seamless interaction between humans and machines."
   },
   {
     name: "Beezie",
     round: "Pre-TGE / Strategic",
     url: "https://docs.beezie.com/",
-    imageUrl: "https://pbs.twimg.com/profile_banners/1610298435973906432/1778328926/1500x500",
+    imageUrl: "/media/beezie.webp",
     description: "Beezie is a digital claw machine and marketplace live on Base & Flow, transforming the world of collectibles from trading cards to watches. Merging real-world assets with digital experiences, Beezie makes it simple to trade and vault real assets on-chain with instant liquidity, secure Brink's vaulting, and partnerships with platforms like OpenSea and TAG Grading."
   }
 ];
@@ -75,13 +75,17 @@ export const DarkSide: React.FC<DarkSideProps> = ({ onBack }) => {
     <div className="min-h-screen bg-black text-white font-mono selection:bg-red-900 selection:text-white pb-20 overflow-x-hidden">
       {/* Background Ambience */}
       <div className="fixed inset-0 nebula-red opacity-40 pointer-events-none z-0"></div>
-      <div className="fixed inset-0 pointer-events-none opacity-20 z-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+      <div className="fixed inset-0 pointer-events-none opacity-20 z-0 bg-[url('/media/carbon-fibre.png')]"></div>
       
       {/* Scrollable Content */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6">
         
+        <a href="#hero" className="inline-block pt-6 text-sm text-zinc-300 hover:text-white">
+          <span aria-hidden="true">← </span>Research homepage
+        </a>
+
         {/* HEADER SECTION */}
-        <header className="pt-24 pb-16 text-center">
+        <header className="pt-12 pb-16 text-center">
           <h2 className="text-red-600 text-xs tracking-[0.5em] uppercase mb-12 opacity-80 sith-glow font-bold animate-pulse">
             [ SITH HOLOCRON ARCHIVE: SECURE ACCESS ]
           </h2>
@@ -161,7 +165,7 @@ export const DarkSide: React.FC<DarkSideProps> = ({ onBack }) => {
             <div className="relative h-64 bg-black/80 rounded border border-red-900/20 flex flex-col justify-center overflow-hidden group">
                 <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_center,red_0%,transparent_70%)]"></div>
                 <img 
-                  src="https://pbs.twimg.com/media/G8nKN8JWAAEbT8X?format=jpg&name=large" 
+                  src="/media/on-chain.webp"
                   alt="On-chain activity" 
                   className="w-full h-full object-contain opacity-80 transition-all duration-700"
                 />
@@ -184,7 +188,7 @@ export const DarkSide: React.FC<DarkSideProps> = ({ onBack }) => {
                 
                 <div className="md:col-span-2 flex flex-col gap-4">
                   <div className="aspect-video w-full rounded overflow-hidden border border-zinc-800 group-hover:border-red-500 transition-colors">
-                    <img src={inv.imageUrl} alt={inv.name} className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" />
+                    <img src={inv.imageUrl} alt={inv.name} loading="lazy" decoding="async" className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" />
                   </div>
                   <div className="mt-2">
                     <h4 className="text-red-500 text-4xl font-black italic uppercase group-hover:tracking-wider transition-all duration-500">{inv.name}</h4>
@@ -220,7 +224,7 @@ export const DarkSide: React.FC<DarkSideProps> = ({ onBack }) => {
             {CERTS.map((cert, idx) => (
               <div key={idx} className="group relative overflow-hidden bg-zinc-950 border border-zinc-800 hover:border-red-600 transition-all duration-500 rounded-sm">
                 <div className="aspect-video w-full overflow-hidden transition-all">
-                  <img src={cert.url} alt={cert.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
+                  <img src={cert.url} alt={cert.title} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" />
                 </div>
                 <div className="p-6">
                   <h5 className="text-red-500 font-bold uppercase text-sm mb-1 tracking-tighter">{cert.title}</h5>
