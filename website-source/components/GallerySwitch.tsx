@@ -1,9 +1,19 @@
-import type { CSSProperties } from 'react';
-import { SegmentedControl, type SegmentedControlProps } from 'glisse';
+import type { ReactNode } from 'react';
 
-export function GallerySwitch({ className, items, ...props }: Omit<SegmentedControlProps, 'size'>) {
-  const base = className ? `gallery-switch-base ${className}-base` : 'gallery-switch-base';
-  return <div className={base} style={{ '--choice-count': items.length } as CSSProperties}>
-    <SegmentedControl {...props} items={items} size="lg" className={`gallery-switch ${className ?? ''}`} />
+interface ChoiceProps {
+  className?: string;
+  items: { value: string; label: ReactNode }[];
+  value: string;
+  onValueChange: (value: string) => void;
+  'aria-label': string;
+  'aria-controls'?: string;
+}
+
+export function GallerySwitch({ className, items, value, onValueChange, 'aria-controls': controls, ...label }: ChoiceProps) {
+  return <div className={`choice-list ${className ?? ''}`} role="group" {...label}>
+    {items.map(item => <button type="button" key={item.value} aria-pressed={item.value === value}
+      aria-controls={controls} onClick={() => onValueChange(item.value)}>
+      {item.label}
+    </button>)}
   </div>;
 }

@@ -10,7 +10,7 @@ const english = [
     evidence: 'NEX fleet · 7 days to 1 Dec 2026',
   },
   {
-    name: 'Knowledge layer', title: 'From meeting to employee profile',
+    name: 'WeKnora', title: 'From meeting to employee profile',
     steps: [['MeetingBot', 'A recording becomes a transcript and notes'], ['WeKnora', 'A versioned record supports a profile update'], ['Employee profile', 'The update links back to its meeting evidence']],
     metric: '2,837 source docs', context: '6,162 linked wiki pages · 270 profiles',
     evidence: 'WeKnora staging inventory · 17 Nov 2026',
@@ -20,7 +20,7 @@ const english = [
 const chinese = [
   { name:'NEX 工作流', title:'一个任务，跨会话接续', steps:[], metric:'18,001 次运行',
     context:'298 个智能体 · 261 名活跃员工', evidence:'NEX 全系统 · 截至 2026 年 12 月 1 日的七天' },
-  { name:'企业知识层', title:'从会议记录到员工画像',
+  { name:'WeKnora 知识层', title:'从会议记录到员工画像',
     steps:[['MeetingBot','将录音整理为文字稿和纪要'],['WeKnora','以特定版本的记录作为画像更新的依据'],['员工画像','每次更新都能追溯到原始会议证据']],
     metric:'2,837 篇源文档', context:'6,162 个关联 Wiki 页面 · 270 份员工画像', evidence:'WeKnora 预发布环境 · 2026 年 11 月 17 日' },
 ];
