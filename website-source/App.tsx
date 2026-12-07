@@ -59,7 +59,7 @@ export default function App() {
   if (web3) return <DarkSide onBack={() => { window.location.hash = 'hero'; }} />;
 
   return (
-    <div className="portfolio">
+    <div className="portfolio" data-theme="light">
       <a className="skip" href="#hero">{t("Skip to profile","跳到个人介绍")}</a>
       <Header name={t("Xiang Gu","顾翔")} navLinks={navLinks.map(link => ({ ...link, label:t(link.label,link.zh) }))} activeSection={activeSection} slidesHref={slidesHref} />
       <main>

@@ -1,3 +1,4 @@
+import { Glass } from 'glisse';
 import { animate } from 'motion/mini';
 import { AmberCase } from './AmberCase';
 import { NeighborCard, WorkCards, WorkMark } from './WorkCards';
@@ -95,11 +96,11 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 event.preventDefault();
                 if (event.key === 'ArrowRight') select(next.id, 1); else select(previous.id, -1);
               }}>
-            <div className="deck-tools" aria-label={t("Record navigation","切换条目")}>
+            <Glass variant="regular" className="deck-tools" role="group" aria-label={t("Record navigation","切换条目")}>
               <button type="button" disabled={matches.length < 2} onClick={() => select(previous.id, -1)} aria-label={t("Previous record","上一项")}>←</button>
               <span role="status" aria-label={t("Record position","当前位置")}>{String(at + 1).padStart(2, '0')} / {String(matches.length).padStart(2, '0')}</span>
               <button type="button" disabled={matches.length < 2} onClick={() => select(next.id, 1)} aria-label={t("Next record","下一项")}>→</button>
-            </div>
+            </Glass>
             <div className="deck-stage" data-single={matches.length === 1}>
               {matches.length > 2 && <NeighborCard entry={previous} side="previous" choose={() => select(previous.id, -1)} />}
               {matches.length > 1 && <NeighborCard entry={next} side="next" choose={() => select(next.id, 1)} />}
