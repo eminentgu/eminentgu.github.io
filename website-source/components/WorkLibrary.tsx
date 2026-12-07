@@ -1,3 +1,4 @@
+import { GlassPanel } from './GlassPanel';
 import { Button, Glass, Slider } from 'glisse';
 import { animate } from 'motion/mini';
 import { AmberCase } from './AmberCase';
@@ -126,7 +127,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   if (dx < 0) select(next.id, 1); else select(previous.id, -1);
                 }
               }}>
-              <Glass variant="regular" className="reader-glass">
+              <GlassPanel className="reader-glass">
                 <div className="record-cover">
                   {cover && <img data-glisse-backdrop="" className="record-cover-image" src={cover} alt="" loading="lazy" />}
                   <Glass variant="regular" className="record-titlebar">
@@ -149,7 +150,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                     </div>
                   </div>
                 </div>
-              </Glass>
+              </GlassPanel>
             </article>
             </div></div>
           </div> : <div className="no-matches"><p>{t('No matches for “' + query + '”.','没有找到与「' + query + '」匹配的记录。')}</p><button type="button" onClick={() => setQuery('')}>{t("Clear search","清空搜索")}</button></div>}

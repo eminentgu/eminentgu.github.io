@@ -1,4 +1,4 @@
-import { Glass } from 'glisse';
+import { GlassPanel } from './GlassPanel';
 import { GallerySwitch } from './GallerySwitch';
 import { useState } from 'react';
 import { useLocale } from '../locale';
@@ -31,15 +31,15 @@ export function AmberCase() {
   const systems = lang === 'zh' ? chinese : english;
   const [index, setIndex] = useState(0);
   const system = systems[index];
-  return <Glass variant="regular" className="amber-case">
+  return <GlassPanel className="amber-case">
     <div className="amber-banner">
       <img className="amber-art" data-glisse-backdrop="" src="/media/ambr-agents.webp" alt="" loading="lazy" />
-      <Glass variant="regular" className="amber-titlebar">
+      <GlassPanel className="amber-titlebar">
         <img className="amber-brand" src="/media/ambr-logo.svg" width="123" height="40" alt="AMBR" />
         <GallerySwitch className="amber-switch" aria-label={t("Explore Amber systems","浏览 Amber 系统")}
           aria-controls="amber-diagram" items={systems.map((s, i) => ({ value: String(i), label: s.name }))}
           value={String(index)} onValueChange={value => setIndex(Number(value))} />
-      </Glass>
+      </GlassPanel>
     </div>
     <div className="amber-metrics"><strong>{system.metric}</strong><span>{system.context}</span><small>{system.evidence}</small></div>
     <div className="amber-system">
@@ -52,5 +52,5 @@ export function AmberCase() {
         </a> : <ol>{system.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol>}
       </div>
     </div>
-  </Glass>;
+  </GlassPanel>;
 }
