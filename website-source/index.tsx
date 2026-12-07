@@ -1,4 +1,5 @@
 import './site.css';
+import './components/record-deck.css';
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';

@@ -1,6 +1,8 @@
 import { GallerySwitch } from './GallerySwitch';
 import { useCardSwipe } from './useCardSwipe';
 import { AmberCase } from './AmberCase';
+import { Glass } from 'glisse';
+import type { WorkEntry } from '../workEntries';
 import { WorkMark } from './WorkCards';
 import { useEffect, useRef, useState } from 'react';
 import { academic, experience } from '../workEntries';
@@ -16,6 +18,38 @@ function normalized(value: string) {
   return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
+type Turn = { from: WorkEntry; to: string; direction: -1 | 1 };
+
+function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'entering' | 'leaving' }) {
+  const { t } = useLocale();
+  const art = current.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current.image || current.thumbnail;
+  return <div className="record-face" data-phase={phase} data-record={current.id}
+    aria-hidden={phase === 'leaving' || undefined} ref={node => { if (node) node.inert = phase === 'leaving'; }}>
+    <Glass className="record-face-glass" variant="regular" aria-hidden="true" />
+    <header className="record-titlebar">
+      {art && <img className="record-heading-art" src={art} data-glisse-backdrop="" alt="" loading="lazy" />}
+      <Glass variant="regular" className="record-heading-glass" aria-hidden="true" />
+      <div className="record-credit">
+        <WorkMark entry={current} />
+        <p className="byline">{current.meta} <span> / </span> {current.role}</p>
+      </div>
+      <h3 id={phase === 'leaving' ? undefined : current.id}>{current.title}</h3>
+    </header>
+    <div className="record-content">
+      {current.id === 'work-amber' && <AmberCase />}
+      <div className={"record-body" + (current.image && current.id !== 'work-amber' ? " illustrated" : "")}>
+        {current.image && current.id !== 'work-amber' && <a className="record-figure" href={current.image} aria-label={t('Open full-size figure for ','查看大图：') + current.title}>
+          <img src={current.image} alt={current.alt} loading="lazy" />
+        </a>}
+        <div>
+          <dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
 export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const { lang, t } = useLocale();
   const { entries, translated } = sections[section];
@@ -24,6 +58,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const detailId = section + '-detail';
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(entries[0].id);
+  const [turn, setTurn] = useState<Turn | null>(null);
   const library = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -32,6 +67,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       const record = entries.find(e => e.id === id);
       if (!record) return;
       setQuery('');
+      setTurn(null);
       setSelected(record.id);
       library.current?.scrollIntoView({ block: 'start' });
     }
@@ -51,11 +87,23 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const at = matches.indexOf(current);
   const previous = matches[(at - 1 + matches.length) % matches.length];
   const next = matches[(at + 1) % matches.length];
-  function select(id: string) {
+  // A system motion change cancels CSS animations without an animationend event.
+  useEffect(() => {
+    if (!turn) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finish = () => { if (preference.matches) setTurn(null); };
+    preference.addEventListener('change', finish);
+    finish();
+    return () => preference.removeEventListener('change', finish);
+  }, [turn]);
+  const transition = turn?.to === current?.id ? turn : null;
+  function select(id: string, direction: -1 | 1 = matches.findIndex(item => item.id === id) < at ? -1 : 1) {
+    if (id === current.id) return;
+    setTurn(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : { from: current, to: id, direction });
     setSelected(id);
     window.history.replaceState(null, '', '#' + id);
   }
-  const swipe = useCardSwipe(matches.length > 1, travel => select(travel < 0 ? previous.id : next.id));
+  const swipe = useCardSwipe(matches.length > 1, travel => select(travel < 0 ? previous.id : next.id, travel));
 
 
   return (
@@ -66,6 +114,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
           <label className="work-search"><span className="sr-only">{t('Search ', '搜索')}{title}</span>
             <input type="search" value={query} placeholder={papers ? t('Search papers, venues, methods…','搜索论文、会议、方法…') : t('Search companies, roles, projects…','搜索公司、职位、项目…')}
               onChange={e => {
+                setTurn(null);
                 setQuery(e.target.value);
                 window.history.replaceState(null, '', '#' + section);
               }} /></label>
@@ -83,36 +132,26 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
             <article className="record-detail" data-entry={current.id} id={detailId} aria-labelledby={current.id}
               onKeyDown={event => {
                 if (event.target !== event.currentTarget || matches.length < 2) return;
-                if (event.key === 'ArrowLeft') select(previous.id);
-                if (event.key === 'ArrowRight') select(next.id);
+                if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+                event.preventDefault();
+                if (event.key === 'ArrowLeft') select(previous.id, -1);
+                else select(next.id, 1);
               }}
               tabIndex={0}
               {...swipe}>
               {matches.length > 1 && <div className="deck-tools" role="group" aria-label={t('Browse records', '浏览条目')}>
-                <button type="button" onClick={() => select(previous.id)} aria-label={t('Previous record', '上一项')}>←</button>
+                <button type="button" onClick={() => select(previous.id, -1)} aria-label={t('Previous record', '上一项')}>←</button>
                 <span className="deck-position">{at + 1} / {matches.length}
                   <span className="swipe-hint"> · {t('Swipe to browse', '左右滑动切换')}</span>
                 </span>
-                <button type="button" onClick={() => select(next.id)} aria-label={t('Next record', '下一项')}>→</button>
+                <button type="button" onClick={() => select(next.id, 1)} aria-label={t('Next record', '下一项')}>→</button>
               </div>}
-              <header key={current.id} className="record-titlebar">
-                <div className="record-credit">
-                  <WorkMark entry={current} />
-                  <p className="byline">{current.meta} <span> / </span> {current.role}</p>
-                </div>
-                <h3 id={current.id}>{current.title}</h3>
-              </header>
-              <div className="record-content">
-                {current.id === 'work-amber' && <AmberCase />}
-                <div className={"record-body" + (current.image && current.id !== 'work-amber' ? " illustrated" : "")}>
-                  {current.image && current.id !== 'work-amber' && <a className="record-figure" href={current.image} aria-label={t('Open full-size figure for ','查看大图：') + current.title}>
-                    <img src={current.image} alt={current.alt} loading="lazy" />
-                  </a>}
-                  <div>
-                    <dl>{current.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-                    {current.links.length > 0 && <div className="reader-links">{current.links.map(([label, url]) => <a key={url} href={url}>{label} ↗</a>)}</div>}
-                  </div>
-                </div>
+              <div className="record-stack" data-direction={transition?.direction === -1 ? 'backward' : 'forward'}
+                onAnimationEnd={event => {
+                  if (event.animationName === 'record-enter') setTurn(null);
+                }}>
+                {transition && <RecordFace key={transition.from.id} current={transition.from} phase="leaving" />}
+                <RecordFace key={current.id} current={current} phase={transition ? 'entering' : 'rest'} />
               </div>
             </article>
           </div> : <div className="no-matches"><p>{t('No matches for “' + query + '”.','没有找到与「' + query + '」匹配的记录。')}</p><button type="button" onClick={() => setQuery('')}>{t("Clear search","清空搜索")}</button></div>}
