@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xiang Gu — PhD Academic & Research Portfolio</title>
+  <style>
+:root {
+  --bg-backdrop: #EAECEF;
+  --bg-slide: #FFFFFF;
+  --bg-tint: #F4F7FB;
+  --bg-subtle: #F8FAFC;
+  --ink-1: #0F172A;
+  --ink-2: #334155;
+  --ink-3: #64748B;
+  --ink-4: #94A3B8;
+  --accent: #1B4D89;
+  --accent-soft: #E8F0FA;
+  --teal: #0F5D5E;
+  --teal-soft: #EEF6F6;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --slide-w: 1280px;
+  --slide-h: 720px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-backdrop);
+  color: var(--ink-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.lang-en {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+body.lang-zh {
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  transform-origin: center center;
+  background: var(--bg-slide);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.14), 0 2px 10px rgba(15, 23, 42, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--bg-slide);
+  padding: 44px 56px 36px 56px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+}
+
+/* Header */
+.s-head {
+  flex-shrink: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.s-title {
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+}
+
+body.lang-zh .s-title {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+.s-lead {
+  margin-top: 7px;
+  font-size: 15.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+  max-width: 1060px;
+}
+
+/* Main Body */
+.s-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 0 14px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Footer */
+.s-foot {
+  flex-shrink: 0;
+  height: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.s-foot a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.s-foot a:hover { text-decoration: underline; }
+
+.page-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* Paper 2-Column Signature Layout (V17 calm proportion, academic depth) */
+.paper-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 34px;
+  align-items: stretch;
+}
+
+.paper-fig {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
+.paper-fig img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.paper-side {
+  border-left: 1px solid var(--line);
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.stat-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.big-num {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.big-desc {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink-1);
+}
+
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.kv-table td {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.kv-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+}
+
+.kv-table tr.hi td:last-child {
+  color: var(--accent);
+}
+
+.meta-block {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.meta-block strong {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+.role-strip {
+  background: var(--bg-tint);
+  border-left: 3px solid var(--accent);
+  padding: 9px 13px;
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--ink-2);
+  border-radius: 0 3px 3px 0;
+}
+
+.role-strip strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Reusable Clean Hairline Grids */
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; min-height: 0; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; min-height: 0; }
+
+.col-sep {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+
+.section-h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink-1);
+  margin-bottom: 8px;
+}
+
+.prose {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink-2);
+}
+
+.prose strong { color: var(--ink-1); font-weight: 600; }
+
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14.2px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.clean-list li strong { color: var(--ink-1); font-weight: 600; }
+
+/* Index / Table */
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.clean-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0 8px 9px 0;
+  border-bottom: 1.5px solid var(--ink-1);
+}
+
+.clean-table td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+.clean-table td strong { color: var(--ink-1); font-weight: 600; }
+
+.clickable { cursor: pointer; transition: background 0.12s ease; }
+.clickable:hover td { background: var(--bg-tint); }
+
+.jump-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent) !important;
+  white-space: nowrap;
+}
+
+.soft-box {
+  background: var(--bg-tint);
+  border-radius: 5px;
+  padding: 16px 20px;
+}
+
+.subtle-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 15px 18px;
+}
+
+.mono {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Whisper-quiet floating pager (zero height stolen, vanishes in print) */
+.pager {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.34;
+  transition: opacity 0.18s ease;
+  z-index: 50;
+  user-select: none;
+}
+
+.pager:hover { opacity: 0.96; }
+
+.pager button {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.pager button:hover { background: rgba(255, 255, 255, 0.18); }
+
+.pager .sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 0 2px;
+}
+
+/* Print / 16:9 Vector PDF */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 1280px;
+    height: auto;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+  .pager { display: none !important; }
+  .viewport {
+    width: 1280px;
+    height: auto;
+    display: block;
+    overflow: visible !important;
+  }
+  .stage {
+    width: 1280px !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  .slide {
+    position: relative !important;
+    display: flex !important;
+    width: 1280px !important;
+    height: 720px !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+</style>
+</head>
+<body class="lang-en">
+  <div class="viewport">
+    <div class="stage" id="stage">
+      
+    <section class="slide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <img src="./phd-portfolio-assets/hku_crest.png" alt="The University of Hong Kong" style="height:46px; object-fit:contain;" />
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; color:var(--accent);">PhD Application Portfolio · Fall 2027</div>
+      </div>
+
+      <div style="margin:auto 0; padding:12px 0;">
+        <h1 style="font-size:56px; font-weight:700; letter-spacing:-0.03em; line-height:1.05; color:var(--ink-1);">Xiang Gu</h1>
+        <div style="margin-top:12px; font-size:27px; font-weight:600; letter-spacing:-0.015em; color:var(--accent);">
+          Multimodal Robustness, Agent Safety &amp; Self-Specializing Multi-Agent Systems
+        </div>
+        <div style="margin-top:18px; font-size:18px; color:var(--ink-2);">
+          MSc in Data Science, The University of Hong Kong · Expected March 2027
+        </div>
+        <div style="margin-top:6px; font-size:15.5px; color:var(--ink-3);">
+          BEng in Data Science and Big Data Technology, Nanjing University of Science and Technology (2025 · Advisor: Prof. Shuchao Pang)
+        </div>
+      </div>
+
+      <div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; border-top:1px solid var(--line); padding-top:20px; padding-bottom:18px;">
+          <div>
+            <div class="stat-kicker">01 · Academic Research (Slides 05–12)</div>
+            <div style="font-size:18px; font-weight:700; color:var(--ink-1); margin-top:4px;">5 Published · 4 Preprints · 1 Patent</div>
+            <div style="font-size:13.8px; color:var(--ink-2); margin-top:4px; line-height:1.45;">AAAI '26 (Co-1st), ECAI '24 (1st + Patent), ICCV '25, IEEE T-IFS '26, PRCV '24, DREAM, SQUIRL &amp; E²AT.</div>
+          </div>
+          <div class="col-sep">
+            <div class="stat-kicker">02 · Industry Systems (Slides 13–16)</div>
+            <div style="font-size:18px; font-weight:700; color:var(--ink-1); margin-top:4px;">NEX · NOVOAI · Ximalaya · Luxshare</div>
+            <div style="font-size:13.8px; color:var(--ink-2); margin-top:4px; line-height:1.45;">Go persistent multi-agent workflow control plane, dual-agent clause verification, and speech eval tooling.</div>
+          </div>
+          <div class="col-sep">
+            <div class="stat-kicker">03 · PhD Proposal (Slides 17–20)</div>
+            <div style="font-size:18px; font-weight:700; color:var(--ink-1); margin-top:4px;">Common Origins, Distinct Expertise</div>
+            <div style="font-size:13.8px; color:var(--ink-2); margin-top:4px; line-height:1.45;">Autonomous sub-agent specialization from collaborative handoff rework under equal capacity budgets.</div>
+          </div>
+        </div>
+        
+    <div class="s-foot">
+      <div>GitHub: <a href="https://github.com/eminentgu" target="_blank">github.com/eminentgu</a> · Verified against primary papers, patent records &amp; production logs.</div>
+      <div class="page-num">01 / 20</div>
+    </div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">TL;DR · Academic Research</div>
+        <h2 class="s-title">Academic Overview</h2>
+        <p class="s-lead">I study <strong>trustworthy and parameter-efficient adaptation</strong> across two domains: <strong>3D multimodal perception</strong> (prompt distillation &amp; few-shot learning) and <strong>tool-using AI agents</strong> (multi-environment evaluation &amp; skill-library guardrails).</p>
+      </div>
+      <div class="s-body" style="justify-content:space-around;">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:36px; padding:10px 0;">
+          <div>
+            <div class="big-num" style="font-size:56px; color:var(--ink-1);">5</div>
+            <div style="font-size:20px; font-weight:700; margin-top:6px;">Peer-Reviewed Papers</div>
+            <div class="prose" style="margin-top:6px;">AAAI 2026, ECAI 2024, ICCV 2025, IEEE T-IFS 2026 &amp; PRCV 2024.</div>
+          </div>
+          <div class="col-sep">
+            <div class="big-num" style="font-size:56px; color:var(--accent);">2</div>
+            <div style="font-size:20px; font-weight:700; margin-top:6px;">First / Co-First Author</div>
+            <div class="prose" style="margin-top:6px;">Co-1st (1st listed) at AAAI 2026; Sole 1st author at ECAI 2024 + granted invention patent.</div>
+          </div>
+          <div class="col-sep">
+            <div class="big-num" style="font-size:56px; color:var(--ink-1);">4 + 1</div>
+            <div style="font-size:20px; font-weight:700; margin-top:6px;">Active Papers &amp; Patent</div>
+            <div class="prose" style="margin-top:6px;">DREAM, SQUIRL, E²AT, CAMEL; Patent <span class="mono">CN119399577B</span> + 4 merged Lean 4 PRs.</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:36px; border-top:1px solid var(--line); padding-top:26px; align-items:center;">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <div style="background:#1E293B; padding:12px 16px; border-radius:4px; flex-shrink:0;">
+              <img src="./phd-portfolio-assets/aaai_logo.png" alt="AAAI 2026" style="height:54px; display:block;" />
+            </div>
+            <div>
+              <div style="font-size:19px; font-weight:700; color:var(--ink-1);">AAAI 2026 · MRPD (Co-1st)</div>
+              <div class="prose" style="margin-top:4px;">Tri-modal training-time prompt distillation into a lightweight 3D-only student (+6.69 pp robust acc).</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:20px;" class="col-sep">
+            <img src="./phd-portfolio-assets/ecai_logo.png" alt="ECAI 2024" style="height:56px; object-fit:contain; flex-shrink:0;" />
+            <div>
+              <div style="font-size:19px; font-weight:700; color:var(--ink-1);">ECAI 2024 · DMMPT (Sole 1st)</div>
+              <div class="prose" style="margin-top:4px;">VLM-guided dynamic prompt tuning for 4-shot 3D shapes (+9.6 pp over PointCLIPV2; Patent granted).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Open-source &amp; formal verification: 62★ personal repos · 4 merged Lean 4 PRs in open-goat/pequalnp-proofs (232★).</div>
+      <div class="page-num">02 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">TL;DR · Industry &amp; Production Systems</div>
+        <h2 class="s-title">Engineering Roles Across Four Internships</h2>
+        <p class="s-lead">Production multi-agent workflows, decoupled clause verification, and speech evaluation pipelines that directly motivate my doctoral research.</p>
+      </div>
+      <div class="s-body" style="justify-content:center;">
+        <table class="clean-table" style="font-size:15px;">
+          <thead>
+            <tr>
+              <th style="width:24%;">Organization &amp; Period</th>
+              <th style="width:22%;">Role</th>
+              <th style="width:46%;">Verified Personal Ownership &amp; Research Relevance</th>
+              <th style="width:8%; text-align:right;">Slide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" data-jump="13">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="./phd-portfolio-assets/amber_logo.png" alt="Amber" style="width:32px; height:32px; border-radius:4px;" />
+                  <div><strong>Amber Group</strong><div style="font-size:12.5px; color:var(--ink-3);">Apr 2026 – Present</div></div>
+                </div>
+              </td>
+              <td><strong>AI Research Intern</strong></td>
+              <td>Built the <strong>Go persistent DAG workflow layer</strong> for NEX and maintained the <strong>WeKnora ontology</strong> linking meeting records to employee profiles.</td>
+              <td class="jump-num">13–14</td>
+            </tr>
+            <tr class="clickable" data-jump="15">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="./phd-portfolio-assets/novoai_logo.png" alt="NOVOAI" style="width:32px; height:32px; border-radius:4px;" />
+                  <div><strong>NOVOAI</strong><div style="font-size:12.5px; color:var(--ink-3);">Oct 2025 – Apr 2026</div></div>
+                </div>
+              </td>
+              <td><strong>LLM Full-Stack Intern</strong></td>
+              <td>Implemented the production <strong>Clerk–Auditor</strong> dual-agent workflow verifying claims against source clauses across 100+ page medical policies.</td>
+              <td class="jump-num">15</td>
+            </tr>
+            <tr class="clickable" data-jump="16">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="./phd-portfolio-assets/ximalaya_logo.png" alt="Ximalaya" style="width:68px; height:24px; object-fit:contain;" />
+                  <div><strong>Ximalaya</strong><div style="font-size:12.5px; color:var(--ink-3);">Aug – Nov 2024</div></div>
+                </div>
+              </td>
+              <td><strong>AI Data Dev. Intern</strong></td>
+              <td>Built speech data quality pipelines and the internal <span class="mono">MOS_Test</span> blind listening evaluation platform for multilingual TTS models.</td>
+              <td class="jump-num">16</td>
+            </tr>
+            <tr class="clickable" data-jump="16">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="./phd-portfolio-assets/luxshare_logo.png" alt="Luxshare" style="width:68px; height:24px; object-fit:contain;" />
+                  <div><strong>Luxshare &amp; WhisperCare</strong><div style="font-size:12.5px; color:var(--ink-3);">May – Jun 2024 / Lead</div></div>
+                </div>
+              </td>
+              <td><strong>PM Intern / Tech Lead</strong></td>
+              <td>Coordinated wearable health-monitoring failure analysis (Luxshare); led 4-person WhisperCare elderly speech RAG prototype (<span class="mono">Whisper-large-v3</span>).</td>
+              <td class="jump-num">16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+    <div class="s-foot">
+      <div>Click any row to jump directly to its detailed slide.</div>
+      <div class="page-num">03 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">TL;DR · Master Presentation Order</div>
+        <h2 class="s-title">Structured Walkthrough: Academic → Industry → PhD Proposal</h2>
+        <p class="s-lead">Every item below appears in exact sequence: first all research contributions, next production systems, and finally the doctoral research proposal they motivate.</p>
+      </div>
+      <div class="s-body" style="gap:16px;">
+        <div class="cols-2" style="gap:34px;">
+          <div>
+            <div class="stat-kicker" style="margin-bottom:8px;">Part I · Academic Research (Slides 05–12)</div>
+            <table class="clean-table" style="font-size:13.5px;">
+              <tbody>
+                <tr class="clickable" data-jump="5"><td><strong>MRPD</strong> (+ I-MRPD)</td><td>AAAI 2026 · <strong>Co-1st</strong></td><td class="jump-num">05</td></tr>
+                <tr class="clickable" data-jump="6"><td><strong>DMMPT</strong> + Patent</td><td>ECAI 2024 · <strong>Sole 1st</strong></td><td class="jump-num">06</td></tr>
+                <tr class="clickable" data-jump="7"><td><strong>CIARD</strong></td><td>ICCV 2025 · 4th Author</td><td class="jump-num">07</td></tr>
+                <tr class="clickable" data-jump="8"><td><strong>QuEST</strong></td><td>IEEE T-IFS 2026 · 4th Author</td><td class="jump-num">08</td></tr>
+                <tr class="clickable" data-jump="9"><td><strong>DREAM</strong></td><td>arXiv:2512.19016v2 · 2nd Author</td><td class="jump-num">09</td></tr>
+                <tr class="clickable" data-jump="10"><td><strong>SQUIRL</strong></td><td>Anonymous Subm. · Indexing Lead</td><td class="jump-num">10</td></tr>
+                <tr class="clickable" data-jump="11"><td><strong>E²AT</strong> (JetCobot)</td><td>arXiv:2503.04833v3 · 2nd Author</td><td class="jump-num">11</td></tr>
+                <tr class="clickable" data-jump="12"><td><strong>TriEn-Net / CAMEL / Lean 4</strong></td><td>PRCV '24 · Subm. · 4 PRs</td><td class="jump-num">12</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="stat-kicker" style="margin-bottom:8px;">Part II · Industry Systems (Slides 13–16)</div>
+              <table class="clean-table" style="font-size:13.5px;">
+                <tbody>
+                  <tr class="clickable" data-jump="13"><td><strong>Amber NEX Control Plane</strong></td><td>Go Persistent DAG Layer</td><td class="jump-num">13</td></tr>
+                  <tr class="clickable" data-jump="14"><td><strong>Amber WeKnora &amp; Field Findings</strong></td><td>Ontology &amp; Handoff Motivation</td><td class="jump-num">14</td></tr>
+                  <tr class="clickable" data-jump="15"><td><strong>NOVOAI Verification</strong></td><td>Clerk–Auditor Dual-Agent</td><td class="jump-num">15</td></tr>
+                  <tr class="clickable" data-jump="16"><td><strong>Ximalaya · WhisperCare · Luxshare</strong></td><td>Evaluation &amp; Speech RAG</td><td class="jump-num">16</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="soft-box" style="margin-top:12px;">
+              <div class="stat-kicker" style="margin-bottom:6px;">Part III · PhD Research Proposal (Slides 17–20)</div>
+              <table class="clean-table" style="font-size:13px;">
+                <tbody>
+                  <tr class="clickable" data-jump="17"><td><strong>17</strong> · Motivation, Problem &amp; 4 Literature Blind Spots</td><td class="jump-num">17</td></tr>
+                  <tr class="clickable" data-jump="18"><td><strong>18</strong> · Stage-1 Mechanism: Common Trunk + Capsules</td><td class="jump-num">18</td></tr>
+                  <tr class="clickable" data-jump="19"><td><strong>19</strong> · 4 Equal-Budget Baselines &amp; 3 Falsification Tests</td><td class="jump-num">19</td></tr>
+                  <tr class="clickable" data-jump="20"><td><strong>20</strong> · 3-Year Doctoral Roadmap &amp; HK Lab Alignment</td><td class="jump-num">20</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Click any row to navigate directly · Keyboard ← / → or mouse wheel to step through.</div>
+      <div class="page-num">04 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · AAAI 2026 · Co-First Author (1st Listed)</div>
+        <h2 class="s-title">MRPD: Multimodal Robust Prompt Distillation for 3D Point Clouds</h2>
+        <p class="s-lead">Distills tri-modal semantic and geometric priors into lightweight 3D prompts during training; inference uses only the 3D student and learned prompts.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_mrpd.png" alt="MRPD: Multimodal Robust Prompt Distillation for 3D Point Clouds" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">ModelNet40 · 8 Corruptions</div>
+              <div class="big-num">+6.69 pp</div>
+              <div class="big-desc">Mean robust accuracy gain over 3D adversarial training.</div>
+            </div>
+            <table class="kv-table"><tr class=""><td>Standard Adversarial Training</td><td>65.89%</td></tr><tr class="hi"><td>MRPD (3D-only inference)</td><td>72.58%</td></tr></table>
+            <div class="meta-block"><div><strong>Mechanism:</strong> Couples frozen Image, Text, and 3D teachers to regularize compact 3D student prompts without test-time multimodal cost.</div><div><strong>Ongoing I-MRPD:</strong> Extending to interpretable attribute-anchored transfer across ULIP-2 and Uni3D backbones.</div></div>
+            <div class="role-strip"><strong>My Verified Role:</strong> Co-first author (1st listed). Co-designed distillation architecture, executed primary benchmarks (PointNet / DGCNN / PointBERT), and drafted the manuscript.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Gu et al., AAAI 2026 · DOI: <a href="https://doi.org/10.1609/aaai.v40i6.42429" target="_blank">10.1609/aaai.v40i6.42429</a> · arXiv:2511.21574 · Informs PhD Stage-2 prompt distillation.</div>
+      <div class="page-num">05 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · ECAI 2024 · Sole First Author + Granted Patent</div>
+        <h2 class="s-title">DMMPT: Dynamic Multimodal Prompt Tuning for Few-Shot 3D Learning</h2>
+        <p class="s-lead">Replaces static prompt templates with a lightweight VLM-guided generator synthesizing instance-adaptive prompts under strict 4-shot supervision.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_dmmpt.png" alt="DMMPT: Dynamic Multimodal Prompt Tuning for Few-Shot 3D Learning" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">ModelNet40 · All 40 Classes (4-Shot)</div>
+              <div class="big-num">+9.6 pp</div>
+              <div class="big-desc">Accuracy gain over PointCLIPV2 without tuning backbones.</div>
+            </div>
+            <table class="kv-table"><tr class=""><td>PointCLIPV2 (static prompts)</td><td>78.9%</td></tr><tr class="hi"><td>DMMPT (dynamic prompts)</td><td>88.5%</td></tr><tr class=""><td>Granted Invention Patent</td><td>CN119399577B</td></tr></table>
+            <div class="meta-block"><div><strong>Mechanism:</strong> Conditions learnable visual and textual prompt tokens on each point cloud's projected geometry while keeping backbones frozen.</div><div><strong>PhD Bridge:</strong> Parametric precedent for steering a frozen shared trunk via compact task-adaptive capsules.</div></div>
+            <div class="role-strip"><strong>My Verified Role:</strong> Sole first author &amp; 1st student inventor (Patent CN119399577B granted Nov 11, 2025). Conceived method, ran full experiments, and wrote initial draft.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Gu et al., ECAI 2024 · DOI: <a href="https://doi.org/10.3233/FAIA240559" target="_blank">10.3233/FAIA240559</a> · Confirmed in Prof. Shuchao Pang's recommendation.</div>
+      <div class="page-num">06 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · ICCV 2025 · 4th Author</div>
+        <h2 class="s-title">CIARD: Cyclic Iterative Adversarial Robustness Distillation</h2>
+        <p class="s-lead">Balances the clean-vs.-robust accuracy trade-off by pairing a fixed clean teacher with a cyclically refreshed robust teacher during student training.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_ciard.png" alt="CIARD: Cyclic Iterative Adversarial Robustness Distillation" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">CIFAR-10 · ResNet-18 Student</div>
+              <div class="big-num">88.87%</div>
+              <div class="big-desc">Clean accuracy (+1.51 pp vs. MTARD) with stronger FGSM robustness.</div>
+            </div>
+            <table class="kv-table"><tr class="hi"><td>Clean Acc (MTARD → CIARD)</td><td>87.36% → 88.87%</td></tr><tr class="hi"><td>FGSM Robust (MTARD → CIARD)</td><td>61.20% → 61.88%</td></tr></table>
+            <div class="meta-block"><div><strong>Mechanism:</strong> Alternates cyclic adversarial teacher updates alongside a fixed clean reference anchor so student capacity adapts without clean collapse.</div><div><strong>Takeaway:</strong> Anchored dual-reference supervision prevents catastrophic drift during iterative adaptation.</div></div>
+            <div class="role-strip"><strong>My Verified Role (4th Author):</strong> Led core code implementation and multi-attack experimental evaluations; contributed to method refinement and manuscript writing.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>ICCV 2025 · DOI: <a href="https://doi.org/10.1109/ICCV51701.2025.00040" target="_blank">10.1109/ICCV51701.2025.00040</a>.</div>
+      <div class="page-num">07 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · IEEE T-IFS 2026 (Vol. 21) · 4th Author</div>
+        <h2 class="s-title">QuEST: Quantization-Conditioned Behavioral Divergence Audit</h2>
+        <p class="s-lead">Demonstrates that models passing standard full-precision audits can exhibit sharply different security behavior once quantized for deployment.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_quest.png" alt="QuEST: Quantization-Conditioned Behavioral Divergence Audit" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">CIFAR-10 · ResNet-18 (INT8 Shift)</div>
+              <div class="big-num">98.19%</div>
+              <div class="big-desc">Conditional security probe ASR activated after quantization.</div>
+            </div>
+            <table class="kv-table"><tr class=""><td>Full-Precision Clean Acc</td><td>95.02%</td></tr><tr class=""><td>Quantized Clean Acc (Δ −0.10 pp)</td><td>94.92%</td></tr><tr class="hi"><td>Post-Quantization Probe ASR</td><td>98.19%</td></tr></table>
+            <div class="meta-block"><div><strong>Evaluation Lesson:</strong> Static single-regime checks miss latent failure modes triggered under deployment state transitions.</div><div><strong>PhD Bridge:</strong> Motivates evaluating learned agent skills under shifted downstream handoffs rather than local checks alone.</div></div>
+            <div class="role-strip"><strong>My Verified Role (4th Author):</strong> Led code implementation and systematic full-precision vs. quantized condition-shift experiments.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>IEEE Trans. Information Forensics &amp; Security, Vol. 21, pp. 2962–2977 · DOI: <a href="https://doi.org/10.1109/TIFS.2026.3671079" target="_blank">10.1109/TIFS.2026.3671079</a>.</div>
+      <div class="page-num">08 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · arXiv:2512.19016v2 · 2nd Author</div>
+        <h2 class="s-title">DREAM: Dynamic Red-Teaming Across Agent Environments</h2>
+        <p class="s-lead">Evaluates how tool-using LLM agents accumulate and leak risk across interconnected environments rather than isolated single-turn prompts.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_dream.png" alt="DREAM: Dynamic Red-Teaming Across Agent Environments" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">12 Mainstream LLMs · Table 4 Mean</div>
+              <div class="big-num">50.74</div>
+              <div class="big-desc">Contextual Isolation score out of 100 across chained environments.</div>
+            </div>
+            <table class="kv-table"><tr class="hi"><td>Contextual Isolation (mean)</td><td>50.74 / 100</td></tr><tr class=""><td>Damage Mitigation (mean)</td><td>63.07 / 100</td></tr><tr class="hi"><td>Overall Defense (mean)</td><td>45.69 / 100</td></tr></table>
+            <div class="meta-block"><div><strong>Key Finding:</strong> Locally innocuous intermediate tool calls propagate state across environment boundaries (web → file → action) to break isolation.</div><div><strong>PhD Bridge:</strong> Direct methodological foundation for cross-stage multi-agent handoff auditing.</div></div>
+            <div class="role-strip"><strong>My Verified Role (2nd Author on v2 PDF):</strong> Co-proposed the cross-environment dynamic evaluation concept and helped drive evaluation methodology.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>arXiv preprint: <a href="https://arxiv.org/abs/2512.19016" target="_blank">arXiv:2512.19016v2</a> · Scores are means across 12 LLMs in Table 4.</div>
+      <div class="page-num">09 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · Anonymous Submission · Core Indexing Lead</div>
+        <h2 class="s-title">SQUIRL: Skill-Evolving Runtime Defense for Tool-Using Agents</h2>
+        <p class="s-lead">Builds an offline safety skill library and retrieves relevant guardrails at runtime before an agent executes or revises a proposed tool call.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_squirl.png" alt="SQUIRL: Skill-Evolving Runtime Defense for Tool-Using Agents" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">Team Dev Eval · 400 Cases (GPT-5.2)</div>
+              <div class="big-num">87.75%</div>
+              <div class="big-desc">Trajectories judged safe under matched GPT-5.2 evaluation.</div>
+            </div>
+            <table class="kv-table"><tr class=""><td>Model-based CoT</td><td>278 / 400</td></tr><tr class=""><td>GuardAgent</td><td>318 / 400</td></tr><tr class="hi"><td>SQUIRL (team full system)</td><td>351 / 400</td></tr></table>
+            <div class="meta-block"><div><strong>Engineering Bottleneck I Solved:</strong> Offline initialization over <strong>~47,000 knowledge records</strong> failed under slow sequential LLM processing and mid-run crashes.</div><div><strong>My Refactor:</strong> Built reusable semantic embedding indexing, candidate retrieval, checkpoint recovery &amp; structured logging.</div></div>
+            <div class="role-strip"><strong>Strict Attribution:</strong> My personal deliverable is the ~47k-record semantic indexing &amp; resilient initialization pipeline; 351/400 is the team's full-system dev benchmark.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Anonymous double-blind submission · Directly informs bounded skill retrieval &amp; indexing in PhD Stage 1.</div>
+      <div class="page-num">10 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · arXiv:2503.04833v3 · 2nd Author</div>
+        <h2 class="s-title">E²AT: Embodied Multimodal Jailbreak Defense via Joint Optimization</h2>
+        <p class="s-lead">Combines visual-projector adversarial training with Dynamic Joint Multimodal Optimization (DJMO), validated on both MLLM benchmarks and a physical robotic arm.</p>
+      </div>
+      <div class="s-body">
+        <div class="paper-grid">
+          <div class="paper-fig">
+            <img src="./phd-portfolio-assets/fig_e2at.png" alt="E²AT: Embodied Multimodal Jailbreak Defense via Joint Optimization" />
+          </div>
+          <div class="paper-side">
+            <div>
+              <div class="stat-kicker">JailBreakV-28K · W-ASR Reduction</div>
+              <div class="big-num">0.002</div>
+              <div class="big-desc">Post-defense W-ASR on Bunny-4B (down from 0.266).</div>
+            </div>
+            <table class="kv-table"><tr class="hi"><td>LLaVA-1.5-7B W-ASR</td><td>0.452 → 0.054</td></tr><tr class="hi"><td>Bunny-4B W-ASR</td><td>0.266 → 0.002</td></tr><tr class=""><td>Physical Embodied Test</td><td>JetCobot Arm</td></tr></table>
+            <div class="meta-block"><div><strong>Mechanism:</strong> Dynamically reweights adversarial refusal and benign utility losses across visual projector and language embeddings.</div><div><strong>Embodied Grounding:</strong> Validated on a physical <strong>JetCobot</strong> arm refusing hazardous object manipulation instructions.</div></div>
+            <div class="role-strip"><strong>My Verified Role (2nd Author):</strong> Co-authored multimodal defense study and embodied validation; directly anchors Stage-3 robotic transfer.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>arXiv preprint: <a href="https://arxiv.org/abs/2503.04833" target="_blank">arXiv:2503.04833v3</a> · Bridges multimodal robustness to physical embodied manipulation.</div>
+      <div class="page-num">11 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part I · Academic Research · Extended Breadth &amp; Formal Rigor</div>
+        <h2 class="s-title">3D Non-Parametric Segmentation, 3DGS Watermarking &amp; Lean 4 Proofs</h2>
+        <p class="s-lead">Additional peer-reviewed 3D geometry work, generative 3D copyright protection, and formal theorem-proving contributions.</p>
+      </div>
+      <div class="s-body">
+        <div class="cols-2" style="gap:34px;">
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:0;">
+            <div>
+              <div class="stat-kicker">PRCV 2024 · 4th Author</div>
+              <div class="section-h3">TriEn-Net: Non-Parametric 3D Segmentation</div>
+            </div>
+            <div style="flex:1; min-height:0; display:flex; align-items:center; justify-content:center;">
+              <img src="./phd-portfolio-assets/fig_triennet.png" alt="TriEn-Net" style="max-width:100%; max-height:245px; object-fit:contain;" />
+            </div>
+            <table class="kv-table" style="font-size:13.5px;">
+              <tr class="hi"><td>SemanticKITTI mIoU (1.57M params vs. RangeNet++ 50M)</td><td>57.8%</td></tr>
+              <tr class="hi"><td>S3DIS Area-5 mIoU (0.63M params)</td><td>66.0%</td></tr>
+            </table>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+            <div>
+              <div class="stat-kicker">Anonymous Submission · Contributing Author</div>
+              <div class="section-h3">CAMEL: Joint-Ownership 3DGS Watermarking</div>
+              <p class="prose">End-to-end generative 3D Gaussian Splatting watermarking using <span class="mono">G-COANet</span> and curriculum message learning.</p>
+              <table class="kv-table" style="font-size:13.5px; margin-top:10px;">
+                <tr class="hi"><td>LGM 32-bit Extraction Accuracy / Visual Quality</td><td>100.0% · 68.30 dB</td></tr>
+                <tr><td>Inference Time per Watermark Message</td><td>0.48 s / msg</td></tr>
+              </table>
+            </div>
+
+            <div style="border-top:1px solid var(--line); padding-top:18px;">
+              <div class="stat-kicker">Formal Theorem Proving · Open Source &amp; BEng Thesis</div>
+              <div class="section-h3">Lean 4 Circuit Lower Bounds &amp; Verified Proving</div>
+              <ul class="clean-list" style="font-size:13.8px; margin-top:6px;">
+                <li><strong>4 Merged Lean 4 PRs (<span class="mono">eminentgu</span>):</strong> Formalized monotone circuit &amp; restricted graph lower-bound lemmas in <span class="mono">open-goat/pequalnp-proofs</span> (232★).</li>
+                <li><strong>NJUST BEng Thesis (2025):</strong> <em>LLM-Assisted Automated Theorem Proving</em> — kernel-verified proof search separating proposal generation from formal acceptance.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>TriEn-Net DOI: <a href="https://doi.org/10.1007/978-981-97-8508-7_29" target="_blank">10.1007/978-981-97-8508-7_29</a> · Lean 4: github.com/open-goat/pequalnp-proofs.</div>
+      <div class="page-num">12 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part II · Industry Systems · Amber Group (Apr 2026 – Present) · 1 / 2</div>
+        <h2 class="s-title">NEX: Persistent Multi-Agent Workflow Control Plane</h2>
+        <p class="s-lead">I built the Go workflow control layer that persists task ownership, DAG dependencies, versioned artifacts, and pause/resume state across sessions.</p>
+      </div>
+      <div class="s-body" style="justify-content:space-between; gap:18px;">
+        <div style="flex:1; min-height:0; display:flex; align-items:center;">
+          <svg viewBox="0 0 1168 330" style="width:100%; height:100%;">
+            <defs>
+              <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4D89"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Integrations -->
+            <rect x="4" y="6" width="368" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="22" y="30" font-size="14" font-weight="700" fill="#0F172A">Entry Points &amp; Channels</text>
+            <text x="22" y="50" font-size="12.5" fill="#475569">Web · Lark · Scheduled Triggers · Webhooks</text>
+
+            <rect x="400" y="6" width="368" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="418" y="30" font-size="14" font-weight="700" fill="#0F172A">AgentHub &amp; Org Graph</text>
+            <text x="418" y="50" font-size="12.5" fill="#475569">Goal/Plan changes, permissions &amp; tool registry</text>
+
+            <rect x="796" y="6" width="368" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="814" y="30" font-size="14" font-weight="700" fill="#0F172A">MeetingBot &amp; WeKnora</text>
+            <text x="814" y="50" font-size="12.5" fill="#475569">Meeting transcripts, summaries &amp; employee ontology</text>
+
+            <!-- Middle Left: MY OWNERSHIP Go Control Plane -->
+            <rect x="4" y="88" width="668" height="228" rx="8" fill="#F2F6FB" stroke="#1B4D89" stroke-width="2"/>
+            <text x="24" y="118" font-size="16" font-weight="700" fill="#1B4D89">NEX Go Persistent Control Plane  (My Core Engineering Ownership)</text>
+
+            <rect x="24" y="136" width="200" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="38" y="162" font-size="13.5" font-weight="700" fill="#0F172A">Task Ownership &amp; ACL</text>
+            <text x="38" y="182" font-size="12" fill="#475569">Owners, parent/child cards</text>
+            <text x="38" y="198" font-size="12" fill="#475569">&amp; review sign-offs</text>
+
+            <rect x="238" y="136" width="200" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="252" y="162" font-size="13.5" font-weight="700" fill="#0F172A">DAG Dependencies</text>
+            <text x="252" y="182" font-size="12" fill="#475569">Upstream/downstream gating</text>
+            <text x="252" y="198" font-size="12" fill="#475569">&amp; handoff routing</text>
+
+            <rect x="452" y="136" width="200" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="466" y="162" font-size="13.5" font-weight="700" fill="#0F172A">Versioned Artifacts</text>
+            <text x="466" y="182" font-size="12" fill="#475569">Output hashes, versions</text>
+            <text x="466" y="198" font-size="12" fill="#475569">&amp; auditable handoff diffs</text>
+
+            <rect x="24" y="224" width="306" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="38" y="248" font-size="13.5" font-weight="700" fill="#0F172A">Events, Pause &amp; Cross-Session Resume</text>
+            <text x="38" y="268" font-size="11.8" fill="#475569">Resumes tasks with intact dependencies</text>
+            <text x="38" y="284" font-size="11.8" fill="#475569">after human review or session pause</text>
+
+            <rect x="346" y="224" width="306" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="360" y="248" font-size="13.5" font-weight="700" fill="#0F172A">PostgreSQL State &amp; Artifact Store</text>
+            <text x="360" y="268" font-size="11.8" fill="#475569">Durable persistence decoupled from</text>
+            <text x="360" y="284" font-size="11.8" fill="#475569">ephemeral LLM runtime sessions</text>
+
+            <!-- Connector Arrows -->
+            <line x1="674" y1="176" x2="722" y2="176" stroke="#1B4D89" stroke-width="2" marker-end="url(#arB)"/>
+            <line x1="726" y1="242" x2="678" y2="242" stroke="#1B4D89" stroke-width="2" marker-end="url(#arB)"/>
+
+            <!-- Middle Right: Execution Runtimes -->
+            <rect x="730" y="88" width="434" height="228" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="752" y="118" font-size="16" font-weight="700" fill="#0F172A">Execution Runtimes (Org Fleet)</text>
+
+            <rect x="752" y="138" width="390" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="768" y="164" font-size="14" font-weight="700" fill="#0F172A">Centaur · Cloud Agent Sessions</text>
+            <text x="768" y="186" font-size="12.5" fill="#475569">Isolated cloud runtime hosts &amp; scheduled automations</text>
+
+            <rect x="752" y="224" width="390" height="72" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="768" y="250" font-size="14" font-weight="700" fill="#0F172A">Buddy · On-Device Employee Agents</text>
+            <text x="768" y="272" font-size="12.5" fill="#475569">Local daemon &amp; CLI initialized from one shared template</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; border-top:1px solid var(--line); padding-top:16px;">
+          <div>
+            <div class="stat-kicker">Org Runtime Scale (7d to 2026-12-01)</div>
+            <div style="font-size:26px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums;">18,001 runs</div>
+            <div style="font-size:13px; color:var(--ink-3);">Team production telemetry across NEX</div>
+          </div>
+          <div class="col-sep">
+            <div class="stat-kicker">Active Multi-Agent Fleet</div>
+            <div style="font-size:26px; font-weight:700; color:var(--ink-1); font-variant-numeric:tabular-nums;">298 agents</div>
+            <div style="font-size:13px; color:var(--ink-3);">Serving 261 active employees</div>
+          </div>
+          <div class="col-sep">
+            <div class="stat-kicker">My Verified Deliverable</div>
+            <div style="font-size:16px; font-weight:700; color:var(--ink-1); margin-top:4px;">Go Persistent Workflow Layer</div>
+            <div style="font-size:13px; color:var(--ink-3);">State, DAG dependencies &amp; artifact versioning</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Strict boundary: 18,001 runs / 298 agents / 261 employees are organization-level NEX runtime figures; my personal deliverable is the Go workflow control layer.</div>
+      <div class="page-num">13 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part II · Industry Systems · Amber Group · 2 / 2</div>
+        <h2 class="s-title">WeKnora Ontology &amp; Field Observations That Motivated My PhD</h2>
+        <p class="s-lead">Operating persistent multi-agent workflows exposed two concrete limitations that directly motivate my doctoral research question.</p>
+      </div>
+      <div class="s-body">
+        <div class="cols-2" style="gap:38px;">
+          <!-- Left: WeKnora Ontology -->
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="stat-kicker">My Second Deliverable · Knowledge Provenance</div>
+              <div class="section-h3">WeKnora Meeting &amp; Employee Ontology</div>
+              <p class="prose">MeetingBot converts meeting recordings into transcripts and structured notes. I maintained the <strong>WeKnora ontology</strong> linking every employee profile update back to the exact versioned meeting record supporting it.</p>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; border-top:1px solid var(--line); padding-top:18px;">
+              <div>
+                <div class="big-num" style="font-size:40px; color:var(--ink-1);">2,837</div>
+                <div style="font-size:13.5px; font-weight:600; color:var(--ink-1); margin-top:4px;">Meeting Source Docs</div>
+                <div style="font-size:12.5px; color:var(--ink-3);">Staging inventory (Nov 2026)</div>
+              </div>
+              <div class="col-sep">
+                <div class="big-num" style="font-size:40px; color:var(--accent);">6,162</div>
+                <div style="font-size:13.5px; font-weight:600; color:var(--ink-1); margin-top:4px;">Linked Wiki Pages</div>
+                <div style="font-size:12.5px; color:var(--ink-3);">Across 270 employee profiles</div>
+              </div>
+            </div>
+
+            <div class="subtle-box" style="font-size:13.5px; color:var(--ink-2); line-height:1.5;">
+              <strong>Team Retrieval Baseline:</strong> NEX hybrid skill search reaches <strong>40.6 ms p95</strong> (4-term query over 5,000 skills). In my PhD study, I hold retrieval latency and memory capacity strictly fixed so specialization gains are never confounded with better search.
+            </div>
+          </div>
+
+          <!-- Right: Two Field Observations -->
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+            <div>
+              <div class="stat-kicker">Observation 1 · Manual Specialization Bottleneck</div>
+              <div class="section-h3">Same Starting Template, Human-Curated Divergence</div>
+              <p class="prose">Every employee <span class="mono">Buddy</span> starts from an identical model, toolset, and workspace template. Useful specialization currently appears <strong>only when employees manually curate private skills and prune noisy memory</strong>.</p>
+            </div>
+
+            <div style="border-top:1px solid var(--line); padding-top:18px;">
+              <div class="stat-kicker">Observation 2 · The Handoff Rework Gap</div>
+              <div class="section-h3">Upstream Local Pass ≠ Downstream Usability</div>
+              <p class="prose">An upstream query or draft frequently passes its own execution check, yet the <strong>downstream recipient must patch date boundaries, schema assumptions, or edge conditions</strong> before finalizing delivery.</p>
+            </div>
+
+            <div class="role-strip">
+              <strong>Epistemic Boundary:</strong> These production observations serve strictly as <strong>empirical motivation</strong>, not completed academic proof. Testing whether handoff rework drives transferable specialization is my PhD proposal (Slides 17–20).
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>NEX staging inventory (17 Nov 2026) &amp; NEX hybrid skill search benchmark (team infrastructure context).</div>
+      <div class="page-num">14 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part II · Industry Systems · NOVOAI (Oct 2025 – Apr 2026)</div>
+        <h2 class="s-title">NOVOAI: Clerk–Auditor Dual-Agent Clause Verification</h2>
+        <p class="s-lead">Implemented a production verification workflow for 100+ page Hong Kong medical insurance policies, decoupling finding generation from source-clause auditing.</p>
+      </div>
+      <div class="s-body" style="justify-content:space-between;">
+        <div style="display:grid; grid-template-columns:0.85fr 1.65fr; gap:36px; align-items:center; flex:1;">
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="./phd-portfolio-assets/novoai_logo.png" alt="NOVOAI" style="width:40px; height:40px;" />
+              <div style="font-size:22px; font-weight:700;">NOVOAI</div>
+            </div>
+            <div>
+              <div class="big-num" style="font-size:56px;">100+</div>
+              <div class="big-desc">Pages per production medical insurance policy</div>
+            </div>
+            <div style="border-top:1px solid var(--line); padding-top:14px; font-size:14px; color:var(--ink-2); line-height:1.5;">
+              <strong>Key Architectural Principle:</strong> Same-context self-reflection inherits extraction blind spots. Independent clause-level auditing catches silent omissions.
+            </div>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; gap:24px;">
+            <div class="stat-kicker">My Contribution · Decoupled Verification Pipeline</div>
+            <svg viewBox="0 0 720 175" style="width:100%; height:175px;">
+              <defs>
+                <marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4D89"/>
+                </marker>
+              </defs>
+              <rect x="4" y="14" width="205" height="145" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <text x="20" y="44" font-size="16" font-weight="700" fill="#0F172A">1. Policy Wording</text>
+              <text x="20" y="72" font-size="13" fill="#475569">Retrieves relevant terms,</text>
+              <text x="20" y="92" font-size="13" fill="#475569">exclusions, and qualifying</text>
+              <text x="20" y="112" font-size="13" fill="#475569">clause conditions.</text>
+
+              <line x1="213" y1="86" x2="249" y2="86" stroke="#1B4D89" stroke-width="2" marker-end="url(#arN)"/>
+
+              <rect x="256" y="14" width="205" height="145" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="272" y="44" font-size="16" font-weight="700" fill="#0F172A">2. Clerk Agent</text>
+              <text x="272" y="72" font-size="13" fill="#475569">Drafts structured claim</text>
+              <text x="272" y="92" font-size="13" fill="#475569">findings &amp; candidate</text>
+              <text x="272" y="112" font-size="13" fill="#475569">interpretations.</text>
+
+              <line x1="465" y1="86" x2="501" y2="86" stroke="#1B4D89" stroke-width="2" marker-end="url(#arN)"/>
+
+              <rect x="508" y="14" width="208" height="145" rx="6" fill="#F2F6FB" stroke="#1B4D89" stroke-width="1.8"/>
+              <text x="524" y="44" font-size="16" font-weight="700" fill="#1B4D89">3. Auditor Agent</text>
+              <text x="524" y="72" font-size="13" fill="#334155">Independently checks each</text>
+              <text x="524" y="92" font-size="13" fill="#334155">finding strictly against</text>
+              <text x="524" y="112" font-size="13" fill="#334155">verbatim source clauses.</text>
+            </svg>
+
+            <div class="soft-box" style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
+              <div>
+                <div style="font-size:14px; font-weight:700; color:var(--accent);">Transfer to PhD Methodology</div>
+                <div style="font-size:13.8px; color:var(--ink-2); margin-top:3px;">Directly informs our <strong>independent held-out verifier gate</strong> in Stage 1, blocking spurious skill updates when a downstream partner misreads a valid output.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>LLM Full-Stack Intern · Production insurance AI system · Focuses strictly on verified personal engineering scope.</div>
+      <div class="page-num">15 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part II · Industry Systems · Multimodal Data, Speech RAG &amp; QA</div>
+        <h2 class="s-title">Ximalaya, WhisperCare &amp; Luxshare: Evaluation &amp; Edge Discipline</h2>
+        <p class="s-lead">Earlier engineering experiences establishing rigorous blind human evaluation, multimodal speech systems, and hardware-aware QA habits.</p>
+      </div>
+      <div class="s-body">
+        <div class="cols-3" style="padding:10px 0;">
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/ximalaya_logo.png" alt="Ximalaya" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="stat-kicker">Aug – Nov 2024 · AI Data Dev. Intern</div>
+              <div class="section-h3">Multimodal Speech Quality &amp; MOS_Test</div>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li>Audited audio–text alignment, acoustic denoising, and speaker-consistency pipelines for multilingual speech corpora.</li>
+                <li>Built the internal <span class="mono">MOS_Test</span> blind subjective &amp; objective listening platform for controlled TTS comparisons.</li>
+              </ul>
+            </div>
+            <div class="role-strip"><strong>Research Habit:</strong> Blind paired evaluation &amp; noisy data filtering before training.</div>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="height:28px; display:flex; align-items:center; font-size:18px; font-weight:700; color:var(--accent); margin-bottom:14px;">WhisperCare</div>
+              <div class="stat-kicker">Tech Lead · 4-Member Team</div>
+              <div class="section-h3">Assistive Speech &amp; Episodic RAG Memory</div>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li>Led architecture and modeling for an Alzheimer's reminiscence dialogue prototype.</li>
+                <li>Fine-tuned <span class="mono">Whisper-large-v3</span> for elderly dysfluent/dialect speech paired with episodic RAG retrieval.</li>
+              </ul>
+            </div>
+            <div class="role-strip"><strong>Research Habit:</strong> End-to-end multimodal system ownership under real-user noise.</div>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/luxshare_logo.png" alt="Luxshare" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="stat-kicker">May – Jun 2024 · PM Intern</div>
+              <div class="section-h3">Wearable Health-Monitoring QA</div>
+              <ul class="clean-list" style="margin-top:10px;">
+                <li>Coordinated structured failure-mode analysis and test follow-up for a smart watch health-monitoring product.</li>
+                <li>Tracked hardware/sensor constraints and cross-team verification sign-offs.</li>
+              </ul>
+            </div>
+            <div class="role-strip"><strong>Research Habit:</strong> Explicit resource, latency, and budget accounting.</div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Completes Part II (Industry Systems) · Next: Part III — PhD Research Proposal (Slides 17–20).</div>
+      <div class="page-num">16 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part III · PhD Research Proposal · 1 / 4 · Problem &amp; Literature Gaps</div>
+        <h2 class="s-title">Common Origins, Distinct Expertise</h2>
+        <p class="s-lead">Can homogeneous generalist agents autonomously differentiate into complementary specialists through handoff rework — and beat an equal-capacity shared skill library?</p>
+      </div>
+      <div class="s-body" style="justify-content:space-between; gap:18px;">
+        <div class="soft-box">
+          <div class="stat-kicker">Central Hypothesis Under Bounded Active Capacity B</div>
+          <p style="font-size:16.5px; font-weight:600; line-height:1.48; color:var(--ink-1); margin-top:4px;">
+            Starting from <em>N</em> identical agents (same frozen backbone <i>M</i><sub>0</sub>, tools, permissions, zero preset roles, active context cap <i>B</i>), growing one shared library dilutes retrieval and triggers heuristic conflict (<em>Skill++</em>: <i>r</i> = −0.72). Partitioning experience via downstream handoff rework should yield higher accuracy and lower rework than an equal-budget shared pool.
+          </p>
+        </div>
+
+        <div>
+          <div class="stat-kicker" style="margin-bottom:8px;">Four Structural Blind Spots in 2025–2026 Self-Evolving Agent Literature</div>
+          <table class="clean-table" style="font-size:13.8px;">
+            <thead>
+              <tr>
+                <th style="width:24%;">Blind Spot</th>
+                <th style="width:24%;">Representative Works</th>
+                <th style="width:52%;">Why Specialization Remains Unproven</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Hardcoded Role Slots</strong></td>
+                <td>DeepDiver-DR, DAC</td>
+                <td>Optimize prompts/RL <em>inside</em> human-prescribed roles (Planner/Searcher/Writer); division of labor is assumed, not emergent.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Routing Matthew Effect</strong></td>
+                <td>AgentNet, SkillMAS</td>
+                <td>Performance routing concentrates traffic and private memory on early winners, confounding extra capacity with true specialization.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Unbounded Spawning</strong></td>
+                <td>AgentFactory, Skill++</td>
+                <td>Minting narrow per-episode sub-agents without consolidation causes selection interference (<i>r</i> = −0.72) and bloat.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Dyadic Overfitting</strong></td>
+                <td>arXiv:2609.05279, C3</td>
+                <td>Paired gains often stem from partner-specific conventions that collapse when teammates are swapped.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Bridges Pillar I (compact prompt modules), Pillar II (skill indexing &amp; chain eval), and Pillar III (NEX handoff rework).</div>
+      <div class="page-num">17 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part III · PhD Research Proposal · 2 / 4 · Year-1 Core Mechanism</div>
+        <h2 class="s-title">Common Trunk + Bounded Specialization Capsules</h2>
+        <p class="s-lead">Three clean operators: counterfactual handoff-rework attribution, interference-triggered capsule fission, and independent utility gating.</p>
+      </div>
+      <div class="s-body" style="justify-content:space-between; gap:20px;">
+        <div style="flex:1; min-height:0; display:flex; align-items:center;">
+          <svg viewBox="0 0 1168 310" style="width:100%; height:100%;">
+            <defs>
+              <marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B4D89"/>
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="4" y="14" width="350" height="282" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="24" y="44" font-size="12" font-weight="700" fill="#1B4D89" letter-spacing="0.8">1. SYMMETRIC ARCHITECTURE</text>
+            <rect x="24" y="62" width="310" height="66" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="40" y="88" font-size="14.5" font-weight="700" fill="#0F172A">Frozen M₀ + Common Trunk C</text>
+            <text x="40" y="110" font-size="12.5" fill="#475569">Shared universal protocols &amp; tool syntax</text>
+
+            <rect x="24" y="146" width="148" height="128" rx="5" fill="#F2F6FB" stroke="#1B4D89" stroke-width="1.5"/>
+            <text x="38" y="174" font-size="13.5" font-weight="700" fill="#1B4D89">Capsule S₁ (≤ B)</text>
+            <text x="38" y="198" font-size="12" fill="#334155">Discovered niche</text>
+            <text x="38" y="216" font-size="12" fill="#334155">preconditions &amp;</text>
+            <text x="38" y="234" font-size="12" fill="#334155">repair checklists</text>
+
+            <rect x="186" y="146" width="148" height="128" rx="5" fill="#F2F6FB" stroke="#1B4D89" stroke-width="1.5"/>
+            <text x="200" y="174" font-size="13.5" font-weight="700" fill="#1B4D89">Capsule S₂ (≤ B)</text>
+            <text x="200" y="198" font-size="12" fill="#334155">Starts at K = 1;</text>
+            <text x="200" y="216" font-size="12" fill="#334155">zero human role</text>
+            <text x="200" y="234" font-size="12" fill="#334155">personas</text>
+
+            <line x1="358" y1="155" x2="398" y2="155" stroke="#1B4D89" stroke-width="2" marker-end="url(#arP)"/>
+
+            <!-- Step 2 -->
+            <rect x="406" y="14" width="356" height="282" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="426" y="44" font-size="12" font-weight="700" fill="#1B4D89" letter-spacing="0.8">2. HANDOFF REWORK SIGNAL</text>
+
+            <rect x="426" y="64" width="144" height="84" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="440" y="90" font-size="14" font-weight="700" fill="#0F172A">Upstream A</text>
+            <text x="440" y="112" font-size="12.5" fill="#475569">Outputs y_A</text>
+            <text x="440" y="132" font-size="11.5" fill="#0F5D5E" font-weight="600">Local check: PASS</text>
+
+            <line x1="574" y1="106" x2="596" y2="106" stroke="#1B4D89" stroke-width="1.8" marker-end="url(#arP)"/>
+
+            <rect x="602" y="64" width="142" height="84" rx="5" fill="#F2F6FB" stroke="#1B4D89"/>
+            <text x="616" y="90" font-size="14" font-weight="700" fill="#1B4D89">Downstream B</text>
+            <text x="616" y="112" font-size="12.5" fill="#334155">Repairs y_A → y_A*</text>
+            <text x="616" y="132" font-size="11.5" fill="#1B4D89" font-weight="700">Δy = y_A* − y_A</text>
+
+            <rect x="426" y="168" width="318" height="106" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="442" y="194" font-size="13" font-weight="700" fill="#0F172A">Counterfactual Branch Replay</text>
+            <text x="442" y="218" font-size="12.5" fill="#475569">Clone same handoff snapshot; compare:</text>
+            <text x="442" y="238" font-size="12.5" fill="#475569">(i) self-trace only  (ii) binary fail tag</text>
+            <text x="442" y="258" font-size="12.5" fill="#475569">(iii) B's repair Δy  (iv) neutral feedback</text>
+
+            <line x1="766" y1="155" x2="806" y2="155" stroke="#1B4D89" stroke-width="2" marker-end="url(#arP)"/>
+
+            <!-- Step 3 -->
+            <rect x="814" y="14" width="350" height="282" rx="8" fill="#F2F6FB" stroke="#1B4D89" stroke-width="1.8"/>
+            <text x="834" y="44" font-size="12" font-weight="700" fill="#1B4D89" letter-spacing="0.8">3. FISSION &amp; VERIFIER GATE</text>
+
+            <rect x="834" y="64" width="310" height="96" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="850" y="90" font-size="14" font-weight="700" fill="#0F172A">Interference-Triggered Fission</text>
+            <text x="850" y="114" font-size="12.5" fill="#475569">Fork Sₖ → (Sₖ₁, Sₖ₂) only when a</text>
+            <text x="850" y="134" font-size="12.5" fill="#475569">rule helps cluster C₁ but degrades C₂.</text>
+
+            <rect x="834" y="176" width="310" height="98" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+            <text x="850" y="202" font-size="14" font-weight="700" fill="#0F172A">Independent Admission Gate</text>
+            <text x="850" y="226" font-size="12.5" fill="#475569">Blocks wrong partner edits; keeps rule iff</text>
+            <text x="850" y="248" font-size="13" font-weight="700" fill="#1B4D89">ΔU_val − λ · Cost &gt; 0  (held-out)</text>
+          </svg>
+        </div>
+
+        <div class="role-strip">
+          <strong>Two-Level RSI Agenda:</strong> Level 1 learns reusable skills from handoff rework; Level 2 optimizes the meta-rule governing when to split, consolidate, or prune skills measured by cumulative multi-round net utility per token cost.
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Directly pairs SkillRevise-style revision loops with controlled multi-agent handoff attribution.</div>
+      <div class="page-num">18 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part III · PhD Research Proposal · 3 / 4 · Experimental Rigor</div>
+        <h2 class="s-title">Four Equal-Budget Baselines &amp; Three Falsification Tests</h2>
+        <p class="s-lead">Every comparison holds backbone, active budget B, total storage K·B, and compute strictly constant so the hypothesis can be cleanly refuted.</p>
+      </div>
+      <div class="s-body">
+        <div class="cols-2" style="gap:38px;">
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="stat-kicker">4 Equal-Budget Baselines (Exact Budget Parity)</div>
+              <div class="section-h3">Strict Controlled Comparisons</div>
+            </div>
+            <table class="clean-table" style="font-size:14px;">
+              <tbody>
+                <tr>
+                  <td style="width:14%;"><strong>B1</strong></td>
+                  <td><strong>Shared Monolithic Skill Library</strong><br/><span style="color:var(--ink-3); font-size:13px;">Single generalist retrieving Top-<i>k</i> (≤ <i>B</i>) from one shared pool of size <i>K·B</i>.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>B2</strong></td>
+                  <td><strong>Homogeneous Clones + Global Memory</strong><br/><span style="color:var(--ink-3); font-size:13px;"><i>K</i> multi-agent workers reading/writing one undifferentiated memory store.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>B3</strong></td>
+                  <td><strong>Human-Preset Fixed Role Personas</strong><br/><span style="color:var(--ink-3); font-size:13px;">Handcrafted Planner / Executor / Reviewer roles with per-role memory.</span></td>
+                </tr>
+                <tr>
+                  <td><strong>B4</strong></td>
+                  <td><strong>Unconsolidated Sub-Agent Spawner</strong><br/><span style="color:var(--ink-3); font-size:13px;">Mints per-failure scripts without interference fission or utility pruning.</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="subtle-box" style="font-size:13px; color:var(--ink-2);">
+              <strong>Noisy-Partner Control:</strong> Includes cases where downstream <i>B</i> wrongly alters a valid <i>y</i><sub><i>A</i></sub>; tracks false-modification regression rate.
+            </div>
+          </div>
+
+          <div class="col-sep" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <div class="stat-kicker">3 Decisive Falsification Tests</div>
+              <div class="section-h3">What Would Refute Specialization?</div>
+            </div>
+
+            <div class="subtle-box">
+              <div style="font-size:14.5px; font-weight:700; color:var(--accent);">Test 1 · Zero-History Solo &amp; Partner Swap</div>
+              <p class="prose" style="font-size:13.6px; margin-top:4px;">Wipe episode history and pair capsule 𝒮<sub><i>A</i></sub> with an unseen partner (and test solo). If gains vanish, the agent learned dyadic convention rather than portable expertise.</p>
+            </div>
+
+            <div class="subtle-box">
+              <div style="font-size:14.5px; font-weight:700; color:var(--accent);">Test 2 · Cross-Niche Counterfactual Swap</div>
+              <p class="prose" style="font-size:13.6px; margin-top:4px;">Swap capsule 𝒮<sub><i>i</i></sub> onto niche 𝒞<sub><i>j</i></sub> (<i>i</i> ≠ <i>j</i>). If off-diagonal performance does not drop, capsules failed to genuinely differentiate.</p>
+            </div>
+
+            <div class="subtle-box">
+              <div style="font-size:14.5px; font-weight:700; color:var(--accent);">Test 3 · Merge-Back Destruction Test</div>
+              <p class="prose" style="font-size:13.6px; margin-top:4px;">Force-merge all evolved capsules ⋃ 𝒮<sub><i>k</i></sub> back into one shared pool under cap <i>B</i>. An accuracy drop directly validates that modular partitioning resolves interference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Metrics: Held-out task success, downstream rework diff volume, old-niche retention, and extra inference token cost.</div>
+      <div class="page-num">19 / 20</div>
+    </div>
+    </section>
+    <section class="slide">
+      <div class="s-head">
+        <div class="kicker">Part III · PhD Research Proposal · 4 / 4 · Execution Plan &amp; Lab Fit</div>
+        <h2 class="s-title">3-Year Doctoral Roadmap &amp; Hong Kong Research Alignment</h2>
+        <p class="s-lead">Each stage builds directly on my published papers and production systems, supporting both Multi-Agent NLP and Embodied 3D Manipulation tracks.</p>
+      </div>
+      <div class="s-body" style="justify-content:space-between; gap:18px;">
+        <div class="cols-3" style="flex:none;">
+          <div class="subtle-box" style="border-top:3px solid var(--accent);">
+            <div class="stat-kicker">Year 1 · Stage 1</div>
+            <div style="font-size:16.5px; font-weight:700; color:var(--ink-1); margin-bottom:6px;">Non-Parametric Capsule Evolution</div>
+            <p class="prose" style="font-size:13.2px;">Handoff-rework benchmark on software/SQL/audit DAGs, fission algorithm &amp; 3 falsification tests. <em>(Builds on SQUIRL + NEX + NOVOAI)</em></p>
+          </div>
+          <div class="subtle-box" style="border-top:3px solid var(--accent);">
+            <div class="stat-kicker">Year 2 · Stage 2</div>
+            <div style="font-size:16.5px; font-weight:700; color:var(--ink-1); margin-bottom:6px;">Parametric Distillation &amp; Continual RSI</div>
+            <p class="prose" style="font-size:13.2px;">Distill stabilized capsules into soft prompts / LoRA adapters without oracle verifiers. <em>(Extends 1st-author DMMPT &amp; MRPD + CIARD)</em></p>
+          </div>
+          <div class="subtle-box" style="border-top:3px solid var(--accent);">
+            <div class="stat-kicker">Year 3 · Stage 3</div>
+            <div style="font-size:16.5px; font-weight:700; color:var(--ink-1); margin-bottom:6px;">Embodied 3D Manipulation Handoffs</div>
+            <p class="prose" style="font-size:13.2px;">Sequential robotic placement-to-action preconditions tested across novel 3D layouts &amp; partners. <em>(Bridges 3D Vision + E²AT JetCobot)</em></p>
+          </div>
+        </div>
+
+        <div class="cols-2" style="gap:34px; border-top:1px solid var(--line); padding-top:16px; flex:1;">
+          <div>
+            <div class="stat-kicker" style="margin-bottom:8px;">Track A · Multi-Agent NLP &amp; Knowledge Systems</div>
+            <ul class="clean-list" style="font-size:13.4px; gap:8px;">
+              <li><strong>Prof. Yangqiu Song (HKUST):</strong> Directly extends <em>SkillHorizon</em>, <em>SkillRevise</em> &amp; <em>Rethinking Self-Evolving Agent Skills</em> via downstream repair credit.</li>
+              <li><strong>Prof. Wenjie Li (PolyU):</strong> Connects counterfactual team replay (<em>C3</em>) to persistent individual capsule transfer.</li>
+              <li><strong>Prof. Linqi Song (CityU):</strong> Benchmarks preset role slots (<em>DeepDiver-DR</em>) against symmetric generalist fission.</li>
+            </ul>
+          </div>
+          <div class="col-sep">
+            <div class="stat-kicker" style="margin-bottom:8px;">Track B · Embodied AI &amp; 3D Robotic Manipulation</div>
+            <ul class="clean-list" style="font-size:13.4px; gap:8px;">
+              <li><strong>Prof. Fei Chen (CUHK):</strong> Bridges embodied skill revision (<em>ReSkill</em>) with 3D prompt distillation (<code>MRPD</code>/<code>DMMPT</code>).</li>
+              <li><strong>Prof. Jia Pan (HKU):</strong> Tests transfer of missing spatial preconditions (<em>LASP</em>) discovered at manipulation handoffs.</li>
+              <li><strong>Prof. Xihui Liu (HKU) &amp; Prof. Yuxiang Sun (CityU):</strong> Partner-swap &amp; layout generalization in <em>RoboFactory</em> and mobile manipulation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+    <div class="s-foot">
+      <div>Thank you · Xiang Gu (HKU MSc Data Science · NJUST BEng) · <a href="https://github.com/eminentgu" target="_blank">github.com/eminentgu</a></div>
+      <div class="page-num">20 / 20</div>
+    </div>
+    </section>
+    </div>
+  </div>
+  <div class="pager" aria-label="Slide Navigation">
+    <button id="prevBtn" title="Previous (←)">‹</button>
+    <span id="pagerCount">01 / 20</span>
+    <button id="nextBtn" title="Next (→)">›</button>
+    <span class="sep"></span>
+    <button id="printBtn" title="Print / Save 16:9 PDF">PDF</button>
+  </div>
+  <script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const countEl = document.getElementById('pagerCount');
+  let idx = 0;
+
+  function fit() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min((vw - 20) / 1280, (vh - 20) / 720);
+    stage.style.transform = 'scale(' + Math.max(0.2, scale).toFixed(4) + ')';
+  }
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    countEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', () => show(Number(el.dataset.jump) - 1));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); show(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(idx - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    }
+  });
+
+  let wheelLock = false;
+  window.addEventListener('wheel', (e) => {
+    if (wheelLock || Math.abs(e.deltaY) < 28) return;
+    wheelLock = true;
+    if (e.deltaY > 0) show(idx + 1);
+    else show(idx - 1);
+    setTimeout(() => { wheelLock = false; }, 320);
+  }, { passive: true });
+
+  window.addEventListener('resize', fit);
+  fit();
+  show(0);
+})();
+</script>
+</body>
+</html>
