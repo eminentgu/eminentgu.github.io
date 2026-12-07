@@ -13,7 +13,7 @@ export function WorkMark({ entry }: { entry: WorkEntry }) {
   const source = entry.thumbnail || publicationMarks[entry.id];
   const short = entry.meta.startsWith('Submitted') ? 'MS' : entry.id === 'work-whispercare' ? 'WC'
     : entry.id === 'work-skyrail' ? 'SR' : entry.meta.split(' ')[0];
-  return <span className="work-mark" aria-hidden="true">{source
+  return <span className="work-mark" data-entry={entry.id} aria-hidden="true">{source
     ? <img src={source} alt="" /> : <span>{short}</span>}</span>;
 }
 
