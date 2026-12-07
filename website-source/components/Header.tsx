@@ -1,4 +1,4 @@
-import { Glass } from 'glisse';
+import { GlassPanel } from './GlassPanel';
 import { useState } from 'react';
 import type { NavLink } from '../types';
 import { LanguageSwitch, useLocale } from '../locale';
@@ -7,7 +7,7 @@ interface HeaderProps { name: string; navLinks: NavLink[]; activeSection: string
 export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProps) {
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
-  return <header className="portfolio-header"><Glass variant="regular" className="portfolio-shell site-nav">
+  return <header className="portfolio-header"><GlassPanel className="portfolio-shell site-nav">
     <a className="portfolio-brand" href="#hero" onClick={() => setOpen(false)}>{name}</a>
     <nav id="site-navigation" data-open={open} aria-label={t('Main navigation','主导航')}>
       {navLinks.map(({href,label}) => <a key={href} href={href} onClick={() => setOpen(false)}
@@ -19,5 +19,5 @@ export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProp
     </a>
     <LanguageSwitch /><button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-navigation"
       onClick={() => setOpen(!open)}>{open ? t('Close','收起') : t('Menu','菜单')}</button>
-  </Glass></header>;
+  </GlassPanel></header>;
 }
