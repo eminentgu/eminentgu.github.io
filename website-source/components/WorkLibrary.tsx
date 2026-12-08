@@ -21,7 +21,7 @@ function centerSlide(rail: HTMLDivElement, slide: HTMLElement, behavior: ScrollB
   rail.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - rail.clientWidth) / 2, behavior });
 }
 
-function RecordFace({ current }: { current: WorkEntry }) {
+function RecordFace({ current, headingId }: { current: WorkEntry; headingId: string }) {
   const { t } = useLocale();
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
   const [shortName, ...subtitleParts] = current.title.split(' · ');
@@ -40,7 +40,7 @@ function RecordFace({ current }: { current: WorkEntry }) {
             <span>{current.role}</span>
           </p>
         </div>
-        <h3 id={current.id}>
+        <h3 id={headingId}>
           {subtitle ? (
             <>
               <strong>{shortName}</strong>{' '}
@@ -97,8 +97,13 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const title = papers ? t('Publications', '科研成果') : t('Work experience', '工作经历');
   const detailId = section + '-detail';
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(entries[0].id);
+  const [selected, setSelected] = useState(() => {
+    const id = window.location.hash.slice(1);
+    return entries.find(entry => entry.id === id)?.id ?? entries[0].id;
+  });
+  const [bookmarkRequest, setBookmarkRequest] = useState(0);
   const track = useRef<HTMLDivElement>(null);
+  const requestedSlide = useRef<HTMLElement | null>(null);
   const scrollTimer = useRef(0);
   const library = useRef<HTMLElement>(null);
 
@@ -107,16 +112,11 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       const id = window.location.hash.slice(1);
       const record = entries.find(e => e.id === id);
       if (!record) return;
+      window.clearTimeout(scrollTimer.current);
       setQuery('');
       setSelected(record.id);
-      requestAnimationFrame(() => {
-        const rail = track.current;
-        const slide = rail?.querySelector<HTMLElement>('[data-current]');
-        if (rail && slide) centerSlide(rail, slide);
-      });
-      library.current?.scrollIntoView({ block: 'start' });
+      setBookmarkRequest(request => request + 1);
     }
-    openBookmark();
     window.addEventListener('hashchange', openBookmark);
     return () => window.removeEventListener('hashchange', openBookmark);
   }, [entries]);
@@ -140,10 +140,53 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const trackKey = matches.map(entry => entry.id).join(',');
 
   useLayoutEffect(() => {
+    if (!entries.some(entry => '#' + entry.id === window.location.hash)) return;
+    requestedSlide.current = null;
+    const rail = track.current;
+    const slide = rail?.querySelector<HTMLElement>('[data-current]');
+    if (rail && slide) centerSlide(rail, slide);
+    library.current?.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+  }, [entries, bookmarkRequest]);
+
+  useLayoutEffect(() => {
     const rail = track.current;
     if (!rail) return;
+    const settle = () => {
+      const slides = Array.from(rail.children) as HTMLElement[];
+      if (slides.length < 2) return;
+      const center = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+      let index = 0;
+      let nearest = Infinity;
+      for (const [i, slide] of slides.entries()) {
+        const rect = slide.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance >= nearest) continue;
+        nearest = distance;
+        index = i;
+      }
+      // A canceled smooth scroll can emit scrollend during a newer selection.
+      if (requestedSlide.current) {
+        if (slides[index] !== requestedSlide.current || nearest > 2) return;
+        requestedSlide.current = null;
+      }
+      // Rebase a wraparound preview to its equivalent position among the real slides.
+      if (index === 0 || index === slides.length - 1) {
+        centerSlide(rail, slides[index === 0 ? slides.length - 2 : 1]);
+      }
+      const id = slides[index].dataset.slide;
+      if (id && rail.querySelector<HTMLElement>('[data-current]')?.dataset.slide !== id) commit(id);
+    };
+    const onScroll = () => {
+      window.clearTimeout(scrollTimer.current);
+      scrollTimer.current = window.setTimeout(settle, 140);
+    };
+    const onScrollEnd = () => {
+      settle();
+    };
+    const interruptSelection = () => { requestedSlide.current = null; };
     const realign = () => {
       window.clearTimeout(scrollTimer.current);
+      interruptSelection();
       const slide = rail.querySelector<HTMLElement>('[data-current]');
       if (slide) centerSlide(rail, slide);
     };
@@ -155,15 +198,23 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       realign();
     });
     observer.observe(rail);
+    rail.addEventListener('scroll', onScroll, { passive: true });
+    rail.addEventListener('scrollend', onScrollEnd);
+    rail.addEventListener('pointerdown', interruptSelection, { passive: true });
+    rail.addEventListener('wheel', interruptSelection, { passive: true });
     return () => {
       observer.disconnect();
+      rail.removeEventListener('scroll', onScroll);
+      rail.removeEventListener('scrollend', onScrollEnd);
+      rail.removeEventListener('pointerdown', interruptSelection);
+      rail.removeEventListener('wheel', interruptSelection);
       window.clearTimeout(scrollTimer.current);
     };
   }, [trackKey]);
 
   function commit(id: string) {
     setSelected(id);
-    window.history.replaceState(null, '', '#' + id);
+    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
   }
 
   function select(id: string) {
@@ -172,26 +223,10 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
     const slide = rail?.children[index + firstRealSlot] as HTMLElement | undefined;
     if (!rail || !slide || index < 0) return;
     window.clearTimeout(scrollTimer.current);
+    requestedSlide.current = slide;
     const animate = Math.abs(index - at) === 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     centerSlide(rail, slide, animate ? 'smooth' : 'instant');
     commit(id);
-  }
-
-  function settleScroll(rail: HTMLDivElement) {
-    window.clearTimeout(scrollTimer.current);
-    scrollTimer.current = window.setTimeout(() => {
-      const first = rail.children[0] as HTMLElement;
-      const second = rail.children[1] as HTMLElement;
-      const step = second.offsetLeft - first.offsetLeft;
-      if (!step) return;
-      const index = Math.max(0, Math.min(slots.length - 1, Math.round(rail.scrollLeft / step)));
-      const entry = slots[index];
-      // The outer copies provide a visible neighbor and allow swiping around either end.
-      if (index === 0 || index === slots.length - 1) {
-        centerSlide(rail, rail.children[index === 0 ? slots.length - 2 : 1] as HTMLElement);
-      }
-      if (entry.id !== current.id) commit(entry.id);
-    }, 140);
   }
 
   return (
@@ -201,6 +236,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       ref={library}
       aria-labelledby={section + '-title'}
     >
+      {entries.map(entry => <span key={entry.id} id={entry.id} className="record-anchor" aria-hidden="true" />)}
       <div className="wrap">
         <div className="section-head">
           <div>
@@ -265,7 +301,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               className="record-detail"
               data-entry={current.id}
               id={detailId}
-              aria-labelledby={current.id}
+              aria-labelledby={detailId + '-heading'}
               onKeyDown={event => {
                 if (event.target !== event.currentTarget || matches.length < 2) return;
                 if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -281,7 +317,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 ref={track}
                 tabIndex={-1}
                 data-multiple={hasNeighbors || undefined}
-                onScroll={hasNeighbors ? event => settleScroll(event.currentTarget) : undefined}
               >
                 {slots.map((entry, index) => {
                   const active = index === at + firstRealSlot;
@@ -289,9 +324,10 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                     <div
                       key={index + ':' + entry.id}
                       className="record-stack"
+                      data-slide={entry.id}
                       data-current={active || undefined}
                     >
-                      {active ? <RecordFace current={current} /> : (
+                      {active ? <RecordFace current={current} headingId={detailId + '-heading'} /> : (
                         <button
                           type="button"
                           className="record-preview glass-surface"

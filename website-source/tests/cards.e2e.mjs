@@ -117,6 +117,14 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await settled(deck, 'work-novoai');
   assert.equal(new URL(page.url()).hash, '#work-novoai');
+  await page.reload();
+  await settled(deck, 'work-novoai');
+  await deck.locator('.record-track').evaluate(rail => rail.scrollBy({
+    left: rail.children[1].offsetLeft - rail.children[0].offsetLeft,
+    behavior: 'instant',
+  }));
+  await settled(deck, 'work-ximalaya');
+  assert.equal(new URL(page.url()).hash, '#work-ximalaya');
   assert.equal(await deck.locator('.record-arrow').count(), 0);
   await page.locator('#experience .record-index').getByRole('radio', { name: /Amber Group/ }).tap();
   await settled(deck, 'work-amber');

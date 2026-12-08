@@ -93,3 +93,10 @@ article.record-detail {
   article.record-detail { --card-pad: clamp(1.25rem, 5vw, 2rem); }
   .record-track[data-multiple] { --slide-width: 84vw; }
 }
+
+.work-library { position: relative; }
+
+.record-anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
