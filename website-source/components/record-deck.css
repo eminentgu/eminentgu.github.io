@@ -1,10 +1,82 @@
-/* The control bar stays steady while two complete editorial sheets exchange places. */
+/* Neighboring previews stay in place while the central card turns. */
 article.record-detail {
   display: grid;
-  gap: .65rem;
+  grid-template-columns: minmax(0, 1fr);
   overflow: visible;
   border: 0;
   background: transparent;
+}
+
+article.record-detail[data-neighbors] {
+  grid-template-columns: clamp(90px, 12vw, 152px) minmax(0, 1fr) clamp(90px, 12vw, 152px);
+  gap: clamp(10px, 1.35vw, 20px);
+}
+
+.record-preview {
+  align-self: start;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .75rem;
+  min-width: 0;
+  min-height: 145px;
+  margin-top: 2.4rem;
+  padding: 1rem .85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 5px 14px -9px rgb(25 47 49 / 30%);
+  transition: translate .2s ease-out, border-color .2s ease-out;
+}
+
+.record-preview .surface-glass {
+  --lg-glass-bend: 3.4;
+  --lg-rim-shine: .84;
+}
+
+.record-preview:hover,
+.record-preview:focus-visible {
+  border-color: var(--ink);
+  translate: 0 -4px;
+}
+
+.record-preview-label { min-width: 0; line-height: 1.24; }
+.record-preview-label strong,
+.record-preview-label small { display: block; overflow-wrap: anywhere; }
+.record-preview-label strong { font-size: .88rem; }
+.record-preview-label small { margin-top: .25rem; color: var(--muted); font-size: .72rem; }
+
+@media (max-width: 760px) {
+  article.record-detail[data-neighbors] {
+    --card-pad: clamp(.85rem, 3.2vw, 1.35rem);
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 5px;
+    margin-inline: calc(8px - var(--gut));
+  }
+
+  .record-preview {
+    justify-items: center;
+    min-height: 116px;
+    margin-top: 1.65rem;
+    padding: .55rem .25rem;
+    border-radius: 11px;
+    gap: .55rem;
+  }
+
+  .record-preview .work-mark { width: 32px; height: 27px; }
+  .record-preview-label strong {
+    writing-mode: vertical-rl;
+    max-block-size: 1.25rem;
+    max-inline-size: 5.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .73rem;
+  }
+  .record-preview-label small { display: none; }
 }
 
 .record-stack {
@@ -73,4 +145,6 @@ article.record-detail {
   article.record-detail {
     transform: none;
   }
+  .record-preview { transition: none; }
+  .record-preview:hover, .record-preview:focus-visible { translate: none; }
 }

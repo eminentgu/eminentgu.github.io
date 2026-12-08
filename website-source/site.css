@@ -635,14 +635,6 @@ a.arch-card:hover {
   touch-action: pan-y pinch-zoom;
 }
 
-.deck-tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-inline: .15rem;
-}
-
 .deck-position {
   color: var(--muted);
   font-size: .88rem;
@@ -676,16 +668,6 @@ a.arch-card:hover {
 
 .step-btn:active {
   transform: scale(0.95);
-}
-
-.swipe-hint {
-  display: none;
-}
-
-@media (pointer: coarse) {
-  .swipe-hint {
-    display: inline;
-  }
 }
 
 .record-titlebar {

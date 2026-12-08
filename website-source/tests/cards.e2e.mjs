@@ -37,7 +37,7 @@ async function settled(deck, id) {
 test('desktop: both faces move, controls stay live and the dragged lens selects a record', async t => {
   const page = await openPage(t, { viewport: { width: 1366, height: 900 } });
   const deck = page.locator('#publications-detail');
-  const next = deck.getByRole('button', { name: 'Next record' });
+  const next = deck.getByRole('button', { name: /^Next card/ });
   // Observe the running transition in Chromium, before a screenshot or a slow CI frame can miss it.
   await deck.evaluate(el => {
     el.addEventListener('animationstart', e => {
@@ -51,6 +51,12 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
       }));
     });
   });
+  const previous = deck.getByRole('button', { name: /^Previous card/ });
+  assert.match(await next.getAttribute('aria-label'), /DMMPT/);
+  assert.match(await previous.getAttribute('aria-label'), /CAMEL/);
+  assert.equal(await deck.locator('.deck-tools, .deck-position').count(), 0);
+  const [left, main, right] = await Promise.all([previous.boundingBox(), deck.locator('.record-stack').boundingBox(), next.boundingBox()]);
+  assert(left.x + left.width <= main.x && main.x + main.width <= right.x);
   await next.click();
   await settled(deck, 'pub1');
   assert.equal(new URL(page.url()).hash, '#pub1');
@@ -75,7 +81,7 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   await settled(deck, 'pub1');
   assert.equal(await tabs.nth(1).getAttribute('aria-checked'), 'true');
   assert.match(await deck.locator('.record-face > .surface-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
-  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .deck-tools > .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
+  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .record-preview[data-side=next] > .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
     await page.locator(selector + '[data-rim]').waitFor({ state: 'attached' });
     assert.equal(await page.locator(selector).evaluate(el => el.hasAttribute('data-within')), false);
   }
@@ -102,13 +108,21 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await settled(deck, 'work-novoai');
   assert.equal(new URL(page.url()).hash, '#work-novoai');
+  const previous = deck.getByRole('button', { name: /^上一张卡片/ });
+  const next = deck.getByRole('button', { name: /^下一张卡片/ });
+  for (const side of [previous, next]) {
+    const box = await side.boundingBox();
+    assert(box.width >= 44 && box.height >= 44);
+  }
+  await previous.tap();
+  await settled(deck, 'work-amber');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
 test('reduced motion, rapid input and search preserve exactly one current card', async t => {
   const page = await openPage(t, { reducedMotion: 'reduce' });
   const deck = page.locator('#publications-detail');
-  const next = deck.getByRole('button', { name: 'Next record' });
+  const next = deck.getByRole('button', { name: /^Next card/ });
   await next.click();
   await settled(deck, 'pub1');
   assert.equal(await deck.evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.animationName?.startsWith('record-')).length), 0);
@@ -120,4 +134,5 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   assert.equal(await deck.count(), 0);
   await search.fill('AAAI');
   await settled(deck, 'pub-aaai2026');
+  assert.equal(await deck.locator('.record-preview').count(), 0);
 });

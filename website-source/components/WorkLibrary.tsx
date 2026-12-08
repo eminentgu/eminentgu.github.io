@@ -97,6 +97,20 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
   );
 }
 
+function RecordPreview({ entry, side, onSelect }: { entry: WorkEntry; side: 'previous' | 'next'; onSelect: () => void }) {
+  const { t } = useLocale();
+  const name = entry.title.split(' · ')[0];
+  const direction = side === 'previous' ? t('Previous card', '上一张卡片') : t('Next card', '下一张卡片');
+  return (
+    <button type="button" className="record-preview glass-surface" data-side={side}
+      aria-label={direction + ' · ' + entry.title} onClick={onSelect}>
+      <GlassSurface clear />
+      <WorkMark entry={entry} />
+      <span className="record-preview-label"><strong>{name}</strong><small>{entry.meta}</small></span>
+    </button>
+  );
+}
+
 export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const { lang, t } = useLocale();
   const { entries, translated } = sections[section];
@@ -232,6 +246,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
             <article
               className="record-detail"
               data-entry={current.id}
+              data-neighbors={matches.length > 1 || undefined}
               id={detailId}
               aria-labelledby={current.id}
               onKeyDown={event => {
@@ -245,35 +260,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               {...swipe}
             >
               {matches.length > 1 && (
-                <div className="deck-tools glass-surface" role="group" aria-label={t('Browse records', '浏览条目')}>
-                  <GlassSurface clear />
-                  <span className="deck-position">
-                    {at + 1} / {matches.length}
-                    <span className="swipe-hint"> · {t('Swipe to browse', '左右滑动切换')}</span>
-                  </span>
-                  <div className="deck-Step-buttons">
-                    <button
-                      type="button"
-                      className="step-btn"
-                      onClick={() => select(previous.id, -1)}
-                      aria-label={t('Previous record', '上一项')}
-                    >
-                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M10 3.5 5.5 8l4.5 4.5" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      className="step-btn"
-                      onClick={() => select(next.id, 1)}
-                      aria-label={t('Next record', '下一项')}
-                    >
-                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M6 3.5 10.5 8 6 12.5" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
+                <RecordPreview entry={previous} side="previous" onSelect={() => select(previous.id, -1)} />
               )}
 
               <div
@@ -286,6 +273,9 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 {transition && <RecordFace key={transition.from.id} current={transition.from} phase="leaving" />}
                 <RecordFace key={current.id} current={current} phase={transition ? 'entering' : 'rest'} />
               </div>
+              {matches.length > 1 && (
+                <RecordPreview entry={next} side="next" onSelect={() => select(next.id, 1)} />
+              )}
             </article>
           </div>
         ) : (

@@ -51,11 +51,6 @@
   --lg-glass-dispersion: .29;
 }
 
-.deck-tools.glass-surface {
-  padding: .26rem .6rem .26rem .95rem;
-  border-radius: 14px;
-}
-
 .record-titlebar.glass-surface {
   border-radius: 18px 18px 0 0;
 }
