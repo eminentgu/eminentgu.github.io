@@ -87,7 +87,7 @@ export function AmberCase() {
             <img
               src={t('/media/nex-architecture.webp', '/media/nex-architecture-zh.webp')}
               width="1918"
-              height="537"
+              height={t('537', '531')}
               alt={t(
                 'NEX architecture. The Go control plane persists ownership, dependencies and artifacts for Centaur cloud sessions and on-device Buddy agents.',
                 'NEX 架构：Go 控制层为 Centaur 云端会话与终端 Buddy 智能体持久化存储任务归属、依赖和产物。'

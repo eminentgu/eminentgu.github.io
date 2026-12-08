@@ -78,19 +78,23 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
     const details = neighbor.querySelector('.record-rows');
     const panel = el.getBoundingClientRect();
     const figure = image.getBoundingClientRect();
+    const content = neighbor.querySelector('.record-face').getBoundingClientRect();
     const result = {
       beforeSelection: !neighbor.hasAttribute('data-current'),
       imageVisible: image.complete && image.naturalWidth > 0 &&
         getComputedStyle(image).visibility === 'visible' && figure.left < panel.right && figure.right > panel.left,
       detailsVisible: getComputedStyle(details).visibility === 'visible',
+      fullHeight: content.bottom <= neighbor.getBoundingClientRect().bottom + 1,
     };
     el.scrollTo({ left, behavior: 'instant' });
     el.style.removeProperty('scroll-snap-type');
     return result;
   });
-  assert.deepEqual(inTransit, { beforeSelection: true, imageVisible: true, detailsVisible: true });
+  assert.deepEqual(inTransit, { beforeSelection: true, imageVisible: true, detailsVisible: true, fullHeight: true });
+  const firstHeight = (await rail.boundingBox()).height;
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
+  assert.ok(Math.abs((await rail.boundingBox()).height - firstHeight) < 1);
   assert.equal(await deck.locator('.record-stack[data-current] .record-figure img').getAttribute('data-test-preloaded'), 'true');
   assert.equal(new URL(page.url()).hash, '#pub1');
   await deck.press('ArrowLeft');
@@ -126,6 +130,31 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
     assert.equal(await page.locator(selector).evaluate(el => el.hasAttribute('data-within')), false);
   }
   assert.equal(await page.locator('#experience-detail').getAttribute('data-entry'), 'work-amber');
+});
+
+test('the carousel stays hidden until a delayed figure loads', async t => {
+  const context = await browser.newContext();
+  t.after(() => context.close());
+  const page = await context.newPage();
+  let release;
+  const imageGate = new Promise(resolve => { release = resolve; });
+  await page.route('**/fig_dmmpt.webp', async route => {
+    await imageGate;
+    await route.continue();
+  });
+  const deck = page.locator('#publications-detail');
+  try {
+    await page.goto(new URL('?lang=en#publications', base).href, { waitUntil: 'domcontentloaded' });
+    await deck.getByRole('status').waitFor({ timeout: 8000 });
+    assert.equal(await deck.getAttribute('aria-busy'), 'true');
+    assert.equal(await deck.locator('.record-track').isVisible(), false);
+  } finally {
+    release();
+  }
+  await settled(deck, 'pub-aaai2026');
+  assert.equal(await deck.getAttribute('aria-busy'), 'false');
+  const figure = deck.locator('[data-slide="pub1"] .record-figure img');
+  assert.ok(await figure.evaluate(img => img.complete && img.naturalWidth > 0));
 });
 
 test('mobile: a browser touch swipe turns the work card and nested controls stay independent', async t => {

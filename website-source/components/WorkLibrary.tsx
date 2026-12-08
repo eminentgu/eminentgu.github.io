@@ -108,6 +108,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
     return entries.find(entry => entry.id === id)?.id ?? entries[0].id;
   });
   const [bookmarkRequest, setBookmarkRequest] = useState(0);
+  const [readyImages, setReadyImages] = useState('');
   const track = useRef<HTMLDivElement>(null);
   const requestedSlide = useRef<HTMLElement | null>(null);
   const scrollTimer = useRef(0);
@@ -144,6 +145,19 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const slots = hasNeighbors ? [matches[matches.length - 1], ...matches, matches[0]] : matches;
   const firstRealSlot = hasNeighbors ? 1 : 0;
   const trackKey = matches.map(entry => entry.id).join(',');
+  const imageKey = lang + ':' + trackKey;
+  const imagesReady = readyImages === imageKey;
+
+  useEffect(() => {
+    const rail = track.current;
+    if (!rail) return;
+    let current = true;
+    const images = Array.from(rail.querySelectorAll<HTMLImageElement>('.record-figure img, .nex-plate img'));
+    Promise.allSettled(images.map(image => image.decode())).then(() => {
+      if (current) setReadyImages(imageKey);
+    });
+    return () => { current = false; };
+  }, [imageKey]);
 
   useLayoutEffect(() => {
     if (!entries.some(entry => '#' + entry.id === window.location.hash)) return;
@@ -308,7 +322,9 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               data-entry={current.id}
               id={detailId}
               aria-labelledby={detailId + '-heading'}
+              aria-busy={!imagesReady}
               onKeyDown={event => {
+                if (!imagesReady) return;
                 if (event.target !== event.currentTarget || matches.length < 2) return;
                 if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
                 event.preventDefault();
@@ -317,12 +333,16 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               }}
               tabIndex={0}
             >
+              {!imagesReady && (
+                <p className="record-loading" role="status">{t('Preparing cards…', '正在准备卡片…')}</p>
+              )}
               <div
                 className="record-track"
                 key={trackKey}
                 ref={track}
                 tabIndex={-1}
                 data-multiple={hasNeighbors || undefined}
+                data-ready={imagesReady || undefined}
               >
                 {slots.map((entry, index) => {
                   const active = index === at + firstRealSlot;
