@@ -2,6 +2,7 @@ import { GlassSurface } from './GlassSurface';
 import { useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { ProjectLoupe } from './ProjectLoupe';
+import { useCardTrack } from './useCardTrack';
 import { LanguageSwitch, useLocale } from '../locale';
 
 interface DarkSideProps {
@@ -103,8 +104,17 @@ export function DarkSide({ onBack }: DarkSideProps) {
   const [selected, setSelected] = useState(gallery[0].name);
   const project = gallery.find(({ name }) => name === selected) ?? gallery[0];
   const index = gallery.indexOf(project);
-  const prevProject = gallery[(index - 1 + gallery.length) % gallery.length];
-  const nextProject = gallery[(index + 1) % gallery.length];
+  const slots = [gallery[gallery.length - 1], ...gallery, gallery[0]];
+  const { track, imagesReady, moveTo } = useCardTrack('investments', 'investments', setSelected);
+
+  function select(name: string) {
+    const next = gallery.findIndex(entry => entry.name === name);
+    if (next >= 0 && moveTo(next + 1, Math.abs(next - index) === 1)) setSelected(name);
+  }
+
+  function step(direction: -1 | 1) {
+    select(gallery[(index + direction + gallery.length) % gallery.length].name);
+  }
 
   return (
     <div className="portfolio web-edition" data-theme="light">
@@ -139,75 +149,77 @@ export function DarkSide({ onBack }: DarkSideProps) {
               className="project-index"
               items={choices}
               value={project.name}
-              onValueChange={setSelected}
+              onValueChange={select}
               aria-label={t('Choose an investment', '选择投资项目')}
               aria-controls="project-detail"
             />
 
-            <article className="arch-card project-feature glass-surface" id="project-detail" aria-labelledby="project-name">
-              <GlassSurface />
-              <div className="project-scene">
-                <img
-                  key={project.name}
-                  className="project-image"
-                  data-glisse-backdrop=""
-                  src={project.imageUrl}
-                  alt={t(project.alt[0], project.alt[1])}
-                  fetchPriority="high"
-                />
-                <ProjectLoupe key={project.imageUrl} src={project.imageUrl} />
-              </div>
-
-              <div className="project-notes" key={selected}>
-                <div className="project-notes-top">
-                  <span className="deck-position">
-                    0{index + 1} / 0{gallery.length}
-                  </span>
-                  <div className="deck-Step-buttons">
-                    <button
-                      type="button"
-                      className="step-btn"
-                      aria-label={t('Previous investment', '上一个投资项目')}
-                      onClick={() => setSelected(prevProject.name)}
-                    >
-                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M10 3.5 5.5 8l4.5 4.5" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      className="step-btn"
-                      aria-label={t('Next investment', '下一个投资项目')}
-                      onClick={() => setSelected(nextProject.name)}
-                    >
-                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M6 3.5 10.5 8 6 12.5" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <header className="project-header">
-                  <p className="byline">
-                    <span>{t(project.sector[0], project.sector[1])}</span>
-                    <span className="byline-dot" aria-hidden="true">·</span>
-                    <span>{t(project.round, project.roundZh)}</span>
-                  </p>
-                  <h2 id="project-name" lang="en">
-                    {project.name}
-                  </h2>
-                </header>
-
-                <p className="project-description">{t(project.description, project.descriptionZh)}</p>
-
-                <div>
-                  <a className="btn btn-primary" href={project.url}>
-                    <span>
-                      {t('Visit', '访问')} {project.name}
-                    </span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
+            <article
+              className="record-detail project-rail"
+              id="project-detail"
+              aria-labelledby="project-name"
+              aria-busy={!imagesReady}
+              data-entry={project.name}
+              tabIndex={0}
+              onKeyDown={event => {
+                if (!imagesReady || event.target !== event.currentTarget) return;
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                step(event.key === 'ArrowLeft' ? -1 : 1);
+              }}
+            >
+              {!imagesReady && <p className="record-loading" role="status">{t('Preparing projects…', '正在准备项目…')}</p>}
+              <div className="record-track" ref={track} data-multiple data-ready={imagesReady || undefined} tabIndex={-1}>
+                {slots.map((entry, slot) => {
+                  const active = slot === index + 1;
+                  return (
+                    <div key={slot + ':' + entry.name} className="record-stack" data-slide={entry.name} data-current={active || undefined}>
+                      <div
+                        className="arch-card project-feature glass-surface"
+                        aria-hidden={!active || undefined}
+                        ref={node => { if (node) node.inert = !active; }}
+                      >
+                        <GlassSurface />
+                        <div className="project-scene">
+                          <img
+                            className="project-image"
+                            data-rail-image=""
+                            data-glisse-backdrop={active ? '' : undefined}
+                            src={entry.imageUrl}
+                            alt={t(entry.alt[0], entry.alt[1])}
+                          />
+                          {active && <ProjectLoupe src={entry.imageUrl} />}
+                        </div>
+                        <div className="project-notes">
+                          <header className="project-header">
+                            <p className="byline">
+                              <span>{t(entry.sector[0], entry.sector[1])}</span>
+                              <span className="byline-dot" aria-hidden="true">·</span>
+                              <span>{t(entry.round, entry.roundZh)}</span>
+                            </p>
+                            <h2 id={active ? 'project-name' : undefined} lang="en">{entry.name}</h2>
+                          </header>
+                          <p className="project-description">{t(entry.description, entry.descriptionZh)}</p>
+                          <div>
+                            <a className="btn btn-primary" href={entry.url}>
+                              <span>{t('Visit', '访问')} {entry.name}</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                      {!active && (
+                        <button
+                          className="record-preview-hit"
+                          type="button"
+                          tabIndex={-1}
+                          aria-label={t('View ', '查看') + entry.name}
+                          onClick={() => select(entry.name)}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </article>
           </div>
