@@ -23,7 +23,7 @@ function centerSlide(rail: HTMLDivElement, slide: HTMLElement, behavior: ScrollB
 
 function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: string }) {
   const { t } = useLocale();
-  const preloaded = !headingId;
+  const inactive = !headingId;
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
@@ -32,8 +32,8 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
     <div
       className="record-face glass-surface"
       data-record={current.id}
-      data-preloaded={preloaded || undefined}
-      aria-hidden={preloaded || undefined}
+      aria-hidden={inactive || undefined}
+      ref={node => { if (node) node.inert = inactive; }}
     >
       <GlassSurface clear />
       <header className="record-titlebar glass-surface">
@@ -59,7 +59,7 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
       </header>
 
       <div className="record-content">
-        {current.id === 'work-amber' && <AmberCase preload={preloaded} />}
+        {current.id === 'work-amber' && <AmberCase />}
         <div className={'record-body' + (hasFigure ? ' illustrated' : '')}>
           {hasFigure && (
             <a
@@ -67,7 +67,7 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
               href={current.image}
               aria-label={t('Open full-size figure for ', '查看大图：') + current.title}
             >
-              <img src={current.image} alt={current.alt} loading={preloaded ? 'eager' : 'lazy'} />
+              <img src={current.cardImage ?? current.image} alt={current.alt} />
             </a>
           )}
           <div className="record-specs">
@@ -141,8 +141,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
 
   const at = matches.indexOf(current);
   const hasNeighbors = matches.length > 1;
-  const previous = hasNeighbors ? (at - 1 + matches.length) % matches.length : at;
-  const next = hasNeighbors ? (at + 1) % matches.length : at;
   const slots = hasNeighbors ? [matches[matches.length - 1], ...matches, matches[0]] : matches;
   const firstRealSlot = hasNeighbors ? 1 : 0;
   const trackKey = matches.map(entry => entry.id).join(',');
@@ -327,9 +325,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 data-multiple={hasNeighbors || undefined}
               >
                 {slots.map((entry, index) => {
-                  const realIndex = index - firstRealSlot;
-                  const active = realIndex === at;
-                  const loadDetails = active || realIndex === previous || realIndex === next;
+                  const active = index === at + firstRealSlot;
                   return (
                     <div
                       key={index + ':' + entry.id}
@@ -337,23 +333,15 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                       data-slide={entry.id}
                       data-current={active || undefined}
                     >
-                      {loadDetails && <RecordFace current={entry} headingId={active ? detailId + '-heading' : undefined} />}
+                      <RecordFace current={entry} headingId={active ? detailId + '-heading' : undefined} />
                       {!active && (
                         <button
                           type="button"
-                          className="record-preview glass-surface"
+                          className="record-preview-hit"
                           aria-label={t('View ', '查看') + entry.title}
                           tabIndex={-1}
                           onClick={() => select(entry.id)}
-                        >
-                          <GlassSurface clear />
-                          <span className="record-credit">
-                            <WorkMark entry={entry} />
-                            <span className="byline">{entry.meta}</span>
-                          </span>
-                          <strong>{entry.title.split(' · ')[0]}</strong>
-                          <span className="record-preview-summary">{entry.fields[0]?.[1]}</span>
-                        </button>
+                        />
                       )}
                     </div>
                   );

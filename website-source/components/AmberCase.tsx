@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { useLocale } from '../locale';
 
@@ -48,8 +48,9 @@ const chinese = [
   },
 ];
 
-export function AmberCase({ preload = false }: { preload?: boolean }) {
+export function AmberCase() {
   const { lang, t, slidePath: slidesHref } = useLocale();
+  const diagramId = useId();
   const systems = lang === 'zh' ? chinese : english;
   const [index, setIndex] = useState(0);
   const system = systems[index];
@@ -61,7 +62,7 @@ export function AmberCase({ preload = false }: { preload?: boolean }) {
           <GallerySwitch
             className="amber-switch"
             aria-label={t('Explore Amber systems', '浏览 Amber 系统')}
-            aria-controls="amber-diagram"
+            aria-controls={diagramId}
             items={systems.map((item, i) => ({ value: String(i), label: item.name }))}
             value={String(index)}
             onValueChange={value => setIndex(Number(value))}
@@ -76,7 +77,7 @@ export function AmberCase({ preload = false }: { preload?: boolean }) {
         </div>
       </div>
 
-      <div id="amber-diagram" className="amber-diagram" aria-live="polite">
+      <div id={diagramId} className="amber-diagram" aria-live="polite">
         {index === 0 ? (
           <a
             className="nex-plate"
@@ -87,7 +88,6 @@ export function AmberCase({ preload = false }: { preload?: boolean }) {
               src={t('/media/nex-architecture.webp', '/media/nex-architecture-zh.webp')}
               width="1918"
               height="537"
-              loading={preload ? 'eager' : 'lazy'}
               alt={t(
                 'NEX architecture. The Go control plane persists ownership, dependencies and artifacts for Centaur cloud sessions and on-device Buddy agents.',
                 'NEX 架构：Go 控制层为 Centaur 云端会话与终端 Buddy 智能体持久化存储任务归属、依赖和产物。'

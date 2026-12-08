@@ -40,7 +40,7 @@ async function settled(deck, id) {
     return active.querySelector('.record-face').dataset.record === record &&
       Math.abs(card.left + card.width / 2 - frame.left - frame.width / 2) < 2;
   }, { deckId: await deck.getAttribute('id'), record: id });
-  assert.equal(await deck.locator('.record-face:visible').count(), 1);
+  assert.equal(await deck.locator('.record-face:not([aria-hidden])').count(), 1);
 }
 
 test('desktop: centered slides reveal both neighbors and respond to keyboard, wheel, preview and tabs', async t => {
@@ -48,14 +48,15 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
   const deck = page.locator('#publications-detail');
   await settled(deck, 'pub-aaai2026');
   await page.waitForFunction(() => {
-    const warm = document.querySelector('#publications-detail .record-face[data-record="pub1"][data-preloaded]');
+    const warm = document.querySelector('#publications-detail .record-face[data-record="pub1"]');
     const image = warm?.querySelector('.record-figure img');
-    if (!warm?.querySelector('.record-rows') || !image?.complete || !image.naturalWidth) return false;
+    const laterImage = document.querySelector('#publications-detail .record-face[data-record="pub-quest"] .record-figure img');
+    if (!warm?.querySelector('.record-rows') || !image?.complete || !image.naturalWidth ||
+      !laterImage?.complete || !laterImage.naturalWidth) return false;
     image.dataset.testPreloaded = 'true';
     return true;
   });
-  assert.equal(await deck.locator('.record-face[data-record="pub-camel"][data-preloaded]').count(), 1);
-  assert.equal(await deck.locator('.record-face[data-record="pub-quest"]').count(), 0);
+  assert.equal(await deck.locator('.record-face[data-record="pub-camel"]').count(), 2);
   assert.equal(await deck.locator('.record-arrow').count(), 0);
   const rail = deck.locator('.record-track');
   const neighbors = await rail.evaluate(el => {
@@ -67,6 +68,27 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
     ];
   });
   assert.ok(neighbors.every(width => width > 30), String(neighbors));
+  const inTransit = await rail.evaluate(el => {
+    const active = el.querySelector('[data-current]');
+    const neighbor = active.nextElementSibling;
+    const left = el.scrollLeft;
+    el.style.scrollSnapType = 'none';
+    el.scrollBy({ left: (neighbor.offsetLeft - active.offsetLeft) * .6, behavior: 'instant' });
+    const image = neighbor.querySelector('.record-figure img');
+    const details = neighbor.querySelector('.record-rows');
+    const panel = el.getBoundingClientRect();
+    const figure = image.getBoundingClientRect();
+    const result = {
+      beforeSelection: !neighbor.hasAttribute('data-current'),
+      imageVisible: image.complete && image.naturalWidth > 0 &&
+        getComputedStyle(image).visibility === 'visible' && figure.left < panel.right && figure.right > panel.left,
+      detailsVisible: getComputedStyle(details).visibility === 'visible',
+    };
+    el.scrollTo({ left, behavior: 'instant' });
+    el.style.removeProperty('scroll-snap-type');
+    return result;
+  });
+  assert.deepEqual(inTransit, { beforeSelection: true, imageVisible: true, detailsVisible: true });
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
   assert.equal(await deck.locator('.record-stack[data-current] .record-figure img').getAttribute('data-test-preloaded'), 'true');
@@ -146,7 +168,7 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   const deck = page.locator('#publications-detail');
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
-  assert.equal(await deck.locator('.record-face:visible').count(), 1);
+  assert.equal(await deck.locator('.record-face:not([aria-hidden])').count(), 1);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await deck.press('ArrowRight');
   await deck.press('ArrowRight');

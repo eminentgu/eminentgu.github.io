@@ -8,6 +8,7 @@ export interface WorkEntry {
   role: string;
   thumbnail?: string;
   image?: string;
+  cardImage?: string;
   alt?: string;
   fields: [string, string][];
   links: [string, string][];
@@ -16,6 +17,7 @@ export interface WorkEntry {
 export const academic: WorkEntry[] = papers.map(p => ({
   id: p.id, title: p.title, meta: p.venue, role: p.role,
   image: p.figure ? '/slides/phd-portfolio-assets/fig_' + p.figure + '.png' : undefined,
+  cardImage: p.figure ? '/media/paper-cards/fig_' + p.figure + '.webp' : undefined,
   alt: p.figureAlt,
   fields: [['Method', p.method], ['Finding', p.result], ['My contribution', p.contribution]],
   links: [...(p.paper ? [['Read paper', p.paper] as [string,string]] : []),
