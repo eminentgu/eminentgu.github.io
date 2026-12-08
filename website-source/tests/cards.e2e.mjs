@@ -56,8 +56,10 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   assert.match(await previous.getAttribute('aria-label'), /CAMEL/);
   assert.equal(await deck.locator('.deck-tools, .deck-position').count(), 0);
   const [left, main, right] = await Promise.all([previous.boundingBox(), deck.locator('.record-stack').boundingBox(), next.boundingBox()]);
-  assert(left.x < main.x && main.x < left.x + left.width);
-  assert(right.x < main.x + main.width && main.x + main.width < right.x + right.width);
+  assert(left.x + left.width < main.x && right.x > main.x + main.width);
+  for (const arrow of [left, right]) {
+    assert(Math.abs(arrow.y + arrow.height / 2 - (main.y + main.height / 2)) < 1);
+  }
   await next.click();
   await settled(deck, 'pub1');
   assert.equal(new URL(page.url()).hash, '#pub1');
@@ -85,7 +87,7 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   await settled(deck, 'pub1');
   assert.equal(await tabs.nth(1).getAttribute('aria-checked'), 'true');
   assert.match(await deck.locator('.record-face > .surface-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
-  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .record-preview[data-side=next] > .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
+  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .record-arrow[data-side=next] > .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
     await page.locator(selector + '[data-rim]').waitFor({ state: 'attached' });
     assert.equal(await page.locator(selector).evaluate(el => el.hasAttribute('data-within')), false);
   }
@@ -114,13 +116,14 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   assert.equal(new URL(page.url()).hash, '#work-novoai');
   const [deckBox, stackBox] = await Promise.all([deck.boundingBox(), deck.locator('.record-stack').boundingBox()]);
   assert(Math.abs(deckBox.width - stackBox.width) < 1);
-  assert(await deck.locator('.record-preview[data-side=next] .record-preview-arrow').isVisible());
-  assert.equal(await deck.locator('.record-preview[data-side=next] .record-preview-label').isVisible(), false);
+  assert(await deck.locator('.record-arrow[data-side=next] svg').isVisible());
   const previous = deck.getByRole('button', { name: /^上一张卡片/ });
   const next = deck.getByRole('button', { name: /^下一张卡片/ });
   for (const side of [previous, next]) {
     const box = await side.boundingBox();
     assert(box.width >= 44 && box.height >= 44);
+    assert(Math.abs(box.y + box.height / 2 - (stackBox.y + stackBox.height / 2)) < 1);
+    assert.equal(await side.evaluate(el => getComputedStyle(el.querySelector('.surface-glass')).backgroundColor), 'rgba(0, 0, 0, 0)');
   }
   await previous.tap();
   await settled(deck, 'work-amber');
@@ -142,5 +145,5 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   assert.equal(await deck.count(), 0);
   await search.fill('AAAI');
   await settled(deck, 'pub-aaai2026');
-  assert.equal(await deck.locator('.record-preview').count(), 0);
+  assert.equal(await deck.locator('.record-arrow').count(), 0);
 });

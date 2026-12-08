@@ -1,4 +1,4 @@
-/* Neighboring previews stay in place while the central card turns. */
+/* The arrows stay centered beside the card while it turns. */
 article.record-detail {
   position: relative;
   display: grid;
@@ -9,118 +9,45 @@ article.record-detail {
 }
 
 article.record-detail[data-neighbors] {
-  --stack-overlap: clamp(22px, 3vw, 44px);
-  grid-template-columns: clamp(88px, 10vw, 132px) minmax(0, 1fr) clamp(88px, 10vw, 132px);
-  width: min(100%, 70rem);
+  width: min(calc(100% - 7rem), 58rem);
   margin-inline: auto;
   isolation: isolate;
 }
 
 .record-detail[data-neighbors] > .record-stack {
-  z-index: 1;
   box-shadow: 0 17px 38px -32px rgb(23 41 43 / 43%);
 }
 
-.record-preview {
-  align-self: start;
+.record-arrow.glass-surface {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
   display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: .75rem;
-  min-width: 0;
-  min-height: 168px;
-  margin-top: 2.1rem;
-  padding: 1rem .85rem;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--line-strong);
-  border-radius: 15px;
+  border-radius: 50%;
   background: transparent;
   color: var(--ink);
-  text-align: start;
   cursor: pointer;
-  box-shadow: 0 5px 14px -9px rgb(25 47 49 / 30%);
-  --peek-angle: -14deg;
-  --stack-tilt: -4deg;
-  transform: perspective(575px) rotateY(var(--peek-angle)) rotate(var(--stack-tilt));
-  transition: transform .24s ease-out, translate .2s ease-out, border-color .2s ease-out;
 }
 
-.record-preview[data-side="previous"] {
-  margin-inline-end: calc(-1 * var(--stack-overlap));
-  padding-inline-end: calc(.65rem + var(--stack-overlap));
-  transform-origin: right center;
-}
-
-.record-preview[data-side="next"] {
-  --peek-angle: 14deg;
-  --stack-tilt: 4deg;
-  margin-inline-start: calc(-1 * var(--stack-overlap));
-  padding-inline-start: calc(.65rem + var(--stack-overlap));
-  transform-origin: left center;
-}
-
-.record-preview-arrow { display: none; }
-
-
-.record-preview .surface-glass {
-  --lg-glass-bend: 3.4;
-  --lg-rim-shine: .84;
-}
-
-.record-preview:hover,
-.record-preview:focus-visible {
-  border-color: var(--ink);
-  transform: perspective(575px) rotateY(0deg);
-  translate: 0 -4px;
-}
-
-.record-preview-label { min-width: 0; line-height: 1.24; }
-.record-preview-label strong,
-.record-preview-label small { display: block; overflow-wrap: anywhere; }
-.record-preview-label strong { font-size: .88rem; }
-.record-preview-label small { margin-top: .25rem; color: var(--muted); font-size: .72rem; }
+.record-arrow[data-side="previous"] { left: -55px; }
+.record-arrow[data-side="next"] { right: -55px; }
+.record-arrow[data-side="previous"] svg { rotate: 180deg; }
+.record-arrow:is(:hover, :focus-visible, :active) { border-color: var(--ink); }
 
 @media (max-width: 760px) {
   article.record-detail[data-neighbors] {
-    --card-pad: clamp(1rem, 4vw, 1.45rem);
-    grid-template-columns: minmax(0, 1fr);
+    --card-pad: clamp(1.6rem, 5vw, 2rem);
     width: 100%;
   }
 
-  .record-detail[data-neighbors] .record-titlebar {
-    padding-inline: max(var(--card-pad), 2.2rem);
-  }
-
-  .record-preview[data-side] {
-    position: absolute;
-    z-index: 2;
-    top: .5rem;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    box-shadow: none;
-    opacity: .48;
-    transform: none;
-    translate: none;
-    transition: opacity .18s ease;
-  }
-
-  .record-preview[data-side="previous"] { left: -5px; }
-  .record-preview[data-side="next"] { right: -5px; }
-
-  .record-preview:is(:hover, :focus-visible, :active) { opacity: 1; }
-
-  .record-preview .work-mark,
-  .record-preview-label,
-  .record-preview > .surface-glass,
-  .record-preview::after { display: none; }
-
-  .record-preview-arrow { display: block; }
-  .record-preview[data-side="previous"] .record-preview-arrow { rotate: 180deg; }
+  .record-arrow[data-side="previous"] { left: -18px; }
+  .record-arrow[data-side="next"] { right: -18px; }
 }
 
 .record-stack {
@@ -206,6 +133,4 @@ article.record-detail[data-neighbors] {
   article.record-detail {
     transform: none;
   }
-  .record-preview { transform: none; transition: none; }
-  .record-preview:hover, .record-preview:focus-visible { transform: none; translate: none; }
 }

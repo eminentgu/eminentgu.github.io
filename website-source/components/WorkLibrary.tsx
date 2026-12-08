@@ -97,17 +97,14 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
   );
 }
 
-function RecordPreview({ entry, side, onSelect }: { entry: WorkEntry; side: 'previous' | 'next'; onSelect: () => void }) {
+function RecordArrow({ entry, side, onSelect }: { entry: WorkEntry; side: 'previous' | 'next'; onSelect: () => void }) {
   const { t } = useLocale();
-  const name = entry.title.split(' · ')[0];
   const direction = side === 'previous' ? t('Previous card', '上一张卡片') : t('Next card', '下一张卡片');
   return (
-    <button type="button" className="record-preview glass-surface" data-side={side}
+    <button type="button" className="record-arrow glass-surface" data-side={side}
       aria-label={direction + ' · ' + entry.title} onClick={onSelect}>
       <GlassSurface clear />
-      <WorkMark entry={entry} />
-      <span className="record-preview-label"><strong>{name}</strong><small>{entry.meta}</small></span>
-      <svg className="record-preview-arrow" viewBox="0 0 20 20" width="18" height="18" fill="none"
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none"
         stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m8 5 5 5-5 5" />
       </svg>
@@ -264,7 +261,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               {...swipe}
             >
               {matches.length > 1 && (
-                <RecordPreview entry={previous} side="previous" onSelect={() => select(previous.id, -1)} />
+                <RecordArrow entry={previous} side="previous" onSelect={() => select(previous.id, -1)} />
               )}
 
               <div
@@ -278,7 +275,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 <RecordFace key={current.id} current={current} phase={transition ? 'entering' : 'rest'} />
               </div>
               {matches.length > 1 && (
-                <RecordPreview entry={next} side="next" onSelect={() => select(next.id, 1)} />
+                <RecordArrow entry={next} side="next" onSelect={() => select(next.id, 1)} />
               )}
             </article>
           </div>
