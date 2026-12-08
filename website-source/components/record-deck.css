@@ -1,8 +1,11 @@
 /* Keep each arrow centered in the viewport while its deck is in view. */
 article.record-detail {
+  --record-radius: clamp(1.25rem, 2.4vw, 1.75rem);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 58rem);
+  margin-inline: auto;
   overflow: visible;
   border: 0;
   background: transparent;
@@ -10,13 +13,8 @@ article.record-detail {
 
 article.record-detail[data-neighbors] {
   width: min(calc(100% - 7rem), 58rem);
-  margin-inline: auto;
   isolation: isolate;
   overflow-anchor: none;
-}
-
-.record-detail[data-neighbors] > .record-stack {
-  box-shadow: 0 17px 38px -32px rgb(23 41 43 / 43%);
 }
 
 .record-arrow-rail {
@@ -75,9 +73,10 @@ article.record-detail[data-neighbors] {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  border-radius: 18px;
+  border-radius: var(--record-radius);
   border: 1px solid var(--line);
   background: transparent;
+  box-shadow: 0 14px 32px -24px rgb(28 55 90 / 30%);
 }
 
 .record-stack[data-direction="backward"] {

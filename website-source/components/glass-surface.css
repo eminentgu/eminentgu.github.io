@@ -51,10 +51,6 @@
   --lg-glass-dispersion: .29;
 }
 
-.record-titlebar.glass-surface {
-  border-radius: 18px 18px 0 0;
-}
-
 .arch-card.glass-surface {
   background: transparent;
   box-shadow: 0 8px 24px -16px rgb(39 69 76 / 34%);

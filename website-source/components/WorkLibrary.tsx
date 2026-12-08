@@ -50,8 +50,8 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
         <h3 id={phase === 'leaving' ? undefined : current.id}>
           {subtitle ? (
             <>
-              <strong>{shortName}</strong>
-              <span className="muted"> — {subtitle}</span>
+              <strong>{shortName}</strong>{' '}
+              <span className="record-subtitle">{subtitle}</span>
             </>
           ) : (
             current.title
