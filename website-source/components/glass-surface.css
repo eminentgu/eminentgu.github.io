@@ -113,3 +113,17 @@
     --lg-segment-thumb: ButtonFace;
   }
 }
+
+@media (max-width: 760px) {
+  .glass-surface > .surface-glass {
+    --lg-glass-bend: 4.6;
+    --lg-glass-depth: .84;
+    --lg-rim-shine: .85;
+  }
+
+  .portfolio-header .surface-glass[data-variant="clear"] {
+    --lg-glass-bend: 4.9;
+  }
+
+  .choice-row.lg-segmented { --lg-segment-bend: .65; }
+}

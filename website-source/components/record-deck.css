@@ -74,7 +74,8 @@ article.record-detail[data-neighbors] {
   --page-hinge: left;
   --turn-out: -88deg;
   --turn-in: 84deg;
-  --reflection-direction: 110deg;
+  --fold-light: to right;
+  --fold-origin: 0%;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -89,7 +90,8 @@ article.record-detail[data-neighbors] {
   --page-hinge: right;
   --turn-out: 88deg;
   --turn-in: -84deg;
-  --reflection-direction: 250deg;
+  --fold-light: to left;
+  --fold-origin: 100%;
 }
 
 .record-face {
@@ -109,11 +111,11 @@ article.record-detail[data-neighbors] {
 @media (prefers-reduced-motion: no-preference) {
   .record-face[data-phase="entering"] {
     z-index: 1;
-    animation: record-enter 540ms cubic-bezier(.25, .65, .25, 1) both;
+    animation: record-enter 590ms cubic-bezier(.25, .65, .25, 1) both;
   }
 
   .record-face[data-phase="leaving"] {
-    animation: record-leave 240ms cubic-bezier(.5, .08, .8, .46) both;
+    animation: record-leave 265ms cubic-bezier(.5, .08, .8, .46) both;
   }
 
   .record-face:is([data-phase="entering"], [data-phase="leaving"])::before {
@@ -123,8 +125,27 @@ article.record-detail[data-neighbors] {
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(var(--reflection-direction), transparent 15%, rgb(196 220 221 / 26%) 52%, rgb(255 255 255 / 93%) 80%, transparent 96%);
-    animation: page-reflection 540ms ease-out both;
+    background: linear-gradient(var(--fold-light), transparent 16%, rgb(159 196 197 / 22%) 56%, rgb(236 250 250 / 72%) 88%, rgb(255 255 255 / 58%));
+    /* The mask fades the blur out toward the hinge without softening the rim. */
+    -webkit-backdrop-filter: blur(9px) saturate(1.15);
+    backdrop-filter: blur(9px) saturate(1.15);
+    mask-image: linear-gradient(var(--fold-light), transparent 18%, rgb(0 0 0 / 25%) 58%, #000 100%);
+  }
+
+  .record-face[data-phase="leaving"]::before { animation: fold-soften 265ms ease-in both; }
+  .record-face[data-phase="entering"]::before { animation: fold-sharpen 590ms ease-out both; }
+
+  .record-stack[data-turning]::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset-block: 0;
+    left: var(--fold-origin);
+    width: 18px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(222 246 247 / 42%) 39%, #fff 50%, rgb(103 156 163 / 25%) 62%, transparent);
+    animation: fold-crease 590ms ease-in-out both;
   }
 
   @keyframes record-leave {
@@ -139,10 +160,19 @@ article.record-detail[data-neighbors] {
     100% { opacity: 1; transform: rotateY(0deg) translateZ(0); }
   }
 
-  @keyframes page-reflection {
-    0% { opacity: 0; transform: translateX(-9%); }
-    44% { opacity: .88; }
-    100% { opacity: 0; transform: translateX(9%); }
+  @keyframes fold-soften {
+    from { opacity: 0; }
+    to { opacity: .95; }
+  }
+
+  @keyframes fold-sharpen {
+    0%, 35% { opacity: .95; }
+    78%, 100% { opacity: 0; }
+  }
+
+  @keyframes fold-crease {
+    0%, 100% { opacity: 0; }
+    37%, 49% { opacity: .92; }
   }
 }
 
