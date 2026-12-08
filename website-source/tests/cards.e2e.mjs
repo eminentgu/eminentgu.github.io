@@ -64,7 +64,10 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   assert.deepEqual(frames.map(f => [f.name, f.body, f.inert]), [
     ['record-leave', true, true], ['record-enter', true, false],
   ]);
-  for (const { transforms } of frames) assert.notEqual(transforms[0], transforms.at(-1));
+  for (const { transforms } of frames) {
+    assert.notEqual(transforms[0], transforms.at(-1));
+    assert(transforms.some(transform => transform?.includes('rotateY')));
+  }
   await deck.focus();
   await page.keyboard.press('ArrowLeft');
   await settled(deck, 'pub-aaai2026');

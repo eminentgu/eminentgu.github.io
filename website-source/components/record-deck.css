@@ -29,8 +29,12 @@ article.record-detail[data-neighbors] {
   text-align: start;
   cursor: pointer;
   box-shadow: 0 5px 14px -9px rgb(25 47 49 / 30%);
-  transition: translate .2s ease-out, border-color .2s ease-out;
+  --peek-angle: -14deg;
+  transform: perspective(575px) rotateY(var(--peek-angle));
+  transition: transform .24s ease-out, translate .2s ease-out, border-color .2s ease-out;
 }
+
+.record-preview[data-side="next"] { --peek-angle: 14deg; }
 
 .record-preview .surface-glass {
   --lg-glass-bend: 3.4;
@@ -40,6 +44,7 @@ article.record-detail[data-neighbors] {
 .record-preview:hover,
 .record-preview:focus-visible {
   border-color: var(--ink);
+  transform: perspective(575px) rotateY(0deg);
   translate: 0 -4px;
 }
 
@@ -64,6 +69,7 @@ article.record-detail[data-neighbors] {
     padding: .55rem .25rem;
     border-radius: 11px;
     gap: .55rem;
+    transform: none;
   }
 
   .record-preview .work-mark { width: 32px; height: 27px; }
@@ -80,26 +86,33 @@ article.record-detail[data-neighbors] {
 }
 
 .record-stack {
-  --turn-offset: clamp(28px, 6vw, 80px);
-  --turn-angle: 1.2deg;
+  --page-hinge: left;
+  --turn-out: -88deg;
+  --turn-in: 84deg;
+  --reflection-direction: 110deg;
   position: relative;
   isolation: isolate;
   overflow: clip;
+  perspective: clamp(700px, 115vw, 1600px);
+  perspective-origin: 50% 5rem;
   border-radius: 18px;
   border: 1px solid var(--line);
   background: transparent;
 }
 
 .record-stack[data-direction="backward"] {
-  --turn-offset: clamp(-80px, -6vw, -28px);
-  --turn-angle: -1.2deg;
+  --page-hinge: right;
+  --turn-out: 88deg;
+  --turn-in: -84deg;
+  --reflection-direction: 250deg;
 }
 
 .record-face {
   position: relative;
   isolation: isolate;
   border-radius: inherit;
-  transform-origin: 50% 4rem;
+  transform-origin: var(--page-hinge) 5rem;
+  backface-visibility: hidden;
 }
 
 .record-face[data-phase="leaving"] {
@@ -111,30 +124,40 @@ article.record-detail[data-neighbors] {
 @media (prefers-reduced-motion: no-preference) {
   .record-face[data-phase="entering"] {
     z-index: 1;
-    animation: record-enter 340ms cubic-bezier(.2, .8, .2, 1) both;
+    animation: record-enter 540ms cubic-bezier(.25, .65, .25, 1) both;
   }
+
   .record-face[data-phase="leaving"] {
-    animation: record-leave 280ms ease-out both;
+    animation: record-leave 240ms cubic-bezier(.5, .08, .8, .46) both;
   }
-  @keyframes record-enter {
-    from {
-      opacity: .06;
-      transform: translateX(var(--turn-offset)) scale(.98) rotate(var(--turn-angle));
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+
+  .record-face:is([data-phase="entering"], [data-phase="leaving"])::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(var(--reflection-direction), transparent 15%, rgb(196 220 221 / 26%) 52%, rgb(255 255 255 / 93%) 80%, transparent 96%);
+    animation: page-reflection 540ms ease-out both;
   }
+
   @keyframes record-leave {
-    from {
-      opacity: 1;
-      transform: none;
-    }
-    to {
-      opacity: 0;
-      transform: translateX(calc(-.65 * var(--turn-offset))) scale(.975) rotate(calc(-1 * var(--turn-angle)));
-    }
+    0% { opacity: 1; transform: rotateY(0deg); }
+    78% { opacity: 1; }
+    100% { opacity: 0; transform: rotateY(var(--turn-out)); }
+  }
+
+  @keyframes record-enter {
+    0%, 35% { opacity: 0; transform: rotateY(var(--turn-in)) translateZ(-24px); }
+    48% { opacity: .94; }
+    100% { opacity: 1; transform: rotateY(0deg) translateZ(0); }
+  }
+
+  @keyframes page-reflection {
+    0% { opacity: 0; transform: translateX(-9%); }
+    44% { opacity: .88; }
+    100% { opacity: 0; transform: translateX(9%); }
   }
 }
 
@@ -145,6 +168,6 @@ article.record-detail[data-neighbors] {
   article.record-detail {
     transform: none;
   }
-  .record-preview { transition: none; }
-  .record-preview:hover, .record-preview:focus-visible { translate: none; }
+  .record-preview { transform: none; transition: none; }
+  .record-preview:hover, .record-preview:focus-visible { transform: none; translate: none; }
 }
