@@ -1,4 +1,3 @@
-/* Keep each arrow centered in the viewport while its deck is in view. */
 article.record-detail {
   --record-radius: clamp(1.25rem, 2.4vw, 1.75rem);
   position: relative;
@@ -9,63 +8,14 @@ article.record-detail {
   overflow: visible;
   border: 0;
   background: transparent;
-}
-
-article.record-detail[data-neighbors] {
-  width: min(calc(100% - 7rem), 58rem);
   isolation: isolate;
   overflow-anchor: none;
 }
 
-.record-arrow-rail {
-  position: absolute;
-  z-index: 2;
-  inset-block: 0;
-  width: 44px;
-  padding-block: 3.5rem 1rem;
-  pointer-events: none;
-}
-.record-arrow-rail[data-side="previous"] { left: -55px; }
-.record-arrow-rail[data-side="next"] { right: -55px; }
-
-.record-arrow.glass-surface {
-  position: sticky;
-  top: calc(50svh - 27px);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 54px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #455656;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.record-arrow.glass-surface > .surface-glass,
-.record-arrow.glass-surface::after {
-  inset: 3px 7px;
-}
-
-.record-arrow.glass-surface::after {
-  border: 1px solid rgb(49 66 65 / 18%);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 85%), 0 3px 9px -6px rgb(23 41 43 / 48%);
-}
-
-.record-arrow[data-side="previous"] svg { rotate: 180deg; }
-.record-arrow:is(:hover, :focus-visible, :active) { color: var(--ink); }
-.record-arrow:is(:hover, :focus-visible, :active)::after { border-color: rgb(49 66 65 / 40%); }
-
 @media (max-width: 760px) {
-  article.record-detail[data-neighbors] {
+  article.record-detail {
     --card-pad: clamp(1.6rem, 5vw, 2rem);
-    width: 100%;
   }
-
-  .record-arrow-rail[data-side="previous"] { left: -18px; }
-  .record-arrow-rail[data-side="next"] { right: -18px; }
 }
 
 .record-stack {

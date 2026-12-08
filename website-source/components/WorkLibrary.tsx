@@ -97,23 +97,6 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
   );
 }
 
-function RecordArrow({ entry, side, onSelect }: { entry: WorkEntry; side: 'previous' | 'next'; onSelect: () => void }) {
-  const { t } = useLocale();
-  const direction = side === 'previous' ? t('Previous card', '上一张卡片') : t('Next card', '下一张卡片');
-  return (
-    <div className="record-arrow-rail" data-side={side}>
-      <button type="button" className="record-arrow glass-surface" data-side={side}
-        aria-label={direction + ' · ' + entry.title} onClick={onSelect}>
-        <GlassSurface clear />
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none"
-          stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m8 5.5 4.5 4.5L8 14.5" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
 export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const { lang, t } = useLocale();
   const { entries, translated } = sections[section];
@@ -249,7 +232,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
             <article
               className="record-detail"
               data-entry={current.id}
-              data-neighbors={matches.length > 1 || undefined}
               id={detailId}
               aria-labelledby={current.id}
               onKeyDown={event => {
@@ -262,9 +244,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               tabIndex={0}
               {...swipe}
             >
-              {matches.length > 1 && (
-                <RecordArrow entry={previous} side="previous" onSelect={() => select(previous.id, -1)} />
-              )}
 
               <div
                 className="record-stack"
@@ -276,9 +255,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 {transition && <RecordFace key={transition.from.id} current={transition.from} phase="leaving" />}
                 <RecordFace key={current.id} current={current} phase={transition ? 'entering' : 'rest'} />
               </div>
-              {matches.length > 1 && (
-                <RecordArrow entry={next} side="next" onSelect={() => select(next.id, 1)} />
-              )}
             </article>
           </div>
         ) : (
