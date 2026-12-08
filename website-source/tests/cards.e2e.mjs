@@ -195,6 +195,7 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
 test('reduced motion, rapid input and search preserve exactly one current card', async t => {
   const page = await openPage(t, { reducedMotion: 'reduce' });
   const deck = page.locator('#publications-detail');
+  await settled(deck, 'pub-aaai2026');
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
   assert.equal(await deck.locator('.record-face:not([aria-hidden])').count(), 1);
