@@ -55,14 +55,22 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   assert.match(await next.getAttribute('aria-label'), /DMMPT/);
   assert.match(await previous.getAttribute('aria-label'), /CAMEL/);
   assert.equal(await deck.locator('.deck-tools, .deck-position').count(), 0);
+  const alignDeck = () => deck.evaluate(el => {
+    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - (innerHeight / 2 - 120), behavior: 'instant' });
+  });
+  await alignDeck();
   const [left, main, right] = await Promise.all([previous.boundingBox(), deck.locator('.record-stack').boundingBox(), next.boundingBox()]);
   assert(left.x + left.width < main.x && right.x > main.x + main.width);
+  const viewportCenter = (await page.evaluate(() => innerHeight)) / 2;
   for (const arrow of [left, right]) {
-    assert(Math.abs(arrow.y + arrow.height / 2 - (main.y + main.height / 2)) < 1);
+    assert(Math.abs(arrow.y + arrow.height / 2 - viewportCenter) < 1);
   }
+  await page.evaluate(() => window.scrollBy({ top: 80, behavior: 'instant' }));
+  assert(Math.abs((await next.boundingBox()).y - right.y) < 1);
   await next.click();
   await settled(deck, 'pub1');
   assert.equal(new URL(page.url()).hash, '#pub1');
+  assert(Math.abs((await next.boundingBox()).y - right.y) < 1);
   const frames = await page.evaluate(() => window.cardFrames);
   assert.deepEqual(frames.map(f => [f.name, f.body, f.inert]), [
     ['record-leave', true, true], ['record-enter', true, false],
@@ -114,6 +122,10 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await settled(deck, 'work-novoai');
   assert.equal(new URL(page.url()).hash, '#work-novoai');
+  await deck.evaluate(el => {
+    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - (innerHeight / 2 - 120), behavior: 'instant' });
+  });
+  const viewportCenter = (await page.evaluate(() => innerHeight)) / 2;
   const [deckBox, stackBox] = await Promise.all([deck.boundingBox(), deck.locator('.record-stack').boundingBox()]);
   assert(Math.abs(deckBox.width - stackBox.width) < 1);
   assert(await deck.locator('.record-arrow[data-side=next] svg').isVisible());
@@ -122,7 +134,7 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   for (const side of [previous, next]) {
     const box = await side.boundingBox();
     assert(box.width >= 44 && box.height >= 44);
-    assert(Math.abs(box.y + box.height / 2 - (stackBox.y + stackBox.height / 2)) < 1);
+    assert(Math.abs(box.y + box.height / 2 - viewportCenter) < 1);
     assert.equal(await side.evaluate(el => getComputedStyle(el.querySelector('.surface-glass')).backgroundColor), 'rgba(0, 0, 0, 0)');
   }
   await previous.tap();

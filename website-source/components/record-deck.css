@@ -1,4 +1,4 @@
-/* The arrows stay centered beside the card while it turns. */
+/* Keep each arrow centered in the viewport while its deck is in view. */
 article.record-detail {
   position: relative;
   display: grid;
@@ -12,33 +12,53 @@ article.record-detail[data-neighbors] {
   width: min(calc(100% - 7rem), 58rem);
   margin-inline: auto;
   isolation: isolate;
+  overflow-anchor: none;
 }
 
 .record-detail[data-neighbors] > .record-stack {
   box-shadow: 0 17px 38px -32px rgb(23 41 43 / 43%);
 }
 
-.record-arrow.glass-surface {
+.record-arrow-rail {
   position: absolute;
   z-index: 2;
-  top: 50%;
-  translate: 0 -50%;
+  inset-block: 0;
+  width: 44px;
+  padding-block: 3.5rem 1rem;
+  pointer-events: none;
+}
+.record-arrow-rail[data-side="previous"] { left: -55px; }
+.record-arrow-rail[data-side="next"] { right: -55px; }
+
+.record-arrow.glass-surface {
+  position: sticky;
+  top: calc(50svh - 27px);
   display: grid;
   place-items: center;
   width: 44px;
-  height: 44px;
+  height: 54px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 999px;
   background: transparent;
-  color: var(--ink);
+  color: #455656;
   cursor: pointer;
+  pointer-events: auto;
 }
 
-.record-arrow[data-side="previous"] { left: -55px; }
-.record-arrow[data-side="next"] { right: -55px; }
+.record-arrow.glass-surface > .surface-glass,
+.record-arrow.glass-surface::after {
+  inset: 3px 7px;
+}
+
+.record-arrow.glass-surface::after {
+  border: 1px solid rgb(49 66 65 / 18%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 85%), 0 3px 9px -6px rgb(23 41 43 / 48%);
+}
+
 .record-arrow[data-side="previous"] svg { rotate: 180deg; }
-.record-arrow:is(:hover, :focus-visible, :active) { border-color: var(--ink); }
+.record-arrow:is(:hover, :focus-visible, :active) { color: var(--ink); }
+.record-arrow:is(:hover, :focus-visible, :active)::after { border-color: rgb(49 66 65 / 40%); }
 
 @media (max-width: 760px) {
   article.record-detail[data-neighbors] {
@@ -46,8 +66,8 @@ article.record-detail[data-neighbors] {
     width: 100%;
   }
 
-  .record-arrow[data-side="previous"] { left: -18px; }
-  .record-arrow[data-side="next"] { right: -18px; }
+  .record-arrow-rail[data-side="previous"] { left: -18px; }
+  .record-arrow-rail[data-side="next"] { right: -18px; }
 }
 
 .record-stack {

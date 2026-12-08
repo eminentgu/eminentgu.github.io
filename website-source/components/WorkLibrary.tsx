@@ -101,14 +101,16 @@ function RecordArrow({ entry, side, onSelect }: { entry: WorkEntry; side: 'previ
   const { t } = useLocale();
   const direction = side === 'previous' ? t('Previous card', '上一张卡片') : t('Next card', '下一张卡片');
   return (
-    <button type="button" className="record-arrow glass-surface" data-side={side}
-      aria-label={direction + ' · ' + entry.title} onClick={onSelect}>
-      <GlassSurface clear />
-      <svg viewBox="0 0 20 20" width="18" height="18" fill="none"
-        stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m8 5 5 5-5 5" />
-      </svg>
-    </button>
+    <div className="record-arrow-rail" data-side={side}>
+      <button type="button" className="record-arrow glass-surface" data-side={side}
+        aria-label={direction + ' · ' + entry.title} onClick={onSelect}>
+        <GlassSurface clear />
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none"
+          stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m8 5.5 4.5 4.5L8 14.5" />
+        </svg>
+      </button>
+    </div>
   );
 }
 
