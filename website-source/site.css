@@ -114,6 +114,42 @@ body {
   background: var(--g-stone);
 }
 
+.paper-edition {
+  isolation: isolate;
+  --g-paper: #f7f4eb;
+}
+
+.paper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.paper-edition .work-library {
+  /* Keep the sample under the cards even when they mount outside the viewport. */
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-edition .work-library > .paper-backdrop {
+  position: absolute;
+}
+
+.paper-edition :where(.ground-stone, .ground-paper) {
+  background: transparent;
+}
+
+.paper-edition :is(.ground-stone, .work-library) {
+  border-block-start: 1px solid var(--line);
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .paper-backdrop { display: none; }
+}
+
 .wrap {
   width: min(calc(100% - 2 * var(--gut)), 77.5rem);
   margin-inline: auto;
