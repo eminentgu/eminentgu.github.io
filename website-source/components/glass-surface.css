@@ -30,6 +30,13 @@
     inset 0 -1px 1px rgb(39 69 76 / 16%);
 }
 
+/* Keep the sampled paper on the bevel. The center reveals the live page. */
+.paper-edition .surface-glass[data-drawn] > .lg-drawn {
+  padding: var(--paper-bevel, 8px);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
 .portfolio-header {
   padding-block: .42rem;
   background: transparent;
@@ -49,6 +56,16 @@
   --lg-blur: 0px;
   --lg-glass-bend: 3.6;
   --lg-glass-dispersion: .29;
+}
+
+.paper-edition .portfolio-header .surface-glass[data-variant="clear"] {
+  --lg-blur: 8px;
+}
+
+.paper-edition:has(> .paper-backdrop[data-glisse-backdrop]) .site-nav {
+  /* The paper lens covers only the rim; soften actual content scrolling below. */
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .record-titlebar.glass-surface {
@@ -115,14 +132,29 @@
 }
 
 @media (max-width: 760px) {
+  .paper-edition .glass-surface {
+    --paper-bevel: 11px;
+  }
+
+  .paper-edition .glass-surface::after {
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 99%),
+      inset 1px 0 2px rgb(255 255 255 / 75%),
+      inset -1px -1px 2px rgb(54 88 89 / 19%),
+      inset 0 -3px 6px -4px rgb(54 88 89 / 35%);
+  }
+
+  .paper-edition .record-arrow.glass-surface {
+    --paper-bevel: 6px;
+  }
+
   .glass-surface > .surface-glass {
-    --lg-glass-bend: 4.6;
-    --lg-glass-depth: .84;
+    --lg-glass-bend: 5.5;
+    --lg-glass-depth: 1.05;
     --lg-rim-shine: .85;
   }
 
   .portfolio-header .surface-glass[data-variant="clear"] {
-    --lg-glass-bend: 4.9;
+    --lg-glass-bend: 5.8;
   }
 
   .choice-row.lg-segmented { --lg-segment-bend: .65; }
