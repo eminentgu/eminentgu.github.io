@@ -1,8 +1,6 @@
 .glass-surface {
   position: relative;
   isolation: isolate;
-  --surface-tint: rgb(255 255 253 / 30%);
-  --surface-clear: rgb(252 253 251 / 24%);
 }
 
 .glass-surface > .surface-glass {
@@ -11,8 +9,8 @@
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  --lg-glass: var(--surface-tint);
-  --lg-glass-clear: var(--surface-clear);
+  --lg-glass: transparent;
+  --lg-glass-clear: transparent;
   --lg-glass-bend: 2.8;
   --lg-glass-depth: .7;
   --lg-glass-dispersion: .22;
@@ -41,7 +39,6 @@
 }
 
 .portfolio-header .glass-surface {
-  --surface-clear: rgb(251 252 250 / 43%);
   isolation: auto;
   border-radius: 1.05rem;
   padding-inline: clamp(.72rem, 1.65vw, 1.35rem);
@@ -49,7 +46,7 @@
 }
 
 .portfolio-header .surface-glass[data-variant="clear"] {
-  --lg-blur: 5px;
+  --lg-blur: 0px;
   --lg-glass-bend: 3.6;
   --lg-glass-dispersion: .29;
 }
@@ -57,12 +54,10 @@
 .deck-tools.glass-surface {
   padding: .26rem .6rem .26rem .95rem;
   border-radius: 14px;
-
 }
 
 .record-titlebar.glass-surface {
   border-radius: 18px 18px 0 0;
-  --surface-clear: rgb(252 253 251 / 17%);
 }
 
 .arch-card.glass-surface {
@@ -72,28 +67,28 @@
 
 .portfolio :is(.btn, .step-btn) {
   color: var(--ink);
-  background: rgb(255 255 253 / 24%);
+  background: transparent;
   border-color: rgb(36 52 53 / 22%);
-  backdrop-filter: blur(4px) saturate(1.2);
-  -webkit-backdrop-filter: blur(4px) saturate(1.2);
   box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px rgb(43 63 67 / 16%),
     0 2px 5px rgb(39 69 76 / 10%);
 }
 
 .portfolio .btn-primary {
-  background: rgb(218 234 232 / 54%);
+  background: transparent;
   border-color: rgb(49 87 85 / 42%);
 }
 
 .portfolio :is(.btn, .step-btn):hover {
-  background: rgb(255 255 253 / 49%);
+  background: transparent;
   border-color: rgb(36 52 53 / 40%);
 }
 
 .choice-row.lg-segmented {
-  --lg-segment-track: rgb(221 231 230 / 34%);
-  --lg-segment-thumb: rgb(252 255 254 / 50%);
-  --lg-segment-lens: rgb(252 255 254 / 44%);
+  --lg-field-glass: transparent;
+  --lg-segment-track: transparent;
+  --lg-segment-label: var(--ink);
+  --lg-segment-thumb: transparent;
+  --lg-segment-lens: transparent;
   --lg-segment-bend: .48;
   --lg-rim-shine: .58;
 }
@@ -117,7 +112,9 @@
   }
 
   .choice-row.lg-segmented {
+    --lg-field-glass: Canvas;
     --lg-segment-track: Canvas;
+    --lg-segment-lens: ButtonFace;
     --lg-segment-thumb: ButtonFace;
   }
 }
