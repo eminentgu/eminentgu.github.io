@@ -21,14 +21,20 @@ function centerSlide(rail: HTMLDivElement, slide: HTMLElement, behavior: ScrollB
   rail.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - rail.clientWidth) / 2, behavior });
 }
 
-function RecordFace({ current, headingId }: { current: WorkEntry; headingId: string }) {
+function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: string }) {
   const { t } = useLocale();
+  const preloaded = !headingId;
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
 
   return (
-    <div className="record-face glass-surface" data-record={current.id}>
+    <div
+      className="record-face glass-surface"
+      data-record={current.id}
+      data-preloaded={preloaded || undefined}
+      aria-hidden={preloaded || undefined}
+    >
       <GlassSurface clear />
       <header className="record-titlebar glass-surface">
         <GlassSurface clear />
@@ -53,7 +59,7 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId: str
       </header>
 
       <div className="record-content">
-        {current.id === 'work-amber' && <AmberCase />}
+        {current.id === 'work-amber' && <AmberCase preload={preloaded} />}
         <div className={'record-body' + (hasFigure ? ' illustrated' : '')}>
           {hasFigure && (
             <a
@@ -61,7 +67,7 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId: str
               href={current.image}
               aria-label={t('Open full-size figure for ', '查看大图：') + current.title}
             >
-              <img src={current.image} alt={current.alt} loading="lazy" />
+              <img src={current.image} alt={current.alt} loading={preloaded ? 'eager' : 'lazy'} />
             </a>
           )}
           <div className="record-specs">
@@ -135,6 +141,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
 
   const at = matches.indexOf(current);
   const hasNeighbors = matches.length > 1;
+  const previous = hasNeighbors ? (at - 1 + matches.length) % matches.length : at;
+  const next = hasNeighbors ? (at + 1) % matches.length : at;
   const slots = hasNeighbors ? [matches[matches.length - 1], ...matches, matches[0]] : matches;
   const firstRealSlot = hasNeighbors ? 1 : 0;
   const trackKey = matches.map(entry => entry.id).join(',');
@@ -319,7 +327,9 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 data-multiple={hasNeighbors || undefined}
               >
                 {slots.map((entry, index) => {
-                  const active = index === at + firstRealSlot;
+                  const realIndex = index - firstRealSlot;
+                  const active = realIndex === at;
+                  const loadDetails = active || realIndex === previous || realIndex === next;
                   return (
                     <div
                       key={index + ':' + entry.id}
@@ -327,7 +337,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                       data-slide={entry.id}
                       data-current={active || undefined}
                     >
-                      {active ? <RecordFace current={current} headingId={detailId + '-heading'} /> : (
+                      {loadDetails && <RecordFace current={entry} headingId={active ? detailId + '-heading' : undefined} />}
+                      {!active && (
                         <button
                           type="button"
                           className="record-preview glass-surface"

@@ -40,13 +40,22 @@ async function settled(deck, id) {
     return active.querySelector('.record-face').dataset.record === record &&
       Math.abs(card.left + card.width / 2 - frame.left - frame.width / 2) < 2;
   }, { deckId: await deck.getAttribute('id'), record: id });
-  assert.equal(await deck.locator('.record-face').count(), 1);
+  assert.equal(await deck.locator('.record-face:visible').count(), 1);
 }
 
 test('desktop: centered slides reveal both neighbors and respond to keyboard, wheel, preview and tabs', async t => {
   const page = await openPage(t, { viewport: { width: 1366, height: 900 } });
   const deck = page.locator('#publications-detail');
   await settled(deck, 'pub-aaai2026');
+  await page.waitForFunction(() => {
+    const warm = document.querySelector('#publications-detail .record-face[data-record="pub1"][data-preloaded]');
+    const image = warm?.querySelector('.record-figure img');
+    if (!warm?.querySelector('.record-rows') || !image?.complete || !image.naturalWidth) return false;
+    image.dataset.testPreloaded = 'true';
+    return true;
+  });
+  assert.equal(await deck.locator('.record-face[data-record="pub-camel"][data-preloaded]').count(), 1);
+  assert.equal(await deck.locator('.record-face[data-record="pub-quest"]').count(), 0);
   assert.equal(await deck.locator('.record-arrow').count(), 0);
   const rail = deck.locator('.record-track');
   const neighbors = await rail.evaluate(el => {
@@ -60,6 +69,7 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
   assert.ok(neighbors.every(width => width > 30), String(neighbors));
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
+  assert.equal(await deck.locator('.record-stack[data-current] .record-figure img').getAttribute('data-test-preloaded'), 'true');
   assert.equal(new URL(page.url()).hash, '#pub1');
   await deck.press('ArrowLeft');
   await settled(deck, 'pub-aaai2026');
@@ -88,8 +98,8 @@ test('desktop: centered slides reveal both neighbors and respond to keyboard, wh
   await page.mouse.up();
   await settled(deck, 'pub1');
   assert.equal(await tabs.nth(1).getAttribute('aria-checked'), 'true');
-  assert.match(await deck.locator('.record-face > .surface-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
-  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
+  assert.match(await deck.locator('[data-current] .record-face > .surface-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
+  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail [data-current] .record-face > .surface-glass', '#publications-detail [data-current] .record-titlebar > .surface-glass']) {
     await page.locator(selector + '[data-rim]').waitFor({ state: 'attached' });
     assert.equal(await page.locator(selector).evaluate(el => el.hasAttribute('data-within')), false);
   }
@@ -103,7 +113,7 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   await systems.nth(1).tap();
   assert.equal(await systems.nth(1).getAttribute('aria-checked'), 'true');
   assert.equal(await deck.getAttribute('data-entry'), 'work-amber');
-  const heading = deck.locator('h3');
+  const heading = deck.locator('[data-current] h3');
   await heading.scrollIntoViewIfNeeded();
   const box = await heading.boundingBox();
   const touch = await page.context().newCDPSession(page);
@@ -136,7 +146,7 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   const deck = page.locator('#publications-detail');
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
-  assert.equal(await deck.locator('.record-face').count(), 1);
+  assert.equal(await deck.locator('.record-face:visible').count(), 1);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await deck.press('ArrowRight');
   await deck.press('ArrowRight');

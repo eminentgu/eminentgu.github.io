@@ -28,6 +28,7 @@ article.record-detail {
 .record-track::-webkit-scrollbar { display: none; }
 
 .record-stack {
+  position: relative;
   flex: 0 0 100%;
   min-width: 0;
   isolation: isolate;
@@ -47,6 +48,13 @@ article.record-detail {
   position: relative;
   isolation: isolate;
   border-radius: inherit;
+}
+
+.record-face[data-preloaded] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .record-preview {
