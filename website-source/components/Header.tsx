@@ -1,3 +1,4 @@
+import { GlassSurface } from './GlassSurface';
 import { useState } from 'react';
 import type { NavLink } from '../types';
 import { LanguageSwitch, useLocale } from '../locale';
@@ -15,7 +16,8 @@ export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProp
 
   return (
     <header className="portfolio-header" data-menu-open={open}>
-      <div className="wrap site-nav">
+      <div className="wrap site-nav glass-surface">
+        <GlassSurface clear />
         <a className="portfolio-brand" href="#hero" onClick={() => setOpen(false)}>
           {name}
         </a>

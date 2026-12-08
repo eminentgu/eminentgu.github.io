@@ -74,7 +74,11 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   await page.mouse.up();
   await settled(deck, 'pub1');
   assert.equal(await tabs.nth(1).getAttribute('aria-checked'), 'true');
-  assert.match(await deck.locator('.record-face-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
+  assert.match(await deck.locator('.record-face > .surface-glass').evaluate(el => getComputedStyle(el).backdropFilter), /blur|url/);
+  for (const selector of ['.portfolio-header .surface-glass', '#publications-detail .deck-tools > .surface-glass', '#publications-detail .record-face > .surface-glass', '#publications-detail .record-titlebar > .surface-glass']) {
+    await page.locator(selector + '[data-rim]').waitFor({ state: 'attached' });
+    assert.equal(await page.locator(selector).evaluate(el => el.hasAttribute('data-within')), false);
+  }
   assert.equal(await page.locator('#experience-detail').getAttribute('data-entry'), 'work-amber');
 });
 

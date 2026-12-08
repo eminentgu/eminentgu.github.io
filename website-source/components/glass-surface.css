@@ -1,0 +1,93 @@
+.glass-surface {
+  position: relative;
+  isolation: isolate;
+  --surface-tint: rgb(255 255 253 / 66%);
+  --surface-clear: rgb(250 250 246 / 72%);
+}
+
+.glass-surface > .surface-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  --lg-glass: var(--surface-tint);
+  --lg-glass-clear: var(--surface-clear);
+  --lg-glass-bend: 2.8;
+  --lg-glass-depth: .7;
+  --lg-glass-dispersion: .22;
+  --lg-rim-shine: .7;
+}
+
+/* A crisp inner highlight remains visible when the backdrop is nearly flat. */
+.glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 94%),
+    inset 1px 0 1px rgb(255 255 255 / 50%),
+    inset 0 -1px 1px rgb(39 69 76 / 16%);
+}
+
+.portfolio-header {
+  padding-block: .42rem;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.portfolio-header .glass-surface {
+  isolation: auto;
+  border-radius: 1.05rem;
+  padding-inline: clamp(.72rem, 1.65vw, 1.35rem);
+  box-shadow: 0 4px 18px rgb(43 63 67 / 11%);
+}
+
+.portfolio-header .surface-glass {
+  --lg-glass-bend: 3.6;
+  --lg-glass-dispersion: .29;
+}
+
+.deck-tools.glass-surface {
+  padding: .26rem .6rem .26rem .95rem;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #e3eae7, #f6f4ed 66%, #e0e9ec);
+}
+
+.record-titlebar.glass-surface {
+  border-radius: 18px 18px 0 0;
+  --surface-clear: rgb(246 248 243 / 78%);
+}
+
+.record-heading-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  mask-image: linear-gradient(to right, transparent, #000 80%);
+}
+
+.arch-card.glass-surface {
+  background: linear-gradient(140deg, #e3ebe8, #f5f3ed 55%, #dfe9ed);
+  box-shadow: 0 8px 24px -16px rgb(39 69 76 / 34%);
+}
+
+.choice-row.lg-segmented {
+  --lg-segment-track: rgb(221 231 230 / 70%);
+  --lg-segment-bend: .48;
+  --lg-rim-shine: .58;
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .glass-surface > .surface-glass {
+    --lg-glass: Canvas;
+    --lg-glass-clear: Canvas;
+  }
+}

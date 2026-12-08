@@ -1,4 +1,4 @@
-import { Glass } from 'glisse';
+import { GlassSurface } from './GlassSurface';
 import { useEffect, useRef, useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { useCardSwipe } from './useCardSwipe';
@@ -23,12 +23,13 @@ type Turn = { from: WorkEntry; to: string; direction: -1 | 1 };
 function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'entering' | 'leaving' }) {
   const { t } = useLocale();
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
+  const headingArt = current.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current.image;
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
 
   return (
     <div
-      className="record-face"
+      className="record-face glass-surface"
       data-phase={phase}
       data-record={current.id}
       aria-hidden={phase === 'leaving' || undefined}
@@ -36,8 +37,10 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
         if (node) node.inert = phase === 'leaving';
       }}
     >
-      <Glass className="record-face-glass" variant="regular" aria-hidden="true" />
-      <header className="record-titlebar">
+      <GlassSurface />
+      <header className="record-titlebar glass-surface">
+        {headingArt && <img className="record-heading-art" src={headingArt} alt="" loading="lazy" data-glisse-backdrop="" />}
+        <GlassSurface clear />
         <div className="record-credit">
           <WorkMark entry={current} />
           <p className="byline">
@@ -244,7 +247,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
               {...swipe}
             >
               {matches.length > 1 && (
-                <div className="deck-tools" role="group" aria-label={t('Browse records', '浏览条目')}>
+                <div className="deck-tools glass-surface" role="group" aria-label={t('Browse records', '浏览条目')}>
+                  <GlassSurface />
                   <span className="deck-position">
                     {at + 1} / {matches.length}
                     <span className="swipe-hint"> · {t('Swipe to browse', '左右滑动切换')}</span>

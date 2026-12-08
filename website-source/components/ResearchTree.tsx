@@ -1,3 +1,4 @@
+import { GlassSurface } from './GlassSurface';
 import { Fragment, useEffect, useState } from 'react';
 import { academic, experience } from '../workEntries';
 import { chineseWork } from '../workZh';
@@ -72,7 +73,8 @@ export function ResearchTree() {
             </section>
 
             {active && (
-              <article id="research-preview" className="arch-card research-preview" aria-live="polite">
+              <article id="research-preview" className="arch-card research-preview glass-surface" aria-live="polite">
+                <GlassSurface />
                 <div key={selected} className="path-detail">
                   {image && (
                     <div className="preview-figure">

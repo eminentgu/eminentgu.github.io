@@ -15,7 +15,7 @@ article.record-detail {
   overflow: clip;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: #ffffff;
+  background: linear-gradient(140deg, #dfe8e6, #f8f7f2 52%, #e0e8eb);
 }
 
 .record-stack[data-direction="backward"] {
@@ -27,18 +27,7 @@ article.record-detail {
   position: relative;
   isolation: isolate;
   border-radius: inherit;
-  background: #ffffff;
   transform-origin: 50% 4rem;
-}
-
-.record-face > .record-face-glass {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  --lg-glass: rgb(255 255 255 / 0.96);
-  --lg-rim-shine: 0.12;
 }
 
 .record-face[data-phase="leaving"] {
