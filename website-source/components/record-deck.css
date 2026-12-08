@@ -15,7 +15,7 @@ article.record-detail {
   overflow: clip;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(140deg, #dfe8e6, #f8f7f2 52%, #e0e8eb);
+  background: transparent;
 }
 
 .record-stack[data-direction="backward"] {

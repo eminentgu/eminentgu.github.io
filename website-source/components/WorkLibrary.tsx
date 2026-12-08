@@ -23,7 +23,6 @@ type Turn = { from: WorkEntry; to: string; direction: -1 | 1 };
 function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'entering' | 'leaving' }) {
   const { t } = useLocale();
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
-  const headingArt = current.id === 'pub-aaai2026' ? '/media/aaai-2026.webp' : current.image;
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
 
@@ -37,9 +36,8 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
         if (node) node.inert = phase === 'leaving';
       }}
     >
-      <GlassSurface />
+      <GlassSurface clear />
       <header className="record-titlebar glass-surface">
-        {headingArt && <img className="record-heading-art" src={headingArt} alt="" loading="lazy" data-glisse-backdrop="" />}
         <GlassSurface clear />
         <div className="record-credit">
           <WorkMark entry={current} />
@@ -248,7 +246,7 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
             >
               {matches.length > 1 && (
                 <div className="deck-tools glass-surface" role="group" aria-label={t('Browse records', '浏览条目')}>
-                  <GlassSurface />
+                  <GlassSurface clear />
                   <span className="deck-position">
                     {at + 1} / {matches.length}
                     <span className="swipe-hint"> · {t('Swipe to browse', '左右滑动切换')}</span>
