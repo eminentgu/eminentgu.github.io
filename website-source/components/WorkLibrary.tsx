@@ -268,7 +268,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
 
               <div
                 className="record-stack"
-                data-turning={Boolean(transition) || undefined}
                 data-direction={transition?.direction === -1 ? 'backward' : 'forward'}
                 onAnimationEnd={event => {
                   if (event.animationName === 'record-enter') setTurn(null);

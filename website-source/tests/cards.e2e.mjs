@@ -34,7 +34,7 @@ async function settled(deck, id) {
   assert.equal(await deck.locator('.record-face').count(), 1);
 }
 
-test('desktop: both faces move, controls stay live and the dragged lens selects a record', async t => {
+test('desktop: cards crossfade, controls stay fixed and the dragged lens selects a record', async t => {
   const page = await openPage(t, { viewport: { width: 1366, height: 900 } });
   const deck = page.locator('#publications-detail');
   const next = deck.getByRole('button', { name: /^Next card/ });
@@ -47,6 +47,8 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
       window.cardFrames = faces.map(face => ({
         name: face.getAnimations()[0]?.animationName,
         transforms: face.getAnimations()[0]?.effect.getKeyframes().map(k => k.transform),
+        duration: face.getAnimations()[0]?.effect.getTiming().duration,
+        offset: getComputedStyle(face).getPropertyValue('--entry-offset').trim(),
         body: Boolean(face.querySelector('.record-content dl')), inert: face.inert,
       }));
     });
@@ -75,10 +77,10 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   assert.deepEqual(frames.map(f => [f.name, f.body, f.inert]), [
     ['record-leave', true, true], ['record-enter', true, false],
   ]);
-  for (const { transforms } of frames) {
-    assert.notEqual(transforms[0], transforms.at(-1));
-    assert(transforms.some(transform => transform?.includes('rotateY')));
-  }
+  assert(frames.every(frame => frame.duration <= 160));
+  assert(frames.every(frame => frame.transforms.every(transform => !transform?.includes('rotate'))));
+  assert(frames[1].transforms.some(Boolean), JSON.stringify(frames[1]));
+  assert.equal(frames[1].offset, '4px');
   await deck.focus();
   await page.keyboard.press('ArrowLeft');
   await settled(deck, 'pub-aaai2026');

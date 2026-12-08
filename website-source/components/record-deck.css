@@ -71,35 +71,23 @@ article.record-detail[data-neighbors] {
 }
 
 .record-stack {
-  --page-hinge: left;
-  --turn-out: -88deg;
-  --turn-in: 84deg;
-  --fold-light: to right;
-  --fold-origin: 0%;
+  --entry-offset: 4px;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  perspective: clamp(700px, 115vw, 1600px);
-  perspective-origin: 50% 5rem;
   border-radius: 18px;
   border: 1px solid var(--line);
   background: transparent;
 }
 
 .record-stack[data-direction="backward"] {
-  --page-hinge: right;
-  --turn-out: 88deg;
-  --turn-in: -84deg;
-  --fold-light: to left;
-  --fold-origin: 100%;
+  --entry-offset: -4px;
 }
 
 .record-face {
   position: relative;
   isolation: isolate;
   border-radius: inherit;
-  transform-origin: var(--page-hinge) 5rem;
-  backface-visibility: hidden;
 }
 
 .record-face[data-phase="leaving"] {
@@ -111,68 +99,21 @@ article.record-detail[data-neighbors] {
 @media (prefers-reduced-motion: no-preference) {
   .record-face[data-phase="entering"] {
     z-index: 1;
-    animation: record-enter 590ms cubic-bezier(.25, .65, .25, 1) both;
+    animation: record-enter 160ms ease-out both;
   }
 
   .record-face[data-phase="leaving"] {
-    animation: record-leave 265ms cubic-bezier(.5, .08, .8, .46) both;
-  }
-
-  .record-face:is([data-phase="entering"], [data-phase="leaving"])::before {
-    content: '';
-    position: absolute;
-    z-index: 3;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(var(--fold-light), transparent 16%, rgb(159 196 197 / 22%) 56%, rgb(236 250 250 / 72%) 88%, rgb(255 255 255 / 58%));
-    /* The mask fades the blur out toward the hinge without softening the rim. */
-    -webkit-backdrop-filter: blur(9px) saturate(1.15);
-    backdrop-filter: blur(9px) saturate(1.15);
-    mask-image: linear-gradient(var(--fold-light), transparent 18%, rgb(0 0 0 / 25%) 58%, #000 100%);
-  }
-
-  .record-face[data-phase="leaving"]::before { animation: fold-soften 265ms ease-in both; }
-  .record-face[data-phase="entering"]::before { animation: fold-sharpen 590ms ease-out both; }
-
-  .record-stack[data-turning]::after {
-    content: '';
-    position: absolute;
-    z-index: 3;
-    inset-block: 0;
-    left: var(--fold-origin);
-    width: 18px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgb(222 246 247 / 42%) 39%, #fff 50%, rgb(103 156 163 / 25%) 62%, transparent);
-    animation: fold-crease 590ms ease-in-out both;
+    animation: record-leave 105ms ease-out both;
   }
 
   @keyframes record-leave {
-    0% { opacity: 1; transform: rotateY(0deg); }
-    78% { opacity: 1; }
-    100% { opacity: 0; transform: rotateY(var(--turn-out)); }
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 
   @keyframes record-enter {
-    0%, 35% { opacity: 0; transform: rotateY(var(--turn-in)) translateZ(-24px); }
-    48% { opacity: .94; }
-    100% { opacity: 1; transform: rotateY(0deg) translateZ(0); }
-  }
-
-  @keyframes fold-soften {
-    from { opacity: 0; }
-    to { opacity: .95; }
-  }
-
-  @keyframes fold-sharpen {
-    0%, 35% { opacity: .95; }
-    78%, 100% { opacity: 0; }
-  }
-
-  @keyframes fold-crease {
-    0%, 100% { opacity: 0; }
-    37%, 49% { opacity: .92; }
+    from { opacity: 0; transform: translateX(var(--entry-offset)); }
+    to { opacity: 1; transform: translateX(0); }
   }
 }
 
