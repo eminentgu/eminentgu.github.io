@@ -74,6 +74,20 @@ body {
   font: 400 1rem/1.62 "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
 }
 
+.research-edition {
+  --g-paper: #fff;
+  --g-stone: #f1f5fb;
+  --ink: #111827;
+  --ink-body: #293649;
+  --muted: #536276;
+  --line: rgb(21 45 78 / 12%);
+  --line-strong: rgb(21 45 78 / 20%);
+  --action: var(--ink);
+
+  background: linear-gradient(165deg, #dbeaff 0%, #e9f3ff 42%, #fff 94%)
+    top / 100% clamp(36rem, 95svh, 64rem) no-repeat var(--g-paper);
+}
+
 .portfolio :where(h1, h2, h3, h4, strong, summary) {
   font-weight: 600;
   margin: 0;
@@ -112,42 +126,6 @@ body {
 
 .ground-stone {
   background: var(--g-stone);
-}
-
-.paper-edition {
-  isolation: isolate;
-  --g-paper: #f7f4eb;
-}
-
-.paper-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.paper-edition .work-library {
-  /* Keep the sample under the cards even when they mount outside the viewport. */
-  position: relative;
-  isolation: isolate;
-}
-
-.paper-edition .work-library > .paper-backdrop {
-  position: absolute;
-}
-
-.paper-edition :where(.ground-stone, .ground-paper) {
-  background: transparent;
-}
-
-.paper-edition :is(.ground-stone, .work-library) {
-  border-block-start: 1px solid var(--line);
-}
-
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .paper-backdrop { display: none; }
 }
 
 .wrap {

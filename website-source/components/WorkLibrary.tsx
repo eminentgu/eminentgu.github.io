@@ -1,5 +1,4 @@
 import { GlassSurface } from './GlassSurface';
-import { PaperBackdrop } from './PaperBackdrop';
 import { useEffect, useRef, useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { useCardSwipe } from './useCardSwipe';
@@ -186,7 +185,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       ref={library}
       aria-labelledby={section + '-title'}
     >
-      <PaperBackdrop />
       <div className="wrap">
         <div className="section-head">
           <div>
