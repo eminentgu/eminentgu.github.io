@@ -5,7 +5,6 @@ import { WorkLibrary } from './components/WorkLibrary';
 import { ResearchMap } from './components/ResearchMap';
 import { Footer } from './components/Footer';
 import { DarkSide } from './components/DarkSide';
-import { PaperBackdrop } from './components/PaperBackdrop';
 import { useLocale } from './locale';
 
 const navLinks = [
@@ -63,8 +62,7 @@ export default function App() {
   if (web3) return <DarkSide onBack={() => { window.location.hash = 'hero'; }} />;
 
   return (
-    <div className="portfolio paper-edition" data-theme="light">
-      <PaperBackdrop />
+    <div className="portfolio research-edition" data-theme="light">
       <a className="skip" href="#hero">{t('Skip to profile', '跳到个人介绍')}</a>
       <Header
         name={t('Xiang Gu', '顾翔')}
