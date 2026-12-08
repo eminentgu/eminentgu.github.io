@@ -210,3 +210,39 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   await settled(deck, 'pub-aaai2026');
   assert.equal(await deck.locator('.record-arrow').count(), 0);
 });
+
+test('Web3: mobile swipe syncs investment tabs and preserves the loupe and route', async t => {
+  const context = await browser.newContext(devices['Pixel 7']);
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await page.goto(new URL('?lang=en#web3', base).href);
+  const deck = page.locator('#project-detail');
+  const track = deck.locator('.record-track[data-ready]');
+  await track.waitFor();
+  const ready = await track.locator('img[data-rail-image]').evaluateAll(images =>
+    images.every(image => image.complete && image.naturalWidth > 0));
+  assert.equal(ready, true);
+  const app = page.locator('.web-edition');
+  assert.match(await app.evaluate(el => getComputedStyle(el).backgroundImage), /cat-lines\.svg/);
+
+  const heading = deck.locator('#project-name');
+  await heading.scrollIntoViewIfNeeded();
+  const box = await heading.boundingBox();
+  const touch = await page.context().newCDPSession(page);
+  const y = box.y + box.height / 2;
+  const x = box.x + box.width * .91;
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (const dx of [22, 65, 120, 170, 205, 238]) {
+    await page.waitForTimeout(20);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - dx, y }] });
+  }
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+  await deck.locator('[data-current][data-slide="FortyTwo"]').waitFor();
+  assert.equal(await page.locator('.project-index').getByRole('radio', { name: 'FortyTwo' }).getAttribute('aria-checked'), 'true');
+  const loupe = deck.getByRole('button', {name: 'Magnify photo'});
+  await loupe.tap();
+  assert.equal(await loupe.getAttribute('aria-pressed'), 'true');
+  assert.equal(new URL(page.url()).hash, '#web3');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});

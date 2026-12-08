@@ -1,6 +1,7 @@
 import { GlassSurface } from './GlassSurface';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
+import { useCardTrack } from './useCardTrack';
 import { AmberCase } from './AmberCase';
 import type { WorkEntry } from '../workEntries';
 import { WorkMark } from './WorkCards';
@@ -15,10 +16,6 @@ const sections = {
 
 function normalized(value: string) {
   return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
-function centerSlide(rail: HTMLDivElement, slide: HTMLElement, behavior: ScrollBehavior = 'instant') {
-  rail.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - rail.clientWidth) / 2, behavior });
 }
 
 function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: string }) {
@@ -67,7 +64,7 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
               href={current.image}
               aria-label={t('Open full-size figure for ', '查看大图：') + current.title}
             >
-              <img src={current.cardImage ?? current.image} alt={current.alt} />
+              <img data-rail-image="" src={current.cardImage ?? current.image} alt={current.alt} />
             </a>
           )}
           <div className="record-specs">
@@ -108,10 +105,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
     return entries.find(entry => entry.id === id)?.id ?? entries[0].id;
   });
   const [bookmarkRequest, setBookmarkRequest] = useState(0);
-  const [readyImages, setReadyImages] = useState('');
-  const track = useRef<HTMLDivElement>(null);
-  const requestedSlide = useRef<HTMLElement | null>(null);
-  const scrollTimer = useRef(0);
   const library = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -119,7 +112,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       const id = window.location.hash.slice(1);
       const record = entries.find(e => e.id === id);
       if (!record) return;
-      window.clearTimeout(scrollTimer.current);
       setQuery('');
       setSelected(record.id);
       setBookmarkRequest(request => request + 1);
@@ -146,107 +138,22 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const firstRealSlot = hasNeighbors ? 1 : 0;
   const trackKey = matches.map(entry => entry.id).join(',');
   const imageKey = lang + ':' + trackKey;
-  const imagesReady = readyImages === imageKey;
-
-  useEffect(() => {
-    const rail = track.current;
-    if (!rail) return;
-    let current = true;
-    const images = Array.from(rail.querySelectorAll<HTMLImageElement>('.record-figure img, .nex-plate img'));
-    Promise.allSettled(images.map(image => image.decode())).then(() => {
-      if (current) setReadyImages(imageKey);
-    });
-    return () => { current = false; };
-  }, [imageKey]);
+  const commit = useCallback((id: string) => {
+    setSelected(id);
+    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
+  }, []);
+  const { track, imagesReady, moveTo, centerCurrent } = useCardTrack(trackKey, imageKey, commit);
 
   useLayoutEffect(() => {
     if (!entries.some(entry => '#' + entry.id === window.location.hash)) return;
-    requestedSlide.current = null;
-    const rail = track.current;
-    const slide = rail?.querySelector<HTMLElement>('[data-current]');
-    if (rail && slide) centerSlide(rail, slide);
+    centerCurrent();
     library.current?.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
-  }, [entries, bookmarkRequest]);
-
-  useLayoutEffect(() => {
-    const rail = track.current;
-    if (!rail) return;
-    const settle = () => {
-      const slides = Array.from(rail.children) as HTMLElement[];
-      if (slides.length < 2) return;
-      const center = rail.getBoundingClientRect().left + rail.clientWidth / 2;
-      let index = 0;
-      let nearest = Infinity;
-      for (const [i, slide] of slides.entries()) {
-        const rect = slide.getBoundingClientRect();
-        const distance = Math.abs(rect.left + rect.width / 2 - center);
-        if (distance >= nearest) continue;
-        nearest = distance;
-        index = i;
-      }
-      // A canceled smooth scroll can emit scrollend during a newer selection.
-      if (requestedSlide.current) {
-        if (slides[index] !== requestedSlide.current || nearest > 2) return;
-        requestedSlide.current = null;
-      }
-      // Rebase a wraparound preview to its equivalent position among the real slides.
-      if (index === 0 || index === slides.length - 1) {
-        centerSlide(rail, slides[index === 0 ? slides.length - 2 : 1]);
-      }
-      const id = slides[index].dataset.slide;
-      if (id && rail.querySelector<HTMLElement>('[data-current]')?.dataset.slide !== id) commit(id);
-    };
-    const onScroll = () => {
-      window.clearTimeout(scrollTimer.current);
-      scrollTimer.current = window.setTimeout(settle, 140);
-    };
-    const onScrollEnd = () => {
-      settle();
-    };
-    const interruptSelection = () => { requestedSlide.current = null; };
-    const realign = () => {
-      window.clearTimeout(scrollTimer.current);
-      interruptSelection();
-      const slide = rail.querySelector<HTMLElement>('[data-current]');
-      if (slide) centerSlide(rail, slide);
-    };
-    realign();
-    let width = rail.clientWidth;
-    const observer = new ResizeObserver(() => {
-      if (rail.clientWidth === width) return;
-      width = rail.clientWidth;
-      realign();
-    });
-    observer.observe(rail);
-    rail.addEventListener('scroll', onScroll, { passive: true });
-    rail.addEventListener('scrollend', onScrollEnd);
-    rail.addEventListener('pointerdown', interruptSelection, { passive: true });
-    rail.addEventListener('wheel', interruptSelection, { passive: true });
-    return () => {
-      observer.disconnect();
-      rail.removeEventListener('scroll', onScroll);
-      rail.removeEventListener('scrollend', onScrollEnd);
-      rail.removeEventListener('pointerdown', interruptSelection);
-      rail.removeEventListener('wheel', interruptSelection);
-      window.clearTimeout(scrollTimer.current);
-    };
-  }, [trackKey]);
-
-  function commit(id: string) {
-    setSelected(id);
-    if (window.location.hash !== '#' + id) window.history.replaceState(null, '', '#' + id);
-  }
+  }, [entries, bookmarkRequest, centerCurrent]);
 
   function select(id: string) {
     const index = matches.findIndex(entry => entry.id === id);
-    const rail = track.current;
-    const slide = rail?.children[index + firstRealSlot] as HTMLElement | undefined;
-    if (!rail || !slide || index < 0) return;
-    window.clearTimeout(scrollTimer.current);
-    requestedSlide.current = slide;
-    const animate = Math.abs(index - at) === 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    centerSlide(rail, slide, animate ? 'smooth' : 'instant');
-    commit(id);
+    if (index < 0) return;
+    if (moveTo(index + firstRealSlot, Math.abs(index - at) === 1)) commit(id);
   }
 
   return (

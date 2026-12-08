@@ -74,7 +74,7 @@ body {
   font: 400 1rem/1.62 "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
 }
 
-.research-edition {
+:is(.research-edition, .web-edition) {
   --g-paper: #f6f7f9;
   --g-stone: #f6f7f9;
   --card: #fdfdfe;
@@ -85,9 +85,10 @@ body {
   --line: rgb(21 45 78 / 12%);
   --line-strong: rgb(21 45 78 / 20%);
   --action: var(--ink);
+  background-image: url('/media/cat-lines.svg');
 }
 
-.research-edition main > :is(.ground-paper, .ground-stone),
+:is(.research-edition, .web-edition) main > :is(.ground-paper, .ground-stone),
 .research-edition > .portfolio-footer {
   background: transparent;
 }
@@ -645,41 +646,6 @@ a.arch-card:hover {
   --lg-tab-height: 58px;
 }
 
-.deck-position {
-  color: var(--muted);
-  font-size: .88rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.deck-Step-buttons {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-}
-
-.step-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--card);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
-}
-
-.step-btn:hover {
-  background: var(--panel);
-  border-color: rgba(22, 22, 21, 0.36);
-}
-
-.step-btn:active {
-  transform: scale(0.95);
-}
-
 .record-titlebar {
   padding: var(--card-pad) var(--card-pad) clamp(1.15rem, 2.5vw, 1.9rem);
 }
@@ -1230,11 +1196,10 @@ a.arch-card:hover {
   gap: 1.25rem;
 }
 
-.project-notes-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
+.project-rail .project-feature.glass-surface {
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
 }
 
 .project-header h2 {
@@ -1364,6 +1329,7 @@ a.arch-card:hover {
 .photo-inspector[data-open="true"] {
   pointer-events: auto;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .photo-inspector .loupe-controls {

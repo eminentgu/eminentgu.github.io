@@ -56,7 +56,7 @@
   box-shadow: 0 8px 24px -16px rgb(39 69 76 / 34%);
 }
 
-.portfolio :is(.btn, .step-btn) {
+.portfolio .btn {
   color: var(--ink);
   background: transparent;
   border-color: rgb(36 52 53 / 22%);
@@ -69,7 +69,7 @@
   border-color: rgb(49 87 85 / 42%);
 }
 
-.portfolio :is(.btn, .step-btn):hover {
+.portfolio .btn:hover {
   background: transparent;
   border-color: rgb(36 52 53 / 40%);
 }
@@ -95,7 +95,7 @@
     --lg-glass-clear: Canvas;
   }
 
-  .portfolio :is(.btn, .step-btn) {
+  .portfolio .btn {
     background: ButtonFace;
     color: ButtonText;
     backdrop-filter: none;

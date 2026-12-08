@@ -85,6 +85,7 @@ export function AmberCase() {
             aria-label={t('Open NEX architecture slide', '查看 NEX 架构原页')}
           >
             <img
+              data-rail-image=""
               src={t('/media/nex-architecture.webp', '/media/nex-architecture-zh.webp')}
               width="1918"
               height={t('537', '531')}
