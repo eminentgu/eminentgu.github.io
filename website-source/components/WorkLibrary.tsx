@@ -107,6 +107,10 @@ function RecordPreview({ entry, side, onSelect }: { entry: WorkEntry; side: 'pre
       <GlassSurface clear />
       <WorkMark entry={entry} />
       <span className="record-preview-label"><strong>{name}</strong><small>{entry.meta}</small></span>
+      <svg className="record-preview-arrow" viewBox="0 0 20 20" width="18" height="18" fill="none"
+        stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m8 5 5 5-5 5" />
+      </svg>
     </button>
   );
 }

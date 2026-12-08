@@ -1566,6 +1566,33 @@ a.arch-card:hover {
     --segment-min: 108px;
   }
 
+  .record-index .choice-row.lg-segmented { --lg-tab-height: 68px; }
+
+  .record-index .lg-tab :is(.lg-tab-face, .lg-tab-text),
+  .record-index .lg-tab-copy .lg-tab-text {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .record-index .lg-tab-text { padding-inline: .4rem; }
+  .record-index small { font-size: .72rem; }
+  .record-index strong { font-size: .81rem; }
+
+  .reader-links .btn {
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .55rem .8rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  .reader-links .btn > span:last-child { flex: none; }
+
+
   .path-works {
     padding-left: 0;
   }

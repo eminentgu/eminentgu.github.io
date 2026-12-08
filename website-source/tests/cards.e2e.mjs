@@ -56,7 +56,8 @@ test('desktop: both faces move, controls stay live and the dragged lens selects 
   assert.match(await previous.getAttribute('aria-label'), /CAMEL/);
   assert.equal(await deck.locator('.deck-tools, .deck-position').count(), 0);
   const [left, main, right] = await Promise.all([previous.boundingBox(), deck.locator('.record-stack').boundingBox(), next.boundingBox()]);
-  assert(left.x + left.width <= main.x && main.x + main.width <= right.x);
+  assert(left.x < main.x && main.x < left.x + left.width);
+  assert(right.x < main.x + main.width && main.x + main.width < right.x + right.width);
   await next.click();
   await settled(deck, 'pub1');
   assert.equal(new URL(page.url()).hash, '#pub1');
@@ -111,6 +112,10 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await settled(deck, 'work-novoai');
   assert.equal(new URL(page.url()).hash, '#work-novoai');
+  const [deckBox, stackBox] = await Promise.all([deck.boundingBox(), deck.locator('.record-stack').boundingBox()]);
+  assert(Math.abs(deckBox.width - stackBox.width) < 1);
+  assert(await deck.locator('.record-preview[data-side=next] .record-preview-arrow').isVisible());
+  assert.equal(await deck.locator('.record-preview[data-side=next] .record-preview-label').isVisible(), false);
   const previous = deck.getByRole('button', { name: /^上一张卡片/ });
   const next = deck.getByRole('button', { name: /^下一张卡片/ });
   for (const side of [previous, next]) {
