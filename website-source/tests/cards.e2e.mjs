@@ -30,44 +30,53 @@ async function openPage(t, options = {}, query = '?lang=en#publications') {
 }
 
 async function settled(deck, id) {
-  await deck.locator(`.record-face[data-record="${id}"][data-phase=rest]`).waitFor();
+  const face = deck.locator(`.record-stack[data-current] .record-face[data-record="${id}"]`);
+  await face.waitFor();
+  await deck.page().waitForFunction(({ deckId, record }) => {
+    const rail = document.getElementById(deckId).querySelector('.record-track');
+    const active = rail.querySelector('[data-current]');
+    const card = active.getBoundingClientRect();
+    const frame = rail.getBoundingClientRect();
+    return active.querySelector('.record-face').dataset.record === record &&
+      Math.abs(card.left + card.width / 2 - frame.left - frame.width / 2) < 2;
+  }, { deckId: await deck.getAttribute('id'), record: id });
   assert.equal(await deck.locator('.record-face').count(), 1);
 }
 
-test('desktop: cards crossfade, keyboard navigation works and the dragged lens selects a record', async t => {
+test('desktop: centered slides reveal both neighbors and respond to keyboard, wheel, preview and tabs', async t => {
   const page = await openPage(t, { viewport: { width: 1366, height: 900 } });
   const deck = page.locator('#publications-detail');
-  // Observe the running transition in Chromium, before a screenshot or a slow CI frame can miss it.
-  await deck.evaluate(el => {
-    el.addEventListener('animationstart', e => {
-      if (e.animationName !== 'record-enter') return;
-      const faces = [...el.querySelectorAll('.record-face')];
-      window.cardDirection = el.querySelector('.record-stack').dataset.direction;
-      window.cardFrames = faces.map(face => ({
-        name: face.getAnimations()[0]?.animationName,
-        transforms: face.getAnimations()[0]?.effect.getKeyframes().map(k => k.transform),
-        duration: face.getAnimations()[0]?.effect.getTiming().duration,
-        offset: getComputedStyle(face).getPropertyValue('--entry-offset').trim(),
-        body: Boolean(face.querySelector('.record-content dl')), inert: face.inert,
-      }));
-    });
+  await settled(deck, 'pub-aaai2026');
+  assert.equal(await deck.locator('.record-arrow').count(), 0);
+  const rail = deck.locator('.record-track');
+  const neighbors = await rail.evaluate(el => {
+    const viewport = el.getBoundingClientRect();
+    const active = el.querySelector('[data-current]');
+    return [
+      active.previousElementSibling.getBoundingClientRect().right - viewport.left,
+      viewport.right - active.nextElementSibling.getBoundingClientRect().left,
+    ];
   });
-  assert.equal(await deck.locator('.record-arrow, .deck-tools, .deck-position').count(), 0);
+  assert.ok(neighbors.every(width => width > 30), String(neighbors));
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
   assert.equal(new URL(page.url()).hash, '#pub1');
-  const frames = await page.evaluate(() => window.cardFrames);
-  assert.deepEqual(frames.map(f => [f.name, f.body, f.inert]), [
-    ['record-leave', true, true], ['record-enter', true, false],
-  ]);
-  assert(frames.every(frame => frame.duration <= 160));
-  assert(frames.every(frame => frame.transforms.every(transform => !transform?.includes('rotate'))));
-  assert(frames[1].transforms.some(Boolean), JSON.stringify(frames[1]));
-  assert.equal(frames[1].offset, '4px');
-  await deck.focus();
-  await page.keyboard.press('ArrowLeft');
+  await deck.press('ArrowLeft');
   await settled(deck, 'pub-aaai2026');
-  assert.equal(await page.evaluate(() => window.cardDirection), 'backward');
+
+  const preview = rail.getByRole('button', { name: /View DMMPT/ });
+  // Click the visible sliver without Playwright scrolling the full button into view.
+  const button = await preview.boundingBox();
+  const frame = await rail.boundingBox();
+  await page.mouse.click((button.x + frame.x + frame.width) / 2, frame.y + 100);
+  await settled(deck, 'pub1');
+  await rail.hover({ position: { x: 450, y: 80 } });
+  await page.mouse.wheel(-640, 0);
+  await settled(deck, 'pub-aaai2026');
+  await rail.evaluate(el => el.scrollTo({ left: 0, behavior: 'instant' }));
+  await settled(deck, 'pub-camel');
+  await deck.press('ArrowRight');
+  await settled(deck, 'pub-aaai2026');
   const row = page.locator('#publications .record-index .choice-row').first();
   await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const tabs = row.getByRole('radio');
@@ -99,9 +108,10 @@ test('mobile: a browser touch swipe turns the work card and nested controls stay
   const box = await heading.boundingBox();
   const touch = await page.context().newCDPSession(page);
   const y = box.y + box.height / 2;
-  const x = box.x + box.width * .8;
+  const x = box.x + box.width * .92;
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-  for (const dx of [15, 40, 70, 100]) {
+  for (const dx of [22, 65, 120, 170, 205, 238]) {
+    await page.waitForTimeout(20);
     await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - dx, y }] });
   }
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -118,7 +128,7 @@ test('reduced motion, rapid input and search preserve exactly one current card',
   const deck = page.locator('#publications-detail');
   await deck.press('ArrowRight');
   await settled(deck, 'pub1');
-  assert.equal(await deck.evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.animationName?.startsWith('record-')).length), 0);
+  assert.equal(await deck.locator('.record-face').count(), 1);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await deck.press('ArrowRight');
   await deck.press('ArrowRight');

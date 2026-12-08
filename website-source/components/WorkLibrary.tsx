@@ -1,7 +1,6 @@
 import { GlassSurface } from './GlassSurface';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
-import { useCardSwipe } from './useCardSwipe';
 import { AmberCase } from './AmberCase';
 import type { WorkEntry } from '../workEntries';
 import { WorkMark } from './WorkCards';
@@ -18,24 +17,18 @@ function normalized(value: string) {
   return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-type Turn = { from: WorkEntry; to: string; direction: -1 | 1 };
+function centerSlide(rail: HTMLDivElement, slide: HTMLElement, behavior: ScrollBehavior = 'instant') {
+  rail.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - rail.clientWidth) / 2, behavior });
+}
 
-function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'entering' | 'leaving' }) {
+function RecordFace({ current }: { current: WorkEntry }) {
   const { t } = useLocale();
   const hasFigure = Boolean(current.image && current.id !== 'work-amber');
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
 
   return (
-    <div
-      className="record-face glass-surface"
-      data-phase={phase}
-      data-record={current.id}
-      aria-hidden={phase === 'leaving' || undefined}
-      ref={node => {
-        if (node) node.inert = phase === 'leaving';
-      }}
-    >
+    <div className="record-face glass-surface" data-record={current.id}>
       <GlassSurface clear />
       <header className="record-titlebar glass-surface">
         <GlassSurface clear />
@@ -47,7 +40,7 @@ function RecordFace({ current, phase }: { current: WorkEntry; phase: 'rest' | 'e
             <span>{current.role}</span>
           </p>
         </div>
-        <h3 id={phase === 'leaving' ? undefined : current.id}>
+        <h3 id={current.id}>
           {subtitle ? (
             <>
               <strong>{shortName}</strong>{' '}
@@ -105,7 +98,8 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const detailId = section + '-detail';
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(entries[0].id);
-  const [turn, setTurn] = useState<Turn | null>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const scrollTimer = useRef(0);
   const library = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -114,8 +108,12 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
       const record = entries.find(e => e.id === id);
       if (!record) return;
       setQuery('');
-      setTurn(null);
       setSelected(record.id);
+      requestAnimationFrame(() => {
+        const rail = track.current;
+        const slide = rail?.querySelector<HTMLElement>('[data-current]');
+        if (rail && slide) centerSlide(rail, slide);
+      });
       library.current?.scrollIntoView({ block: 'start' });
     }
     openBookmark();
@@ -136,30 +134,65 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
   const current = matches.find(e => e.id === selected) || matches[0];
 
   const at = matches.indexOf(current);
-  const previous = matches[(at - 1 + matches.length) % matches.length];
-  const next = matches[(at + 1) % matches.length];
+  const hasNeighbors = matches.length > 1;
+  const slots = hasNeighbors ? [matches[matches.length - 1], ...matches, matches[0]] : matches;
+  const firstRealSlot = hasNeighbors ? 1 : 0;
+  const trackKey = matches.map(entry => entry.id).join(',');
 
-  useEffect(() => {
-    if (!turn) return;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finish = () => {
-      if (preference.matches) setTurn(null);
+  useLayoutEffect(() => {
+    const rail = track.current;
+    if (!rail) return;
+    const realign = () => {
+      window.clearTimeout(scrollTimer.current);
+      const slide = rail.querySelector<HTMLElement>('[data-current]');
+      if (slide) centerSlide(rail, slide);
     };
-    preference.addEventListener('change', finish);
-    finish();
-    return () => preference.removeEventListener('change', finish);
-  }, [turn]);
+    realign();
+    let width = rail.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (rail.clientWidth === width) return;
+      width = rail.clientWidth;
+      realign();
+    });
+    observer.observe(rail);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(scrollTimer.current);
+    };
+  }, [trackKey]);
 
-  const transition = turn?.to === current?.id ? turn : null;
-
-  function select(id: string, direction: -1 | 1 = matches.findIndex(item => item.id === id) < at ? -1 : 1) {
-    if (id === current.id) return;
-    setTurn(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : { from: current, to: id, direction });
+  function commit(id: string) {
     setSelected(id);
     window.history.replaceState(null, '', '#' + id);
   }
 
-  const swipe = useCardSwipe(matches.length > 1, travel => select(travel < 0 ? previous.id : next.id, travel));
+  function select(id: string) {
+    const index = matches.findIndex(entry => entry.id === id);
+    const rail = track.current;
+    const slide = rail?.children[index + firstRealSlot] as HTMLElement | undefined;
+    if (!rail || !slide || index < 0) return;
+    window.clearTimeout(scrollTimer.current);
+    const animate = Math.abs(index - at) === 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    centerSlide(rail, slide, animate ? 'smooth' : 'instant');
+    commit(id);
+  }
+
+  function settleScroll(rail: HTMLDivElement) {
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      const first = rail.children[0] as HTMLElement;
+      const second = rail.children[1] as HTMLElement;
+      const step = second.offsetLeft - first.offsetLeft;
+      if (!step) return;
+      const index = Math.max(0, Math.min(slots.length - 1, Math.round(rail.scrollLeft / step)));
+      const entry = slots[index];
+      // The outer copies provide a visible neighbor and allow swiping around either end.
+      if (index === 0 || index === slots.length - 1) {
+        centerSlide(rail, rail.children[index === 0 ? slots.length - 2 : 1] as HTMLElement);
+      }
+      if (entry.id !== current.id) commit(entry.id);
+    }, 140);
+  }
 
   return (
     <section
@@ -202,7 +235,6 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                   : t('Search companies, roles, projects…', '搜索公司、职位、项目…')
               }
               onChange={e => {
-                setTurn(null);
                 setQuery(e.target.value);
                 window.history.replaceState(null, '', '#' + section);
               }}
@@ -238,22 +270,47 @@ export function WorkLibrary({ section }: { section: keyof typeof sections }) {
                 if (event.target !== event.currentTarget || matches.length < 2) return;
                 if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
                 event.preventDefault();
-                if (event.key === 'ArrowLeft') select(previous.id, -1);
-                else select(next.id, 1);
+                const index = (at + (event.key === 'ArrowLeft' ? -1 : 1) + matches.length) % matches.length;
+                select(matches[index].id);
               }}
               tabIndex={0}
-              {...swipe}
             >
-
               <div
-                className="record-stack"
-                data-direction={transition?.direction === -1 ? 'backward' : 'forward'}
-                onAnimationEnd={event => {
-                  if (event.animationName === 'record-enter') setTurn(null);
-                }}
+                className="record-track"
+                key={trackKey}
+                ref={track}
+                tabIndex={-1}
+                data-multiple={hasNeighbors || undefined}
+                onScroll={hasNeighbors ? event => settleScroll(event.currentTarget) : undefined}
               >
-                {transition && <RecordFace key={transition.from.id} current={transition.from} phase="leaving" />}
-                <RecordFace key={current.id} current={current} phase={transition ? 'entering' : 'rest'} />
+                {slots.map((entry, index) => {
+                  const active = index === at + firstRealSlot;
+                  return (
+                    <div
+                      key={index + ':' + entry.id}
+                      className="record-stack"
+                      data-current={active || undefined}
+                    >
+                      {active ? <RecordFace current={current} /> : (
+                        <button
+                          type="button"
+                          className="record-preview glass-surface"
+                          aria-label={t('View ', '查看') + entry.title}
+                          tabIndex={-1}
+                          onClick={() => select(entry.id)}
+                        >
+                          <GlassSurface clear />
+                          <span className="record-credit">
+                            <WorkMark entry={entry} />
+                            <span className="byline">{entry.meta}</span>
+                          </span>
+                          <strong>{entry.title.split(' · ')[0]}</strong>
+                          <span className="record-preview-summary">{entry.fields[0]?.[1]}</span>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </article>
           </div>

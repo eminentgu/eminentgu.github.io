@@ -75,18 +75,16 @@ body {
 }
 
 .research-edition {
-  --g-paper: #f3f7fd;
-  --g-stone: #eef4fc;
-  --card: #fcfdff;
-  --panel: #f8fbff;
+  --g-paper: #f6f7f9;
+  --g-stone: #f6f7f9;
+  --card: #fdfdfe;
+  --panel: #fafbfc;
   --ink: #111827;
   --ink-body: #293649;
   --muted: #536276;
   --line: rgb(21 45 78 / 12%);
   --line-strong: rgb(21 45 78 / 20%);
   --action: var(--ink);
-
-  background: linear-gradient(180deg, #deebff, var(--g-paper) 58rem) no-repeat var(--g-paper);
 }
 
 .research-edition main > :is(.ground-paper, .ground-stone),
@@ -645,14 +643,6 @@ a.arch-card:hover {
 
 .record-index .choice-row.lg-segmented {
   --lg-tab-height: 58px;
-}
-
-.record-detail {
-  --card-pad: clamp(1.4rem, 3.2vw, 2.5rem);
-  min-width: 0;
-  align-self: start;
-  transform: translateX(var(--card-drag, 0px));
-  touch-action: pan-y pinch-zoom;
 }
 
 .deck-position {
