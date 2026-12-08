@@ -1,3 +1,4 @@
+import { GlassSurface } from './GlassSurface';
 import { useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { ProjectLoupe } from './ProjectLoupe';
@@ -108,7 +109,8 @@ export function DarkSide({ onBack }: DarkSideProps) {
   return (
     <div className="portfolio web-edition" data-theme="light">
       <header className="portfolio-header">
-        <div className="wrap web-nav">
+        <div className="wrap web-nav glass-surface">
+          <GlassSurface clear />
           <a className="btn btn-secondary btn-nav" href="#hero">
             <span aria-hidden="true">←</span>
             <span>{t('Research homepage', '研究主页')}</span>
@@ -142,7 +144,8 @@ export function DarkSide({ onBack }: DarkSideProps) {
               aria-controls="project-detail"
             />
 
-            <article className="arch-card project-feature" id="project-detail" aria-labelledby="project-name">
+            <article className="arch-card project-feature glass-surface" id="project-detail" aria-labelledby="project-name">
+              <GlassSurface />
               <div className="project-scene">
                 <img
                   key={project.name}
