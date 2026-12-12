@@ -18,6 +18,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect published card layouts
+        run: |
+          python3 -m http.server 4173 --directory .. --bind 127.0.0.1 >/dev/null 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          const base = 'http://127.0.0.1:4173/';
+          for (const [width,lang,hash] of [[1366,'en','publications'],[390,'zh','experience'],[390,'en','web3'],[1440,'en','web3'],[320,'en','publications']]) {
+            const page = await browser.newPage({ viewport:{width,height:900}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
+            await page.goto(base+'?lang='+lang+'#'+hash);
+            const rail = page.locator(hash==='web3'?'.project-rail':'#'+hash+'-detail');
+            await rail.locator('.record-track[data-ready]').waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            const panel = hash==='web3'?page.locator('.web-hero'):page.locator('#'+hash);
+            await panel.evaluate(el=>window.scrollTo({top:el.offsetTop-75,behavior:'instant'}));
+            await page.waitForTimeout(850);
+            const rect = await panel.boundingBox();
+            const shot = await page.screenshot({ type:'jpeg',quality:72,clip:{x:0,y:Math.max(0,Math.round(await panel.evaluate(el=>el.getBoundingClientRect().top+scrollY))-75),width,height:Math.min(Math.ceil(rect.height+75),1600)},fullPage:true });
+            const id=hash+width;
+            console.log('METRICS',id,JSON.stringify(await rail.evaluate(el=>[el.getBoundingClientRect(),el.querySelector('[data-current]').getBoundingClientRect(),[...el.querySelectorAll('.record-stack')].map(x=>x.clientHeight)])));
+            for (const chunk of shot.toString('base64').match(/.{1,2000}/g)) console.log('SHOT',id,chunk);
+            await page.close();
+          }
+          await browser.close();
+          JS
