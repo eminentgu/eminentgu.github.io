@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { chromium, devices } from 'playwright';
+import { chromium, devices, webkit } from 'playwright';
 import { preview } from 'vite';
 
 let server, browser, base;
@@ -300,4 +300,40 @@ test('glass stays clear across both pages, including nested selectors and adjace
     });
     assert.deepEqual(problems, []);
   }
+});
+
+test('iPhone WebKit draws the clear header lens over changing page content', async t => {
+  const safari = await webkit.launch();
+  t.after(() => safari.close());
+  const page = await safari.newPage(devices['iPhone 13']);
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(new URL('?lang=en', base).href);
+  for (const nav of ['.site-nav', '.web-nav', '.site-nav']) {
+    const header = page.locator('.portfolio-header ' + nav);
+    await header.waitFor();
+    await page.locator('main[data-glisse-backdrop]').waitFor();
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const canvas = header.locator(':scope > .surface-glass > .lg-drawn > canvas');
+    await canvas.waitFor();
+    const lens = header.locator(':scope > .surface-glass');
+    assert.equal(await lens.evaluate(el => getComputedStyle(el).getPropertyValue('--lg-blur').trim()), '0px');
+    assert.equal(await lens.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+    const before = await canvas.evaluate(el => el.toDataURL());
+    await page.evaluate(() => window.scrollTo({ top: 136, behavior: 'instant' }));
+    await page.waitForFunction(previous => {
+      const el = document.querySelector('.portfolio-header .wrap > .surface-glass canvas');
+      return el && el.width > 0 && el.toDataURL() !== previous && scrollY > 100;
+    }, before);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (nav === '.web-nav') await header.locator('a[href="#hero"]').tap();
+    else if (await page.locator('#hero').count() && new URL(page.url()).hash === '') {
+      await header.locator('.menu-toggle').tap();
+      await header.locator('nav[data-open="true"]').waitFor();
+      await header.locator('.menu-toggle').tap();
+      await header.locator('a[href="#web3"]').tap();
+    }
+  }
+  assert.deepEqual(errors, []);
 });

@@ -1,3 +1,4 @@
+import { usePhoneBackdrop } from './usePhoneBackdrop';
 import { GlassSurface } from './GlassSurface';
 import { useState } from 'react';
 import { GallerySwitch } from './GallerySwitch';
@@ -100,6 +101,7 @@ const gallery = [
 const choices = gallery.map(({ name, label }) => ({ value: name, label }));
 
 export function DarkSide({ onBack }: DarkSideProps) {
+  const bar = usePhoneBackdrop();
   const { t, lang } = useLocale();
   const [selected, setSelected] = useState(gallery[0].name);
   const project = gallery.find(({ name }) => name === selected) ?? gallery[0];
@@ -118,7 +120,7 @@ export function DarkSide({ onBack }: DarkSideProps) {
 
   return (
     <div className="portfolio web-edition" data-theme="light">
-      <header className="portfolio-header">
+      <header ref={bar} className="portfolio-header">
         <div className="wrap web-nav glass-surface">
           <GlassSurface clear />
           <a className="btn btn-secondary btn-nav" href="#hero">
