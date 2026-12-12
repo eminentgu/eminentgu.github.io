@@ -129,21 +129,94 @@
   .choice-row.lg-segmented { --lg-segment-bend: .65; }
 }
 
-/* Keep the lens near the perimeter so the text area stays clear. */
+/* A deeper clear lens bends the background, never the reading layer. */
 .record-stack .glass-surface > .surface-glass {
-  --lg-glass-bend: 5.6;
-  --lg-glass-depth: .28;
-  --lg-glass-dispersion: .14;
-  --lg-rim-shine: .96;
+  --lg-glass-bend: 6.8;
+  --lg-glass-depth: .34;
+  --lg-glass-dispersion: .21;
+  --lg-rim-shine: 1;
 }
-
 .record-stack .record-titlebar > .surface-glass {
-  --lg-glass-depth: .38;
+  --lg-glass-bend: 5.9;
+  --lg-glass-depth: .42;
+}
+.record-stack > .glass-surface::after {
+  box-shadow:
+    inset 0 2px 2px #fff,
+    inset 2px 0 3px rgb(255 255 255 / 84%),
+    inset 0 -2px 3px rgb(55 79 110 / 19%),
+    inset -3px 0 4px rgb(255 255 255 / 72%),
+    inset 0 0 0 5px rgb(255 255 255 / 12%);
+}
+.web-section .arch-card {
+  background: linear-gradient(135deg, rgb(255 255 255 / 48%), rgb(255 255 255 / 12%));
+  box-shadow: inset 1px 1px 2px #fff, inset 0 -2px 2px rgb(55 79 110 / 10%),
+    0 12px 24px -22px rgb(28 55 90 / 34%);
+  border-radius: var(--record-radius);
+}
+.web-section .cert-card { border-radius: var(--r-lg); }
+
+/* Clip a travelling reflection to a thin ring. The native scroll timeline also
+   tracks touch, wheel, and interrupted drags without changing card geometry. */
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .record-stack::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    padding: 4px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(118deg, #fff 16%, rgb(187 229 255 / 50%) 32%,
+      transparent 43%, rgb(255 255 255 / 94%) 50%, transparent 57%,
+      rgb(175 200 247 / 36%) 70%, #fff 86%) 50% 50% / 220% 100%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    @keyframes deck-reflection {
+      from { background-position: 100% 50%; }
+      to { background-position: 0% 50%; }
+    }
+    @keyframes deck-photo {
+      0%, 100% { scale: 1.055; }
+      44%, 56% { scale: 1; }
+    }
+    .record-track[data-multiple] .record-stack {
+      view-timeline: --card inline;
+    }
+    .record-track[data-multiple] .record-stack::after {
+      animation: deck-reflection 1s linear both;
+      animation-timeline: --card;
+    }
+    .project-scene:not(:has(.photo-inspector[data-open="true"])) .project-image {
+      animation: deck-photo 1s linear both;
+      animation-timeline: --card;
+    }
+  }
 }
 
-.record-stack > .glass-surface::after {
-  box-shadow: inset 0 2px 2px #fff, inset 2px 0 3px rgb(255 255 255 / 80%),
-    inset 0 -2px 2px rgb(55 79 110 / 13%), inset -2px 0 3px rgb(255 255 255 / 65%);
+@media (max-width: 560px) {
+  .record-stack::after { padding: 3px; }
+  .record-stack .glass-surface > .surface-glass {
+    --lg-glass-depth: .30;
+    --lg-glass-dispersion: .16;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .record-detail::before, .record-stack::after,
+  .record-stack .glass-surface::after,
+  .record-stack .surface-glass { display: none; }
+  .record-stack, .web-section .arch-card {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 400px) {
