@@ -278,10 +278,6 @@ a.arch-card:hover {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(246, 245, 241, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
 }
 
 .site-nav,

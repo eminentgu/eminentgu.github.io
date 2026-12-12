@@ -279,3 +279,25 @@ test('mouse drag snaps the deck and the three collections align at narrow and wi
     }
   }
 });
+
+test('glass stays clear across both pages, including nested selectors and adjacent slides', async t => {
+  const page = await openPage(t, devices['Pixel 7']);
+  for (const hash of ['publications', 'web3']) {
+    await page.goto(new URL('?lang=en#' + hash, base).href);
+    await page.locator('.record-track[data-ready]').first().waitFor();
+    const problems = await page.evaluate(() => {
+      const elements = document.querySelectorAll('.portfolio-header, .lg-glass, .record-stack, .lg-segmented-thumb');
+      return Array.from(elements).flatMap(el => {
+        const css = getComputedStyle(el);
+        const filter = css.backdropFilter || css.webkitBackdropFilter || '';
+        const blur = css.getPropertyValue('--lg-blur').trim();
+        const frosted = [...filter.matchAll(/blur\(([^)]+)\)/g)].some(m => parseFloat(m[1]) !== 0);
+        const tinted = !el.closest('.photo-inspector') && css.backgroundColor !== 'rgba(0, 0, 0, 0)';
+        return frosted || tinted || (el.matches('.lg-glass') && blur !== '0px') ||
+          (el.matches('.record-stack') && css.opacity !== '1')
+          ? [{ element: el.className, blur, filter, fill: css.backgroundColor, opacity: css.opacity }] : [];
+      });
+    });
+    assert.deepEqual(problems, []);
+  }
+});

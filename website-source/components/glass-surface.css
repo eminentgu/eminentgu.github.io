@@ -1,3 +1,9 @@
+/* Glisse supplies different frost defaults for regular, clear and segmented glass.
+   Keep the refraction filter and set its blur input explicitly on every lens. */
+.portfolio .lg-glass {
+  --lg-blur: 0px;
+}
+
 .glass-surface {
   position: relative;
   isolation: isolate;
@@ -46,7 +52,6 @@
 }
 
 .portfolio-header .surface-glass[data-variant="clear"] {
-  --lg-blur: 4px;
   --lg-glass-bend: 3.6;
   --lg-glass-dispersion: .29;
 }
@@ -126,7 +131,6 @@
 
 /* Keep the lens near the perimeter so the text area stays clear. */
 .record-stack .glass-surface > .surface-glass {
-  --lg-blur: 0px;
   --lg-glass-bend: 5.6;
   --lg-glass-depth: .28;
   --lg-glass-dispersion: .14;

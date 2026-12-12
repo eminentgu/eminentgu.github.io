@@ -116,11 +116,6 @@ article.record-detail {
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .record-stack { transition: opacity .28s ease, box-shadow .28s ease; }
-  .record-stack:not([data-current]):not(:hover) { opacity: .62; }
-}
-
 @media (max-width: 919px) {
   .catalog, .web-gallery { --slide-width: 85vw; }
   .record-body { grid-template-rows: auto; gap: 1.25rem; }

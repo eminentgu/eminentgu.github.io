@@ -74,7 +74,7 @@ export function ResearchTree() {
 
             {active && (
               <article id="research-preview" className="arch-card research-preview glass-surface" aria-live="polite">
-                <GlassSurface />
+                <GlassSurface clear />
                 <div key={selected} className="path-detail">
                   {image && (
                     <div className="preview-figure">
