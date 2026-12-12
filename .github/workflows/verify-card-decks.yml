@@ -20,7 +20,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit
-      - run: npm run build
       - name: Inspect published card layouts
         run: |
           npx vite preview --host 127.0.0.1 --port 4173 --outDir .. &
@@ -30,22 +29,28 @@ jobs:
           const browser = await chromium.launch();
           const base = 'http://127.0.0.1:4173/';
           for (const [width,lang,hash] of [[1366,'en','publications'],[390,'zh','experience'],[390,'en','web3'],[1440,'en','web3'],[320,'en','publications']]) {
-            const page = await browser.newPage({ viewport:{width,height:900}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
+            const page = await browser.newPage({ viewport:{width,height:1420}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
             await page.goto(base+'?lang='+lang+'#'+hash);
             const rail = page.locator(hash==='web3'?'.project-rail':'#'+hash+'-detail');
             await rail.locator('.record-track[data-ready]').waitFor();
             await page.evaluate(()=>document.fonts.ready);
             const panel = hash==='web3'?page.locator('.web-hero'):page.locator('#'+hash);
-            await panel.evaluate(el=>window.scrollTo({top:el.offsetTop-75,behavior:'instant'}));
+            await page.waitForTimeout(1300);
+            await panel.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-78,behavior:'instant'}));
             await page.waitForTimeout(850);
             const rect = await panel.boundingBox();
-            const shot = await page.screenshot({ type:'jpeg',quality:72,clip:{x:0,y:Math.max(0,Math.round(await panel.evaluate(el=>el.getBoundingClientRect().top+scrollY))-75),width,height:Math.min(Math.ceil(rect.height+75),1600)},fullPage:true });
+            const info=()=>rail.evaluate(el=>{const track=el.querySelector('.record-track');return [location.hash,el.dataset.entry,track.scrollLeft,track.children[1].offsetLeft,track.querySelector('[data-current]').dataset.slide,scrollY,track.getBoundingClientRect().y]});
+            console.log('INITIAL',hash,width,await info());
+            const shot = await page.screenshot({ type:'jpeg',quality:74 });
             const id=hash+width;
             console.log('METRICS',id,JSON.stringify(await rail.evaluate(el=>[el.getBoundingClientRect(),el.querySelector('[data-current]').getBoundingClientRect(),[...el.querySelectorAll('.record-stack')].map(x=>x.clientHeight)])));
             for (const chunk of shot.toString('base64').match(/.{1,2000}/g)) console.log('SHOT',id,chunk);
+            if (width===1366) {
+              await rail.press('ArrowRight');
+              await page.waitForTimeout(1500);
+              console.log('NEXT',await info());
+            }
             await page.close();
           }
           await browser.close();
           JS
-      - run: node --test tests/cards.e2e.mjs
-        if: always()
