@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   browser-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.57.0-noble
     timeout-minutes: 12
     defaults:
       run:
@@ -19,10 +20,11 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit
-      - run: npx playwright install --with-deps chromium
+      - run: npm run build
       - name: Inspect published card layouts
         run: |
-          python3 -m http.server 4173 --directory .. --bind 127.0.0.1 >/dev/null 2>&1 &
+          npx vite preview --host 127.0.0.1 --port 4173 --outDir .. &
+          sleep 2
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
           const browser = await chromium.launch();
@@ -45,3 +47,5 @@ jobs:
           }
           await browser.close();
           JS
+      - run: node --test tests/cards.e2e.mjs
+        if: always()
