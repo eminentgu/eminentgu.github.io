@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit
+      - run: npm run build
       - name: Inspect published card layouts
         run: |
           npx vite preview --host 127.0.0.1 --port 4173 --outDir .. &
@@ -28,14 +29,14 @@ jobs:
           import { chromium } from 'playwright';
           const browser = await chromium.launch();
           const base = 'http://127.0.0.1:4173/';
-          for (const [width,lang,hash] of [[1366,'en','publications'],[390,'zh','experience'],[390,'en','web3'],[1440,'en','web3'],[320,'en','publications']]) {
-            const page = await browser.newPage({ viewport:{width,height:1420}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
+          for (const [width,lang,hash] of [[1366,'en','publications'],[390,'zh','experience'],[390,'en','web3'],[1440,'en','web3'],[320,'en','publications'],[1280,'en','pub-camel']]) {
+            const page = await browser.newPage({ viewport:{width,height:width>1000?1220:1420}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
             await page.goto(base+'?lang='+lang+'#'+hash);
             const rail = page.locator(hash==='web3'?'.project-rail':'#'+hash+'-detail');
             await rail.locator('.record-track[data-ready]').waitFor();
             await page.evaluate(()=>document.fonts.ready);
-            const panel = hash==='web3'?page.locator('.web-hero'):page.locator('#'+hash);
-            await page.waitForTimeout(1300);
+            const panel = hash==='web3'?page.locator('.web-hero'):page.locator('#'+(hash==='pub-camel'?'publications':hash));
+            await page.waitForTimeout(1250);
             await panel.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-78,behavior:'instant'}));
             await page.waitForTimeout(850);
             const rect = await panel.boundingBox();
@@ -54,3 +55,5 @@ jobs:
           }
           await browser.close();
           JS
+      - run: node --test tests/cards.e2e.mjs
+        if: always()
