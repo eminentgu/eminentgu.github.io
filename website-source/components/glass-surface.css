@@ -160,3 +160,23 @@
 @media (max-width: 350px) {
   .site-nav .btn-nav [aria-hidden] { display: none; }
 }
+
+/* Keep the content in place while extending the sampled area behind the header. */
+.portfolio > main[data-glisse-backdrop] {
+  margin-top: calc(-1 * var(--nav-overlap));
+  padding-top: var(--nav-overlap);
+  background: var(--g-paper) url('/media/cat-lines.svg');
+}
+
+.portfolio:has(> main[data-glisse-backdrop]) > .portfolio-header .surface-glass {
+  --lg-glass-bend: 5.6;
+  --lg-glass-dispersion: .045;
+  --lg-rim-shine: 1;
+  --lg-saturate: 1;
+}
+
+.portfolio:has(> main[data-glisse-backdrop]) > .portfolio-header :is(a, button, .lg-tab-text) {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.5px var(--g-paper);
+  text-shadow: 0 0 4px var(--g-paper);
+}

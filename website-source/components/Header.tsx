@@ -1,3 +1,4 @@
+import { usePhoneBackdrop } from './usePhoneBackdrop';
 import { GlassSurface } from './GlassSurface';
 import { useState } from 'react';
 import type { NavLink } from '../types';
@@ -12,10 +13,11 @@ interface HeaderProps {
 
 export function Header({ name, navLinks, activeSection, slidesHref }: HeaderProps) {
   const { t } = useLocale();
+  const bar = usePhoneBackdrop();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="portfolio-header" data-menu-open={open}>
+    <header ref={bar} className="portfolio-header" data-menu-open={open}>
       <div className="wrap site-nav glass-surface">
         <GlassSurface clear />
         <a className="portfolio-brand" href="#hero" onClick={() => setOpen(false)}>
