@@ -337,3 +337,56 @@ test('iPhone WebKit draws the clear header lens over changing page content', asy
   }
   assert.deepEqual(errors, []);
 });
+
+test('bilingual decks line up the content, media, and actions with the section edges', async t => {
+  const page = await openPage(t, { reducedMotion: 'reduce' });
+  for (const lang of ['en', 'zh']) {
+    for (const hash of ['publications', 'web3']) {
+      await page.goto(new URL('?lang=' + lang + '#' + hash, base).href);
+      await page.locator('.record-track[data-ready]').first().waitFor();
+      if (hash === 'publications') await page.locator('#experience .record-track[data-ready]').waitFor();
+      for (const width of [320, 390, 560, 768, 820, 821, 920, 1280, 1600]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+        });
+        const issues = await page.evaluate(() => {
+          const problems = [];
+          const compare = (elements, props, label) => {
+            const boxes = Array.from(elements, el => el.getBoundingClientRect());
+            for (const prop of props) {
+              const values = boxes.map(box => box[prop]);
+              if (Math.max(...values) - Math.min(...values) > 1.5) problems.push([label, prop, values]);
+            }
+          };
+          const rails = document.querySelectorAll('.record-track[data-ready]');
+          if (!rails.length || document.documentElement.scrollWidth > innerWidth) problems.push('missing rail or overflow');
+          for (const rail of rails) {
+            const section = rail.closest('section');
+            const current = rail.querySelector('[data-current]');
+            const aligned = [current, ...section.querySelectorAll('.section-head, .record-index, .project-index, .web-intro')];
+            if (section.matches('.web-hero')) {
+              aligned.push(...document.querySelectorAll('.web-profile, .credentials, .web-certs, .web-return-bar'));
+            }
+            compare(aligned, ['left', 'right'], section.className);
+            compare(rail.children, ['top', 'bottom'], 'card');
+            for (const selector of ['h3', '.record-content', '.record-figure', '.project-header h2', '.project-description', '.project-image']) {
+              compare(rail.querySelectorAll(selector), ['top'], selector);
+            }
+            for (const selector of ['.reader-links', '.project-notes > div:last-child']) {
+              compare(rail.querySelectorAll(selector), ['bottom'], selector);
+            }
+            for (const face of rail.querySelectorAll('.record-face, .project-feature')) {
+              if (face.scrollHeight > face.clientHeight + 2 || face.scrollWidth > face.clientWidth + 2) {
+                problems.push(['clipped content', face.parentElement.dataset.slide]);
+              }
+            }
+          }
+          return problems;
+        });
+        assert.deepEqual(issues, [], JSON.stringify({ lang, hash, width, issues }));
+      }
+    }
+  }
+});
