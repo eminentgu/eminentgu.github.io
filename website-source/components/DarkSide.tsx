@@ -179,7 +179,7 @@ export function DarkSide({ onBack }: DarkSideProps) {
                         aria-hidden={!active || undefined}
                         ref={node => { if (node) node.inert = !active; }}
                       >
-                        <GlassSurface />
+                        <GlassSurface clear />
                         <div className="project-scene">
                           <img
                             className="project-image"

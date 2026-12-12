@@ -32,7 +32,38 @@ export function useCardTrack(trackKey: string, imageKey: string, onSelect: (id: 
   useLayoutEffect(() => {
     const rail = track.current;
     if (!rail) return;
+    // Touch and trackpads use native scrolling. Mouse drags snap on release.
+    let drag: { id: number; x: number; left: number; index: number } | undefined;
+    const startDrag = (event: PointerEvent) => {
+      requestedSlide.current = null;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || rail.children.length < 2) return;
+      if ((event.target as Element).closest('a,button,input,summary,p,dd,dt,.choice-list,.photo-inspector[data-open="true"]')) return;
+      const index = Array.from(rail.children).findIndex(slide => slide.hasAttribute('data-current'));
+      if (index < 0) return;
+      drag = { id: event.pointerId, x: event.clientX, left: rail.scrollLeft, index };
+      rail.setPointerCapture(event.pointerId);
+    };
+    const updateDrag = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = drag.x - event.clientX;
+      if (!rail.hasAttribute('data-dragging') && Math.abs(dx) < 6) return;
+      rail.dataset.dragging = '';
+      rail.scrollLeft = drag.left + dx;
+    };
+    const endDrag = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const { x, index } = drag;
+      drag = undefined;
+      if (!rail.hasAttribute('data-dragging')) return;
+      const dx = x - event.clientX;
+      const step = event.type === 'pointerup' && Math.abs(dx) > Math.min(90, rail.clientWidth * .12) ? Math.sign(dx) : 0;
+      const target = rail.children[index + step] as HTMLElement;
+      requestedSlide.current = target;
+      delete rail.dataset.dragging;
+      centerSlide(rail, target, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+    };
     const settle = () => {
+      if (drag) return;
       const slides = Array.from(rail.children) as HTMLElement[];
       if (slides.length < 2) return;
       const center = rail.getBoundingClientRect().left + rail.clientWidth / 2;
@@ -75,13 +106,19 @@ export function useCardTrack(trackKey: string, imageKey: string, onSelect: (id: 
     observer.observe(rail);
     rail.addEventListener('scroll', onScroll, { passive: true });
     rail.addEventListener('scrollend', onScrollEnd);
-    rail.addEventListener('pointerdown', interruptSelection, { passive: true });
+    rail.addEventListener('pointerdown', startDrag);
+    rail.addEventListener('pointermove', updateDrag);
+    rail.addEventListener('pointerup', endDrag);
+    rail.addEventListener('lostpointercapture', endDrag);
     rail.addEventListener('wheel', interruptSelection, { passive: true });
     return () => {
       observer.disconnect();
       rail.removeEventListener('scroll', onScroll);
       rail.removeEventListener('scrollend', onScrollEnd);
-      rail.removeEventListener('pointerdown', interruptSelection);
+      rail.removeEventListener('pointerdown', startDrag);
+      rail.removeEventListener('pointermove', updateDrag);
+      rail.removeEventListener('pointerup', endDrag);
+      rail.removeEventListener('lostpointercapture', endDrag);
       rail.removeEventListener('wheel', interruptSelection);
       window.clearTimeout(scrollTimer.current);
     };
@@ -92,9 +129,15 @@ export function useCardTrack(trackKey: string, imageKey: string, onSelect: (id: 
     const slide = rail?.children[index] as HTMLElement | undefined;
     if (!rail || !slide) return false;
     window.clearTimeout(scrollTimer.current);
-    requestedSlide.current = slide;
-    const smooth = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    centerSlide(rail, slide, smooth ? 'smooth' : 'instant');
+    // Animate across the boundary using the neighboring clone.
+    const last = rail.children.length - 2;
+    const current = rail.querySelector('[data-current]');
+    const wrap = last > 2 && index === last && current === rail.children[1] ? 0
+      : last > 2 && index === 1 && current === rail.children[last] ? last + 1 : index;
+    const target = rail.children[wrap] as HTMLElement;
+    requestedSlide.current = target;
+    const smooth = (animate || wrap !== index) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    centerSlide(rail, target, smooth ? 'smooth' : 'instant');
     return true;
   }
 
