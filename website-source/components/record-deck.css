@@ -171,12 +171,38 @@ article.record-detail {
   object-fit: contain;
 }
 
+/* Text-only records use the space of the missing figure as a label column.
+   Share spare room between the rows instead of leaving an empty lower half. */
+.record-body:not(.illustrated) .record-rows {
+  flex: 1;
+  align-content: space-evenly;
+  gap: 1.25rem;
+}
 @media (min-width: 860px) {
   .record-body:not(.illustrated) .record-rows {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .record-body:not(.illustrated) .spec-row + .spec-row { padding-left: 1.25rem; }
+  .record-body:not(.illustrated) .spec-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 25%) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .record-body:not(.illustrated) .spec-row + .spec-row {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .record-body:not(.illustrated) .spec-row dt {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .record-body:not(.illustrated) .spec-row dd {
+    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 60ch;
+  }
+  .record-body:not(.illustrated) .reader-links { margin-left: calc(25% + 1.5rem); }
 }
 
 .project-notes {
@@ -246,7 +272,8 @@ article.record-detail {
   .web-lead { font-size: 1rem; line-height: 1.5; }
   .portfolio-header .web-nav { gap: .375rem; min-height: 3.5rem; }
   .web-nav .btn-nav { white-space: normal; line-height: 1.2; min-height: 44px; }
-  .work-search input { padding-right: .5rem; }
+  .work-search input { padding-right: .625rem; text-overflow: ellipsis; }
+  .work-search input::placeholder { font-size: clamp(.8125rem, 4vw, 1rem); }
   .record-index, .project-index { gap: .375rem; }
   .choice-list:is(.record-index, .project-index) { --segment-min: 92px; }
   .record-index .choice-row.lg-segmented { --lg-tab-height: 50px; }

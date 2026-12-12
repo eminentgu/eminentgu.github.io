@@ -248,7 +248,7 @@
   --lg-saturate: 1;
 }
 
-.portfolio:has(> main[data-glisse-backdrop]) > .portfolio-header :is(a, button, .lg-tab-text) {
+.portfolio-header :is(a, button, .lg-tab-text) {
   paint-order: stroke fill;
   -webkit-text-stroke: 2.5px var(--g-paper);
   text-shadow: 0 0 4px var(--g-paper);
