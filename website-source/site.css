@@ -823,9 +823,7 @@ a.arch-card:hover {
    Amber Group Architectural Case Block (Zero Nested Boxes)
    ========================================================= */
 .amber-case {
-  padding-bottom: 1.75rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--line);
+  min-width: 0;
 }
 
 .amber-bar {
@@ -1192,7 +1190,7 @@ a.arch-card:hover {
 .project-notes {
   padding: clamp(1.5rem, 3.2vw, 2.5rem);
   display: grid;
-  align-content: space-between;
+  grid-template-rows: auto 1fr auto;
   gap: 1.25rem;
 }
 

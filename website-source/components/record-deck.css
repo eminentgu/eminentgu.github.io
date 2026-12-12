@@ -1,20 +1,30 @@
+.catalog, .web-gallery {
+  --slide-width: min(60rem, 78vw);
+}
+
+.record-index, .project-index {
+  width: var(--slide-width);
+  max-width: 100%;
+  justify-self: center;
+}
+
 article.record-detail {
-  --record-radius: clamp(1.25rem, 2.4vw, 1.75rem);
-  --card-pad: clamp(1.4rem, 3.2vw, 2.5rem);
+  --record-radius: clamp(1.35rem, 2.4vw, 2rem);
+  --card-pad: clamp(1.4rem, 3vw, 2.25rem);
   position: relative;
   min-width: 0;
-  margin-inline: calc(-1 * var(--gut));
+  margin-inline: calc(50% - 50vw);
   isolation: isolate;
   overflow-anchor: none;
 }
 
 .record-track {
-  --slide-width: min(58rem, calc(100% - 2 * var(--gut)));
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(.65rem, 2.2vw, 1.5rem);
-  padding-block: .4rem 1.4rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  column-gap: clamp(.6rem, 1.8vw, 1.75rem);
+  padding-block: .65rem 2rem;
   padding-inline: calc((100% - var(--slide-width)) / 2);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -22,15 +32,8 @@ article.record-detail {
   scrollbar-width: none;
 }
 
-.record-track[data-multiple] {
-  --slide-width: min(58rem, 78vw);
-}
-
 .record-track::-webkit-scrollbar { display: none; }
-
-.record-track:not([data-ready]) {
-  visibility: hidden;
-}
+.record-track:not([data-ready]) { visibility: hidden; }
 
 .record-loading {
   position: absolute;
@@ -42,22 +45,67 @@ article.record-detail {
 
 .record-stack {
   position: relative;
-  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   isolation: isolate;
   overflow: clip;
   border-radius: var(--record-radius);
-  border: 1px solid var(--line);
+  border: 1px solid rgb(67 89 123 / 16%);
   background: transparent;
-  box-shadow: 0 14px 32px -24px rgb(28 55 90 / 30%);
+  box-shadow: 0 3px 6px -4px rgb(28 55 90 / 18%), 0 18px 34px -23px rgb(28 55 90 / 28%);
   scroll-snap-align: center;
 }
 
 .record-face {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   isolation: isolate;
   border-radius: inherit;
 }
+
+/* Share intrinsic row sizes across all slides, including translated titles. */
+@supports (grid-template-rows: subgrid) {
+  .record-track { grid-template-rows: auto auto; }
+  .record-stack, .record-face, .project-feature, .project-notes {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+  .project-rail .record-track { grid-template-rows: repeat(4, auto); }
+  .project-header { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .project-scene { grid-row: 1 / -1; }
+  @media (max-width: 820px) {
+    .project-rail .record-track { grid-template-rows: repeat(5, auto); }
+    .project-scene { grid-row: 1; }
+    .project-notes { grid-row: 2 / -1; }
+  }
+}
+
+.record-content, .record-specs {
+  display: flex;
+  flex-direction: column;
+}
+.record-body { flex: 1; align-items: stretch; }
+.record-specs { min-width: 0; }
+.record-rows { align-content: start; }
+.reader-links { margin-top: auto; }
+.record-figure { align-self: start; padding: clamp(.65rem, 1.6vw, 1.25rem); }
+.project-notes { min-width: 0; padding: var(--card-pad); }
+.project-scene { min-width: 0; }
+.record-credit .byline { flex: 1; column-gap: .4rem; row-gap: .1rem; line-height: 1.4; }
+.record-credit { gap: .65rem; }
+.record-subtitle { text-wrap: pretty; }
+
+.amber-bar { gap: 1rem; margin-bottom: 1rem; }
+.amber-stat { text-align: left; }
+.amber-steps { display: grid; grid-template-columns: 1fr; gap: .55rem; padding: .8rem 1rem; }
+.amber-steps li + li { padding: 0; border: 0; }
+.amber-steps strong { display: inline; margin-left: .45rem; }
+.amber-steps li > span:last-child { margin: 0; line-height: 1.35; }
+.amber-research summary { cursor: pointer; font-weight: 600; padding-block: .6rem; }
+.amber-research p { color: var(--ink-body); }
 
 .record-preview-hit {
   position: absolute;
@@ -68,14 +116,45 @@ article.record-detail {
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
-  article.record-detail { --card-pad: clamp(1.25rem, 5vw, 2rem); }
-  .record-track[data-multiple] { --slide-width: 84vw; }
+@media (prefers-reduced-motion: no-preference) {
+  .record-stack { transition: opacity .28s ease, box-shadow .28s ease; }
+  .record-stack:not([data-current]):not(:hover) { opacity: .62; }
+}
+
+@media (max-width: 919px) {
+  .catalog, .web-gallery { --slide-width: 85vw; }
+  .record-body { grid-template-rows: auto; gap: 1.25rem; }
+  .record-body.illustrated { grid-template-rows: auto 1fr; }
+  .record-figure img { max-height: 15rem; }
+  .record-figure { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  article.record-detail { --card-pad: clamp(1rem, 5vw, 1.5rem); }
+  .catalog, .web-gallery { --slide-width: 86vw; }
+  .choice-list:is(.record-index, .project-index) { --segment-min: 90px; }
+  .record-titlebar { padding-bottom: 1rem; }
+  .record-detail h3 { margin-top: .8rem; }
+  .record-content { padding-top: var(--card-pad); }
+  .record-credit .byline, .project-header .byline { font-size: .81rem; }
+  .record-credit .byline { display: grid; }
+  .record-credit .byline-dot { display: none; }
+  .record-specs, .record-rows, .project-notes { gap: 1rem; }
+  .spec-row + .spec-row { padding-top: 1rem; }
+  .spec-row dd, .project-description { line-height: 1.52; }
+  .reader-links { gap: .45rem; }
+  .reader-links .btn { padding-inline: .85rem; }
+  .project-header h2 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
+  .project-header .byline { gap: .15rem .4rem; }
 }
 
 .work-library { position: relative; }
+.record-anchor { position: absolute; inset: 0 auto auto 0; }
 
-.record-anchor {
-  position: absolute;
-  inset: 0 auto auto 0;
+@media (pointer: fine) {
+  .record-track[data-multiple] { cursor: grab; }
+  .record-track[data-multiple] :is(p, dd, dt) { cursor: text; user-select: text; }
+  .record-track[data-multiple] img { -webkit-user-drag: none; }
 }
+.record-track[data-dragging] { scroll-snap-type: none; }
+.record-track[data-dragging], .record-track[data-dragging] * { cursor: grabbing; user-select: none; }

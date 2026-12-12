@@ -20,8 +20,12 @@ function normalized(value: string) {
 
 function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: string }) {
   const { t } = useLocale();
+  const [system, setSystem] = useState(0);
+  const amber = current.id === 'work-amber';
+  const fields = amber ? [current.fields[system]] : current.fields;
+  const links = amber ? [current.links[system], current.links[2]] : current.links;
   const inactive = !headingId;
-  const hasFigure = Boolean(current.image && current.id !== 'work-amber');
+  const hasFigure = Boolean(current.image && !amber);
   const [shortName, ...subtitleParts] = current.title.split(' · ');
   const subtitle = subtitleParts.join(' · ');
 
@@ -56,8 +60,8 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
       </header>
 
       <div className="record-content">
-        {current.id === 'work-amber' && <AmberCase />}
-        <div className={'record-body' + (hasFigure ? ' illustrated' : '')}>
+        <div className={'record-body' + (amber ? ' illustrated amber-body' : hasFigure ? ' illustrated' : '')}>
+          {amber && <AmberCase index={system} onChange={setSystem} />}
           {hasFigure && (
             <a
               className="record-figure"
@@ -69,16 +73,22 @@ function RecordFace({ current, headingId }: { current: WorkEntry; headingId?: st
           )}
           <div className="record-specs">
             <dl className="record-rows">
-              {current.fields.map(([label, value]) => (
+              {fields.map(([label, value]) => (
                 <div className="spec-row" key={label}>
                   <dt>{label}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
             </dl>
-            {current.links.length > 0 && (
+            {amber && (
+              <details className="amber-research">
+                <summary>{current.fields[2][0]}</summary>
+                <p>{current.fields[2][1]}</p>
+              </details>
+            )}
+            {links.length > 0 && (
               <div className="reader-links">
-                {current.links.map(([label, url], idx) => (
+                {links.map(([label, url], idx) => (
                   <a className={idx === 0 ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'} key={url} href={url}>
                     <span>{label}</span>
                     <span aria-hidden="true">↗</span>

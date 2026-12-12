@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { GallerySwitch } from './GallerySwitch';
 import { useLocale } from '../locale';
 
@@ -48,11 +48,10 @@ const chinese = [
   },
 ];
 
-export function AmberCase() {
+export function AmberCase({ index, onChange }: { index: number; onChange: (index: number) => void }) {
   const { lang, t, slidePath: slidesHref } = useLocale();
   const diagramId = useId();
   const systems = lang === 'zh' ? chinese : english;
-  const [index, setIndex] = useState(0);
   const system = systems[index];
 
   return (
@@ -65,7 +64,7 @@ export function AmberCase() {
             aria-controls={diagramId}
             items={systems.map((item, i) => ({ value: String(i), label: item.name }))}
             value={String(index)}
-            onValueChange={value => setIndex(Number(value))}
+            onValueChange={value => onChange(Number(value))}
           />
           <h4>{system.title}</h4>
         </div>

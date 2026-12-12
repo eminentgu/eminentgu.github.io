@@ -246,3 +246,36 @@ test('Web3: mobile swipe syncs investment tabs and preserves the loupe and route
   assert.equal(new URL(page.url()).hash, '#web3');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test('mouse drag snaps the deck and the three collections align at narrow and wide sizes', async t => {
+  const page = await openPage(t, { viewport: { width: 1440, height: 900 } });
+  const papers = page.locator('#publications-detail');
+  await settled(papers, 'pub-aaai2026');
+  const heading = papers.locator('[data-current] h3');
+  await heading.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const box = await heading.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 235, y, { steps: 12 });
+  await page.mouse.up();
+  await settled(papers, 'pub1');
+
+  for (const route of ['#publications', '#web3']) {
+    await page.goto(new URL('?lang=en' + route, base).href);
+    await page.locator('.record-track[data-ready]').first().waitFor();
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      for (const rail of await page.locator('.record-track').all()) {
+        const metrics = await rail.evaluate(el => Array.from(el.children, slide => {
+          const rect = slide.getBoundingClientRect();
+          return [rect.height, slide.querySelector('header').getBoundingClientRect().bottom,
+            slide.querySelector('.project-notes a')?.getBoundingClientRect().bottom ?? 0];
+        }));
+        for (const row of metrics) assert.ok(row.every((v, i) => Math.abs(v - metrics[0][i]) <= 1), JSON.stringify(metrics));
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+});
