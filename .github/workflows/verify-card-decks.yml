@@ -32,7 +32,7 @@ jobs:
           for (const [width,lang,hash] of [[1366,'en','publications'],[390,'zh','experience'],[390,'en','web3'],[1440,'en','web3'],[320,'en','publications'],[1280,'en','pub-camel']]) {
             const page = await browser.newPage({ viewport:{width,height:width>1000?1220:1420}, deviceScaleFactor: width > 1000 ? 0.55 : 1 });
             await page.goto(base+'?lang='+lang+'#'+hash);
-            const rail = page.locator(hash==='web3'?'.project-rail':'#'+hash+'-detail');
+            const rail = page.locator(hash==='web3'?'.project-rail':'#'+(hash==='pub-camel'?'publications':hash)+'-detail');
             await rail.locator('.record-track[data-ready]').waitFor();
             await page.evaluate(()=>document.fonts.ready);
             const panel = hash==='web3'?page.locator('.web-hero'):page.locator('#'+(hash==='pub-camel'?'publications':hash));
