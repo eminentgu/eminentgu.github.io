@@ -1,6 +1,44 @@
 # 香港求职：全部名单与当前进度
 
-更新日期：2026-11-22。此页汇总最新已知申请状态及优先待投岗位。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+更新日期：2026-12-14。此页汇总最新已知申请状态及优先待投岗位，由 Muse 每日维护。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+
+## 2026-12-14 更新与统计
+
+- 富途／moomoo：一面后被拒（用户确认）。其余已投申请暂无反应。
+- Gmail 复查：2026-11-22 之后未发现雇主面试／拒绝／测评邮件；OCBC、DBS 等只在招聘系统内更新状态的申请仍需偶尔登录系统核查。
+
+|统计项|数量|说明|
+|---|---|---|
+|主要申请（下表）|19|ASTRI、HSBC、UBS、HKEX、Cathay、Tiger Trade、OOCL、Eclipse、Hactl、港灯、招商永隆、机管局、OCBC、中信建投国际、环球数科、富途、DBS、西门子交通、PCCW-HKT|
+|历史记录申请|6|Metabit、Moomoo AI Agent Engineer、HKTV149、QRT、Arup、MTR，状态待逐项核对|
+|已拒|2|UBS、富途（一面后）|
+|笔试／测试完成等待|2|HSBC、Tiger Trade|
+|招聘方审核中|2|OCBC（审核中）、DBS（Under Consideration）|
+|已投暂无反应|其余|截至 2026-12-14 用户确认|
+
+### 新开／仍开放优先队列（2026-12-14 核实）
+
+|优先|机会|关键事实|下一步|
+|---|---|---|---|
+|1|CityU 郭健元（Jianyuan Guo）PhD|导师主页 12/2026 更新 Urgent Opening：Potential PhD for 27Summer；另收 PhD 28Fall／MPhil 27Fall；邮件附 CV、成绩单、research statement|本周内发套磁邮件|
+|2|PolyU Computing RA（Prof Jing Li）|12月9日发布：Human-centric multimodal AI agents、Grounded and trustworthy wearable AI；RA 需 honours degree，1–8 个月；12月16日开始审理（非截止日）|12月16日前投递|
+|3|PolyU Computing RA — Efficient AI Inference（Ref 261209003）|全职 3 个月，截止 2026-12-23|本周投递|
+|4|Kodifly Graduate Program 2027 — Forward Deployed Engineer|科学园全职，2027 届／<1 年经验，LiDAR 与点云处理，仍在招|优先投递|
+|5|香港教育城 Assistant Software Engineer|Fresh graduates welcome，含 AI 技术评估，电邮 recruit@hkecl.net，招满为止|邮件投递|
+|6|Binance Pioneer Talent — Research Data Scientist (APAC Remote)|0–5 年，硕士可投，post-training／多智能体方向，12月10日仍在官网|大型机构口径待用户决定|
+|7|Risksis Technology — Data Scientist|Entry level，fresh graduate 会考虑，12月9日刊登|可顺手投递|
+|8|BEA 东亚银行 Group MT 2027 — Innovation & Technology|截止 2027-01-31|MT 口径待用户决定|
+|9|Novos Technology — ML AI Engineer（Cyberport）|HK$20–30K/月，Junior 线索|核实仍开放后投递|
+
+### 纠正记录
+
+- Wisers AI Application Researcher 为 Mid-Level，要求 2+ 年 LLM／Agent 实操，非 FG/Junior。
+- OneAsia AI System Analyst 要求 2–5 年且 Kubernetes 为 MUST，非 Junior。
+- PolyU RA 的 12月16日为开始审理日，不是截止日。
+
+### 近期截止
+
+- 2026-12-16 PolyU RA（Jing Li）开始审理；2026-12-18 港灯 GT 截止（已投）；2026-12-20 OCBC 截止（已投）；2026-12-23 PolyU Efficient AI Inference RA 截止；2026-12-31 建行（亚洲）GT 暂定截止（入口待核）；2027-01-31 DBS MAP（已投）、BEA GMT 截止。
 
 ## 当前申请进度
 
@@ -23,7 +61,7 @@
 |华侨银行香港 OCBC|[Graduate Talent Programme 2027](https://www.ocbc.com.hk/group/careers/students/programmes/graduate-talent-programme.page)，第一志愿 Technology (TEC)|招聘方审核中（招聘系统状态已核实）|2026-11-10 核实；下一步待招聘方批准|
 |中信建投国际|2027 Graduate Program — FinTech–IT Application Assistant|已投递（用户确认）|2026-11-11用户确认；未独立核验回执|
 |环球数科|AI应用与智能体工程师（2026／2027届）|已投递，页面显示“投递已收到”；网站称确认邮件将发送，5个工作日内告知进展|本轮Chrome网页核实；未单独核验确认邮件|
-|富途／Futu／moomoo|研发方向（测评对应岗位待核）|笔试已完成，等待结果|2026-11-22 用户确认|
+|富途／Futu／moomoo|研发方向|一面后被拒|2026-12-14 用户确认；此前笔试已完成|
 |星展香港|MAP 2027（WD89935）|已投递，官网显示 Under Consideration|2026-11-16 官网核实|
 |西门子交通|AI Engineer（527401）|已投递，官网显示申请已收到|2026-11-16 官网核实|
 |PCCW-HKT|Graduate Development Programme（63336）|已投递，官网确认收件|2026-11-17 官网核实|
@@ -54,7 +92,7 @@
 |4|[西门子交通 AI Engineer – Digital Development Centre（527401）](https://jobs.siemens.com/zh_CN/externaljobs/JobDetail/527401)|已投递（11月16日），官网确认申请已收到|等待雇主反馈|雇主刊登未公布|
 |5|[环球数科 AI 应用与智能体工程师](https://www.shukeyun.com/hk/careers?role=ai-agent)|已投递，Chrome网页明确显示“投递已收到”|等待确认邮件及招聘进展；不要重复投递|未公布|
 |6|[明汯投资 AI 算法研究员（2027 校招）](https://join.mhfunds.com/index/position/7684213422175160603/detail)|官网校招投递仍要求手机号及短信验证码|跳过短信验证项目。|未公布|
-|7|[富途／moomoo AI Algorithm Engineer（2027 FG）](https://jobs.workable.com/view/wn2uJrd7atPTSbkXReyT3n/2027-fresh-grad-hire---ai-algorithm-engineer-in-hong-kong-at-moomoo)|已投递，研发方向笔试已完成（11月22日用户确认），具体测评对应岗位待核|等待测评结果|雇主刊登未公布|
+|7|[富途／moomoo AI Algorithm Engineer（2027 FG）](https://jobs.workable.com/view/wn2uJrd7atPTSbkXReyT3n/2027-fresh-grad-hire---ai-algorithm-engineer-in-hong-kong-at-moomoo)|一面后被拒（2026-12-14 用户确认）|已结束，不重复投递同一岗位|雇主刊登未公布|
 |8|[PCCW-HKT Graduate Development Programme — IT Associate（63336）](https://job.pccw.com/hkt/job/Hong-Kong-PCCW-HKT-Graduate-Development-Programme-2027-HK/1368912866/)|已投递（11月17日），官网确认收件|等待雇主反馈|官网未公布|
 |9|[香港生产力促进局 Technical Officer — AI Agents & Data Analytics（SCD/11109）](https://careers.hkpc.org/job/Technical-Officer%2C-AI-Agents-%26-Data-Analytics-for-AI-City-Brain/1368793866/)|注册页两遍邮箱、姓名及香港居住地已填，仍需密码|跳过密码设置，保留页面。|官网称招满为止|
 |10|[道富 State Street Markets Professional Development Program（R-799888）](https://statestreet.wd1.myworkdayjobs.com/en-US/eQuest/job/Hong-Kong-China/State-Street-Markets-Entry-Level-Rotational---Professional-Development-Program--Senior-Associate_R-799888)|历史截止日 11 月 21 日已过，本地无投递记录|从待投队列移出|2026-11-21|
