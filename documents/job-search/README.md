@@ -1,6 +1,35 @@
 # 香港求职：全部名单与当前进度
 
-更新日期：2026-12-14。此页汇总最新已知申请状态及优先待投岗位，由 Muse 每日维护。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+更新日期：2026-12-15。此页汇总最新已知申请状态及优先待投岗位，由 Muse 每日维护。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+
+## 2026-12-15 更新与统计
+
+- 每日追踪邮件已发送（2026-12-15 09:06 HKT），发送后未发现退信（不等于已送达）。
+- Gmail 复查（2026-12-14 以来）：无新增雇主面试／笔试／拒绝邮件，仅 Glassdoor 职位推送；已投状态不变。OCBC、DBS 等系统内状态仍需偶尔登录核查。
+
+|统计项|数量|说明|
+|---|---|---|
+|主要申请|19|见下方名单|
+|历史记录申请|6|Metabit、Moomoo AI Agent Engineer、HKTV149、QRT、Arup、MTR，状态待逐项核对|
+|已拒|2|UBS、富途（一面后）|
+|笔试／测试完成等待|2|HSBC、Tiger Trade|
+|招聘方审核中|2|OCBC（审核中）、DBS（Under Consideration）|
+|已投暂无反应|13|其余主要申请|
+
+### 2026-12-15 线索核实
+
+- Ekimetrics — Junior Business Scientist（香港 Hybrid，每周 2 天 WFH）：0–2 年，Lever 官方页仍在招；另有 Business Scientist 要求 2–3 年，勿混投。https://jobs.lever.co/ekimetrics/7ca12f2b-d078-4793-8c43-383b88d87bf9
+- Intact Lab — Data Scientist I（香港科学园）：官网仍在招，实习／相关经历即可；大型跨国保险集团且旧记录不进主投，待用户决定。https://careers.intactfc.com/data-scientist-i/job/R155370
+- 未核实（只有分类页链接、无雇主名，不作已确认可投）：何文田高校背景初创 Junior Data & AI Solutions Analyst、Developer (AI Project) FG、科研／工程机构 ML 与优化模型开发岗。
+
+### 纠正记录（2026-12-15）
+
+- PolyU RA（Prof Jing Li）12月16日为开始审理日，不是截止日。
+- Intact Data Scientist I 地点为香港科学园，2026-09-25 发布，非今日新岗；Ekimetrics 为 Hybrid 非全远程。
+
+### 近期截止
+
+- 2026-12-16 PolyU RA（Jing Li）开始审理；2026-12-18 港灯 GT 截止（已投）；2026-12-20 OCBC 截止（已投）；2026-12-23 PolyU Efficient AI Inference RA 截止；2026-12-31 建行（亚洲）GT 暂定截止（入口待核）；2027-01-31 DBS MAP（已投）、BEA GMT 截止。
 
 ## 2026-12-14 更新与统计
 
