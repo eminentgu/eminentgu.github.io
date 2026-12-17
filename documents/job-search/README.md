@@ -1,6 +1,31 @@
 # 香港求职：全部名单与当前进度
 
-更新日期：2026-12-16。此页汇总最新已知申请状态及优先待投岗位，由 Muse 每日维护。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+更新日期：2026-12-17。此页汇总最新已知申请状态及优先待投岗位，由 Muse 每日维护。历史文件保留当时的记录，状态以本页及用户后续确认为准。
+
+## 2026-12-17 更新与统计
+
+- 今天没找到追踪草稿（09:05 维护时今日草稿尚未到达；2026-12-16 草稿于昨日 09:31 才到达、未发送），未发送今日追踪邮件，不以旧草稿冒充今日内容。12月16日草稿线索已补入下方。
+- Gmail 复查（2026-12-16 以来）：无新增雇主面试／笔试／拒绝邮件，仅 Glassdoor 职位推送等；已投状态不变。OCBC、DBS 等系统内状态仍需偶尔登录核查。
+- 重点关注 Envision AI（格秩科技）、CalmCar（天瞳威视）、CAIR：今日未发现新开香港／深圳 FG／RA／联培岗位，继续每日关注。
+
+|统计项|数量|说明|
+|---|---|---|
+|主要申请|19|见下方名单|
+|历史记录申请|6|Metabit、Moomoo AI Agent Engineer、HKTV149、QRT、Arup、MTR，状态待逐项核对|
+|已拒|2|UBS、富途（一面后）|
+|笔试／测试完成等待|2|HSBC、Tiger Trade|
+|招聘方审核中|2|OCBC（审核中）、DBS（Under Consideration）|
+|已投暂无反应|13|其余主要申请|
+
+### 2026-12-16 迟到草稿线索核实（2026-12-17 补入）
+
+- PolyU Computing RA — Security of deployed smart contracts: Threat detection and attack prevention（Ref. 261211016）：12月11日发布，聚合站显示截止 2027-01-11，PI 为 Dr LI Zecheng；官方岗位页本次抓取失败，截止日投递前以官方页复核。AI Security + Web3 背景契合，列入优先队列。https://jobs.polyu.edu.hk/job_detail.php?job=261211016
+- 未核实（只有分类页链接，不作已确认可投）：港岛 Quant Analyst/Researcher、Venturenix AI Developer、九龙塘 Consultant AI and Intelligent Systems、Insights Pro Junior Data & AI Solutions Analyst、荃湾 AI Operations & Workflow Assistant、Animoca Founding AI Engineer。
+- 纠正：PolyU Multimodal AI Agents RA 12月16日为开始审理日，非截止日。
+
+### 近期截止
+
+- 2026-12-18 港灯 GT 截止（已投）；2026-12-20 OCBC 截止（已投）；2026-12-23 PolyU Efficient AI Inference RA 截止；2026-12-31 建行（亚洲）GT 暂定截止（入口待核）；2027-01-11 PolyU 智能合约安全 RA 截止（聚合站日期，待官方复核）；2027-01-31 DBS MAP（已投）、BEA GMT 截止。
 
 ## 2026-12-16 更新与统计
 
