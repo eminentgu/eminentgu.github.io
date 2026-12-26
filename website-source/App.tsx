@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { WorkLibrary } from './components/WorkLibrary';
@@ -38,12 +38,34 @@ export default function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, [slidesHref]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Finish the page switch before the first gesture can be overwritten by a smooth scroll.
     if (web3) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    const target = document.getElementById(window.location.hash.slice(1));
+    const pending = new AbortController();
+    if (target?.id === 'research') {
+      // On a direct link, the two carousels above the proposal can still change height.
+      const cancel = () => pending.abort();
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+        window.addEventListener(event, cancel, { once: true, signal: pending.signal });
+      }
+      const images = Array.from(document.querySelectorAll<HTMLImageElement>(
+        '.work-library img:not([loading="lazy"])'
+      ));
+      Promise.allSettled([document.fonts.ready, ...images.map(img => img.decode())]).then(() => {
+        if (!pending.signal.aborted && window.location.hash === '#research') {
+          target.scrollIntoView({ behavior: 'instant' });
+        }
+        pending.abort();
+      });
+    } else if (target?.id === 'hero') {
+      target.scrollIntoView({ behavior: 'instant' });
+    } else {
+      target?.scrollIntoView();
+    }
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -56,7 +78,10 @@ export default function App() {
       const target = document.querySelector(href);
       if (target) observer.observe(target);
     });
-    return () => observer.disconnect();
+    return () => {
+      pending.abort();
+      observer.disconnect();
+    };
   }, [web3]);
 
   if (web3) return <DarkSide onBack={() => { window.location.hash = 'hero'; }} />;
