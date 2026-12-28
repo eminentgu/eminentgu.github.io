@@ -5,3 +5,8 @@ node_modules/
 *.local
 website-source/dist/
 *.tsbuildinfo
+
+/documents/job-search/
+/documents/cover-letters/
+/documents/*Job_Search_Tracker*
+/documents/*Transcript*.pdf
