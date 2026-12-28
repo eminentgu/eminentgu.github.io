@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>顾翔 — 博士申请学术与研究作品集</title>
+  <style>
+:root {
+  --paper: #FAF9F5;
+  --paper-deep: #F1EDE4;
+  --surface: #FFFFFF;
+  --ink: #141413;
+  --ink-2: #464540;
+  --ink-3: #75736C;
+  --border: #E5E0D5;
+  --border-strong: #CEC7B8;
+  --oxford: #1A4B7C;
+  --oxford-soft: #ECF2F9;
+  --vermilion: #B84A2E;
+  --vermilion-soft: #FBF0EC;
+  --sage: #1E5E4B;
+  --sage-soft: #EBF5F1;
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 10px 28px -12px rgba(20, 20, 19, 0.08);
+  --serif-en: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --serif-zh: "Songti SC", "STSong", "Noto Serif SC", "Iowan Old Style", Georgia, serif;
+  --sans-en: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --sans-zh: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --w: 1360px;
+  --h: 765px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lang-en { font-family: var(--sans-en); }
+body.lang-zh { font-family: var(--sans-zh); }
+body.lang-en .serif { font-family: var(--serif-en); }
+body.lang-zh .serif { font-family: var(--serif-zh); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Hairline Top Progress Track */
+.top-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(20, 20, 19, 0.06);
+  z-index: 120;
+}
+
+.top-progress-fill {
+  height: 100%;
+  width: 5%;
+  background: linear-gradient(90deg, var(--oxford), var(--vermilion));
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Full-Viewport Centered Responsive Stage */
+.deck-viewport {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.deck-stage {
+  width: var(--w);
+  height: var(--h);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Individual Slide */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--w);
+  height: var(--h);
+  padding: 28px 54px 30px 54px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.slide.cover-slide {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(26, 75, 124, 0.085) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.slide.active {
+  display: flex;
+  animation: slideEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle Integrated Editorial Running Bar */
+.runbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.runbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.runbar-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.runbar-chapters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chap-pill {
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chap-pill:hover { color: var(--ink); background: rgba(20, 20, 19, 0.05); }
+.chap-pill.on { color: var(--oxford); background: var(--oxford-soft); font-weight: 600; }
+
+.runbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-link {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-link:hover { border-color: var(--oxford); color: var(--oxford); }
+
+/* Slide Title Block */
+.s-head {
+  flex-shrink: 0;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.s-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
+
+.s-lead {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.46;
+  color: var(--ink-2);
+  max-width: 960px;
+}
+
+.head-tags {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag.oxford { background: var(--oxford-soft); color: var(--oxford); }
+.tag.vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+.tag.sage { background: var(--sage-soft); color: var(--sage); }
+
+/* Main Slide Body */
+.s-body {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 0 12px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Footer */
+.s-foot {
+  flex-shrink: 0;
+  height: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.s-foot a { color: var(--oxford); text-decoration: none; }
+.s-foot a:hover { text-decoration: underline; }
+
+/* Modern Elevated Editorial Cards (Bento Primitives) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.card-tint { background: var(--oxford-soft); border-color: #C7D8EB; }
+.card-warm { background: var(--vermilion-soft); border-color: #EBCBC0; }
+.card-sage { background: var(--sage-soft); border-color: #C2DED4; }
+
+.kicker-xs {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxford);
+  margin-bottom: 6px;
+}
+
+.kicker-xs.warm { color: var(--vermilion); }
+.kicker-xs.sage { color: var(--sage); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Paper Editorial Spread */
+.paper-spread {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.44fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.fig-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px 12px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  cursor: zoom-in;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fig-card:hover { border-color: var(--oxford); box-shadow: 0 12px 30px -10px rgba(26, 75, 124, 0.16); }
+
+.fig-img-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fig-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.fig-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.analysis-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Animated Proportional Benchmark Bars */
+.bench-panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bench-item { display: flex; flex-direction: column; gap: 4px; }
+.bench-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink-2); gap: 8px; }
+.bench-head .v { font-family: var(--mono); color: var(--ink); white-space: nowrap; }
+.bench-head.ours span:first-child, .bench-head.ours .v { color: var(--oxford); }
+.bench-head.warn span:first-child, .bench-head.warn .v { color: var(--vermilion); }
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: var(--w-pct, 0%);
+  background: #9B9890;
+  transform-origin: left center;
+}
+
+.slide.active .bar-fill {
+  animation: growBar 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.bar-fill.ours { background: linear-gradient(90deg, var(--oxford), #2C67A4); }
+.bar-fill.warn { background: linear-gradient(90deg, var(--vermilion), #D46548); }
+
+/* Verified Personal Role Ribbon */
+.role-box {
+  background: var(--sage-soft);
+  border-left: 3.5px solid var(--sage);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.role-box strong { color: var(--sage); font-weight: 700; }
+
+/* Clean Typography Helpers */
+.h3-ed { font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+.prose { font-size: 14.2px; line-height: 1.54; color: var(--ink-2); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.ed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ed-list li { position: relative; padding-left: 14px; }
+.ed-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--oxford);
+}
+
+.ed-list li strong { color: var(--ink); font-weight: 600; }
+
+/* Clean Editorial Table */
+.ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+
+.ed-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 8px 10px;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.ed-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+.ed-table td strong { color: var(--ink); font-weight: 600; }
+.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+.clickable-row:hover td { background: var(--oxford-soft); }
+.jump-col { text-align: right; font-family: var(--mono); font-weight: 700; color: var(--oxford) !important; white-space: nowrap; }
+
+/* Whisper-Quiet Floating Pager */
+.pager {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(20, 20, 19, 0.78);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.32;
+  transition: opacity 0.18s ease;
+  z-index: 150;
+  user-select: none;
+}
+
+.pager:hover { opacity: 0.98; }
+
+.pager button {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.pager button:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 19, 0.86);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-box {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 22px 26px;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+}
+
+.lightbox-box img { max-width: 86vw; max-height: 75vh; object-fit: contain; }
+
+/* Print / 16:9 Vector PDF Export */
+@page {
+  size: 1360px 765px;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 1360px;
+    height: auto;
+    overflow: visible !important;
+    background: var(--paper) !important;
+  }
+  .top-progress, .pager, .lightbox, .runbar-right, .zoom-lbl { display: none !important; }
+  .deck-viewport { width: 1360px; height: auto; position: static !important; display: block; overflow: visible !important; }
+  .deck-stage { width: 1360px !important; height: auto !important; position: static !important; left: 0 !important; top: 0 !important; transform: none !important; overflow: visible !important; }
+  .slide {
+    position: relative !important;
+    display: flex !important;
+    width: 1360px !important;
+    height: 765px !important;
+    page-break-after: always;
+    break-after: page;
+    animation: none !important;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .bar-fill { animation: none !important; transform: none !important; }
+}
+</style>
+<link rel="stylesheet" href="./mobile.css" />
+
+<style>
+.ambr-public-slide {gap:34px;padding:54px 68px 42px}
+.ambr-public-meta,.ambr-public-footer {display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#264961}
+.ambr-public-meta {border-bottom:1px solid #b5c8d4;padding-bottom:16px}
+.ambr-public-title p {margin:0 0 10px;color:#456476;font-size:21px}
+.ambr-public-title h2 {margin:0;font-size:58px;line-height:1.15;letter-spacing:-.025em}
+.ambr-public-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ambr-public-card {border-top:2px solid #66879b;padding:20px;background:#eaf1f5}
+.ambr-public-card h3 {margin:0 0 8px;font-size:23px;color:#173a51}
+.ambr-public-card p {margin:0;font-size:19px;line-height:1.5}
+.ambr-public-footer {margin-top:auto;padding-top:12px;border-top:1px solid #b5c8d4}
+@media screen and (max-width:700px) {.ambr-public-slide {padding:24px 18px;gap:20px}.ambr-public-title h2{font-size:32px}.ambr-public-grid {grid-template-columns:1fr}.ambr-public-card p{font-size:15px}}
+</style>
+</head>
+<body class="lang-zh">
+  <div class="top-progress"><div class="top-progress-fill" id="topProgressFill"></div></div>
+
+  <div class="deck-viewport">
+    <div class="deck-stage" id="stage">
+
+    <section id="top" class="slide ambr-public-slide active">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>学术与研究作品集</p><h2>顾翔</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>研究方向</h3><p>大模型智能体学习、评估与鲁棒三维感知。</p></div><div class="ambr-public-card"><h3>背景</h3><p>香港大学数据科学硕士，拥有学术研究和行业项目经历。</p></div></div>
+<div class="ambr-public-footer"><span></span><span>01 / 20</span></div>
+</section>
+    <section id="tldr" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>01 · 核心总览 · 学术研究</span></div>
+          <div class="runbar-chapters"><button class="chap-pill on" data-jump="1">01 总览</button><button class="chap-pill " data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">学术成果总览</h2>
+          <p class="s-lead">围绕「参数高效 3D 多模态自适应」与「多环境智能体安全」展开系统研究，所有署名位次与个人分工均严格核实。</p>
+        </div>
+        <div class="head-tags">
+          <span class="tag oxford">AAAI '26 · ECAI '24 · ICCV '25 · T-IFS '26 · PRCV '24</span>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3" style="flex:none;">
+          <div class="card" style="padding:20px 24px;">
+            <div class="kicker-xs">同行评审已发表</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--ink);">5</div>
+            <p class="prose" style="margin-top:8px;">发表于 AAAI 2026、ECAI 2024、ICCV 2025、IEEE T-IFS 2026（第 21 卷）与 PRCV 2024。</p>
+          </div>
+          <div class="card card-tint" style="padding:20px 24px;">
+            <div class="kicker-xs">第一 / 共一排一代表作</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--oxford);">2</div>
+            <p class="prose" style="margin-top:8px;">AAAI 2026 共同一作（排一，MRPD）；ECAI 2024 独立一作（DMMPT）。</p>
+          </div>
+          <div class="card" style="padding:20px 24px;">
+            <div class="kicker-xs warm">在研论文、专利与形式化</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--ink);">4 + 1</div>
+            <p class="prose" style="margin-top:8px;">DREAM、SQUIRL、E²AT、CAMEL；授权发明专利 CN119399577B 与 4 个 Lean 4 PR。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card clickable-row" data-jump="5" style="flex-direction:row; align-items:center; gap:22px; justify-content:flex-start;">
+            <div style="background:#1E293B; padding:14px 18px; border-radius:10px; flex-shrink:0;">
+              <img src="./phd-portfolio-assets/aaai_logo.png" alt="AAAI 2026" style="height:56px; display:block;" />
+            </div>
+            <div>
+              <div class="kicker-xs">代表作 1 · 第 05 页</div>
+              <div class="serif h3-ed">AAAI 2026 · MRPD (共一排一)</div>
+              <p class="prose">训练期三模态教师蒸馏，推理期仅保留 3D 学生与提示：ModelNet40 8 类扰动平均鲁棒精度 <strong>72.58%</strong>（<strong>+6.69 pp</strong>）。</p>
+            </div>
+          </div>
+
+          <div class="card clickable-row" data-jump="6" style="flex-direction:row; align-items:center; gap:22px; justify-content:flex-start;">
+            <div style="padding:8px 4px; flex-shrink:0;">
+              <img src="./phd-portfolio-assets/ecai_logo.png" alt="ECAI 2024" style="height:54px; object-fit:contain; display:block;" />
+            </div>
+            <div>
+              <div class="kicker-xs">代表作 2 · 第 06 页</div>
+              <div class="serif h3-ed">ECAI 2024 · DMMPT (独一作 + 专利)</div>
+              <p class="prose">视觉语言引导的动态提示微调，全 40 类 4-shot 达 <strong>88.5%</strong>（超越 PointCLIPV2 <strong>+9.6 pp</strong>），获授权专利 CN119399577B。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>开源与形式化积累：个人仓库 62★ · 向 open-goat/pequalnp-proofs（232★）贡献 4 个已合并 Lean 4 PR。</div><div class="mono" style="font-weight:600;">02 / 20</div></div>
+    </section>
+    <section id="industry" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>智能体工作流与验证</p><h2>行业研究</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>AMBR</h3><p>AI 研究实习生。MIA 是 AMBR 面向企业的智能体服务，覆盖增长、管理和安全。</p></div><div class="ambr-public-card"><h3>NOVOAI</h3><p>大模型全栈实习生，参与保险条款分析和证据核对。</p></div><div class="ambr-public-card"><h3>喜马拉雅</h3><p>AI 数据开发实习生，参与语音数据和听测。</p></div><div class="ambr-public-card"><h3>立讯精密</h3><p>项目管理实习生，参与测试和验收。</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>03 / 20</span></div>
+</section>
+    <section id="roadmap" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>从三维感知到智能体学习</p><h2>研究脉络</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>感知</h3><p>研究三维识别中的适应与鲁棒性。</p></div><div class="ambr-public-card"><h3>证据</h3><p>探索如何对工作流中的产物独立核验。</p></div><div class="ambr-public-card"><h3>学习</h3><p>检验智能体能否把交接中获得的经验用在新任务和新搭档上。</p></div></div>
+<div class="ambr-public-footer"><span></span><span>04 / 20</span></div>
+</section>
+        <section id="paper-mrpd" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 代表作 1 / 2</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">MRPD：面向 3D 点云的多模态鲁棒提示蒸馏</h2>
+              <p class="s-lead">训练期由图像、文本与 3D 三模态教师协同蒸馏几何鲁棒先验；推理期仅运行 3D 学生与学习提示，零额外多模态开销。</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">AAAI 2026</span><span class="tag vermilion">共一排一</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_mrpd.png" data-zcap="MRPD：面向 3D 点云的多模态鲁棒提示蒸馏 — 图 2（AAAI '26）：训练三模态教师蒸馏 → 推理单分支 3D 提示">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_mrpd.png" alt="MRPD：面向 3D 点云的多模态鲁棒提示蒸馏" /></div>
+                <div class="fig-foot">
+                  <span>图 2（AAAI '26）：训练三模态教师蒸馏 → 推理单分支 3D 提示</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>标准 3D 对抗训练（ModelNet40 8 类扰动均值）</span><span class="v">65.89%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:65.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>MRPD（单分支 3D 提示推理）</span><span class="v">72.58% (+6.69 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:72.6%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>科学瓶颈：</strong> 3D 对抗训练易损伤干净精度，而推理期运行 VLM 多视图渲染与编码开销过高。</p><p class="prose"><strong>核心机制：</strong> 仅在训练期耦合图像/文本/3D 教师正则化紧凑 3D 提示，覆盖 PointNet、DGCNN 与 PointBERT 骨干。</p><p class="prose"><strong>在研延伸 I-MRPD：</strong> 探索跨 ULIP-2 与 Uni3D 骨干的属性锚定可解释提示迁移。</p></div>
+                <div class="role-box"><strong>已核实个人分工：</strong> 共同第一作者（排一）。共同设计跨模态提示蒸馏框架，主导核心鲁棒实验并执笔论文。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>Gu et al., AAAI 2026 · DOI: <a href="https://doi.org/10.1609/aaai.v40i6.42429" target="_blank">10.1609/aaai.v40i6.42429</a> · arXiv:2511.21574 · 直接支撑博士第二阶段参数化提示蒸馏。</div><div class="mono" style="font-weight:600;">05 / 20</div></div>
+        </section>
+        <section id="paper-dmmpt" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 代表作 2 / 2</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">DMMPT：面向少样本 3D 点云的动态多模态提示微调</h2>
+              <p class="s-lead">在全 40 类 4-shot 极端少样本条件下，用轻量视觉语言引导的动态提示生成器替代静态手工模板，冻结预训练骨干参数。</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">ECAI 2024</span><span class="tag vermilion">独立第一作者</span><span class="tag sage">Patent CN119399577B</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_dmmpt.png" data-zcap="DMMPT：面向少样本 3D 点云的动态多模态提示微调 — 图 2（ECAI '24）：实例自适应多模态提示生成架构">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_dmmpt.png" alt="DMMPT：面向少样本 3D 点云的动态多模态提示微调" /></div>
+                <div class="fig-foot">
+                  <span>图 2（ECAI '24）：实例自适应多模态提示生成架构</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>PointCLIPV2（静态模板 · 全 40 类 4-Shot）</span><span class="v">78.9%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:78.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>DMMPT（动态实例提示）</span><span class="v">88.5% (+9.6 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:88.5%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>科学瓶颈：</strong> 稀疏点云投影受姿态遮挡影响显著，静态提示欠拟合而全量微调极易过拟合 4-shot 噪声。</p><p class="prose"><strong>授权专利：</strong> 获国家发明专利 <span class="mono">CN119399577B</span>（2025-11-11 授权，学生第一发明人）。</p><p class="prose"><strong>与博士课题衔接：</strong> 证明紧凑条件化模块可高效特化冻结共享主干，是博士「主干 + 胶囊」的参数化前身。</p></div>
+                <div class="role-box"><strong>已核实个人分工：</strong> 独立第一作者。独立构思动态提示生成机制，完成全套少样本实验并撰写初稿（经庞舒超教授推荐信核实）。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>Gu et al., ECAI 2024 · DOI: <a href="https://doi.org/10.3233/FAIA240559" target="_blank">10.3233/FAIA240559</a> · Patent CN119399577B.</div><div class="mono" style="font-weight:600;">06 / 20</div></div>
+        </section>
+        <section id="paper-ciard" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 对抗鲁棒蒸馏</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">CIARD：循环迭代对抗鲁棒蒸馏</h2>
+              <p class="s-lead">以「固定干净教师 + 循环刷新鲁棒教师」双参考监督，缓解对抗蒸馏中干净精度与鲁棒精度此消彼长的矛盾。</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">ICCV 2025</span><span class="tag">第四作者</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_ciard.png" data-zcap="CIARD：循环迭代对抗鲁棒蒸馏 — 图 2（ICCV '25）：双教师循环迭代蒸馏框架">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_ciard.png" alt="CIARD：循环迭代对抗鲁棒蒸馏" /></div>
+                <div class="fig-foot">
+                  <span>图 2（ICCV '25）：双教师循环迭代蒸馏框架</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>MTARD 基线 · 干净精度（CIFAR-10 ResNet-18）</span><span class="v">87.36%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:87.4%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>CIARD · 干净精度（+1.51 pp）</span><span class="v">88.87%</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:88.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>FGSM 鲁棒精度（MTARD 61.20% → CIARD）</span><span class="v">61.88% (+0.68 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:61.9%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>核心机制：</strong> 随学生容量演进周期刷新鲁棒教师，同时用固定干净教师锚定特征分布，抑制干净精度滑坡。</p><p class="prose"><strong>对持续演化的启示：</strong> 双参考锚定机制对博士阶段平衡「旧任务保留」与「新专长习得」具有直接方法借鉴。</p></div>
+                <div class="role-box"><strong>已核实个人分工（四作）：</strong> 主导核心代码实现与多攻击基准评测实验，参与方法迭代与论文撰写。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>ICCV 2025 · DOI: <a href="https://doi.org/10.1109/ICCV51701.2025.00040" target="_blank">10.1109/ICCV51701.2025.00040</a>.</div><div class="mono" style="font-weight:600;">07 / 20</div></div>
+        </section>
+        <section id="paper-quest" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 量化条件偏移审计</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">QuEST：量化条件触发的模型行为偏移审计</h2>
+              <p class="s-lead">揭示模型在全精度测试中几乎毫无异常，但部署期 INT8 量化后条件安全行为剧烈偏移——说明单一状态评估存在盲区。</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">IEEE T-IFS 2026</span><span class="tag">第四作者</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_quest.png" data-zcap="QuEST：量化条件触发的模型行为偏移审计 — QuEST（IEEE T-IFS '26）：全精度与量化部署条件偏移对比">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_quest.png" alt="QuEST：量化条件触发的模型行为偏移审计" /></div>
+                <div class="fig-foot">
+                  <span>QuEST（IEEE T-IFS '26）：全精度与量化部署条件偏移对比</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>全精度（FP32）干净精度</span><span class="v">95.02%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:95.0%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head "><span>量化后（INT8）干净精度（仅降 0.10 pp）</span><span class="v">94.92%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:94.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>量化后激活的条件安全探针 ASR</span><span class="v">98.19%</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:98.2%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>评测启示：</strong> 上游单一环境检查通过，并不能保证模型在下游压缩或状态转换后依然可靠。</p><p class="prose"><strong>与博士课题衔接：</strong> 促使我们在博士实验中坚持换搭档、跨布局等条件偏移盲测。</p></div>
+                <div class="role-box"><strong>已核实个人分工（四作）：</strong> 主导代码实现及全精度与量化条件偏移对照实验。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>IEEE Trans. Information Forensics & Security, Vol. 21, pp. 2962–2977 · DOI: <a href="https://doi.org/10.1109/TIFS.2026.3671079" target="_blank">10.1109/TIFS.2026.3671079</a>.</div><div class="mono" style="font-weight:600;">08 / 20</div></div>
+        </section>
+        <section id="paper-dream" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 多环境智能体安全</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">DREAM：面向多环境智能体链路的动态红队评测</h2>
+              <p class="s-lead">跟踪工具调用智能体在跨环境调用链中的状态传递与级联风险，衡量其在多环境切换中的上下文隔离能力。</p>
+            </div>
+            <div class="head-tags"><span class="tag vermilion">arXiv:2512.19016v2</span><span class="tag">第二作者</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_dream.png" data-zcap="DREAM：面向多环境智能体链路的动态红队评测 — DREAM 框架：跨环境状态传播链与动态评分机制">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_dream.png" alt="DREAM：面向多环境智能体链路的动态红队评测" /></div>
+                <div class="fig-foot">
+                  <span>DREAM 框架：跨环境状态传播链与动态评分机制</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>损害缓解得分（12 模型表 4 均值）</span><span class="v">63.07 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:63.1%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>上下文隔离得分（12 模型均值）</span><span class="v">50.74 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:50.7%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>综合防御得分（12 模型均值）</span><span class="v">45.69 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:45.7%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>核心发现：</strong> 单步看似无害的工具调用在跨环境边界传递中间状态时引发级联越权，主流大模型平均隔离仅 50.74。</p><p class="prose"><strong>与博士课题衔接：</strong> 直接支撑多智能体跨步骤交接误差传播的建模与评测。</p></div>
+                <div class="role-box"><strong>已核实个人分工（v2 论文二作）：</strong> 共同提出跨环境动态评测概念并协助推进方法与实验设计。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>arXiv preprint: <a href="https://arxiv.org/abs/2512.19016" target="_blank">arXiv:2512.19016v2</a> · 三项指标均为表 4 的 12 个大模型均值。</div><div class="mono" style="font-weight:600;">09 / 20</div></div>
+        </section>
+        <section id="paper-squirl" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 技能库运行时防护</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">SQUIRL：工具智能体技能演化运行时防护</h2>
+              <p class="s-lead">离线构建安全技能库，运行时在智能体执行或修订工具调用前检索相关规则，兼顾安全拦截与任务可用性。</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">双盲匿名在投</span><span class="tag sage">技能索引核心重构</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_squirl.png" data-zcap="SQUIRL：工具智能体技能演化运行时防护 — 图 2：离线技能库构建与运行时检索拦截流程">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_squirl.png" alt="SQUIRL：工具智能体技能演化运行时防护" /></div>
+                <div class="fig-foot">
+                  <span>图 2：离线技能库构建与运行时检索拦截流程</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>Model-based CoT（同底座 GPT-5.2 开发集）</span><span class="v">278 / 400 (69.5%)</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:69.5%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head "><span>GuardAgent 基线</span><span class="v">318 / 400 (79.5%)</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:79.5%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>SQUIRL（团队完整系统）</span><span class="v">351 / 400 (87.75%)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:87.8%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>我解决的工程瓶颈：</strong> 离线初始化约 <strong>47,000 条安全知识记录</strong>时，原顺序处理耗时极长且中断后无法续跑。</p><p class="prose"><strong>个人重构方案：</strong> 重构为可复用语义向量索引、候选召回、断点恢复与结构化日志管线。</p></div>
+                <div class="role-box"><strong>严格分工边界：</strong> 个人贡献聚焦约 4.7 万条记录的离线语义索引与容错重构；351/400 为团队完整系统开发集评测结果。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>双盲匿名在投稿件 · 直接支撑博士第一阶段的有界技能检索基础设施。</div><div class="mono" style="font-weight:600;">10 / 20</div></div>
+        </section>
+        <section id="paper-e2at" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 具身多模态安全</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">E²AT：基于动态联合优化的具身多模态越狱防御</h2>
+              <p class="s-lead">结合视觉投影层对抗训练与动态联合多模态优化（DJMO），在主流 MLLM 基准与实体机械臂上大幅压降越狱成功率。</p>
+            </div>
+            <div class="head-tags"><span class="tag vermilion">arXiv:2503.04833v3</span><span class="tag">第二作者</span><span class="tag sage">JetCobot</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_e2at.png" data-zcap="E²AT：基于动态联合优化的具身多模态越狱防御 — 图 2（E²AT）：视觉投影对抗训练 + 动态联合权重优化">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_e2at.png" alt="E²AT：基于动态联合优化的具身多模态越狱防御" /></div>
+                <div class="fig-foot">
+                  <span>图 2（E²AT）：视觉投影对抗训练 + 动态联合权重优化</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ 点击放大原图</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head warn"><span>LLaVA-1.5-7B 越狱率 W-ASR（防御前）</span><span class="v">0.452</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:45.2%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>LLaVA-1.5-7B + E²AT（防御后）</span><span class="v">0.054</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:5.4%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>Bunny-4B 越狱率（0.266 → E²AT 防御后）</span><span class="v">0.002</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:1.5%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>核心机制：</strong> 在视觉投影与语言表征空间动态平衡恶意拒止与正常对话效用损失。</p><p class="prose"><strong>物理具身验证：</strong> 在实体 <strong>JetCobot</strong> 机械臂场景验证对危险物理抓取/放置指令的有效拒止。</p></div>
+                <div class="role-box"><strong>已核实个人分工（二作）：</strong> 第二作者合作研究，直接支撑博士第三阶段具身操作安全与迁移。</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>arXiv preprint: <a href="https://arxiv.org/abs/2503.04833" target="_blank">arXiv:2503.04833v3</a> · 连接多模态鲁棒性与物理具身机器人操作。</div><div class="mono" style="font-weight:600;">11 / 20</div></div>
+        </section>
+    <section id="research-more" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · 学术研究 · 3D 几何广度与形式化严谨性</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill on" data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">非参数 3D 语义分割、3DGS 水印与 Lean 4 定理形式化</h2>
+          <p class="s-lead">覆盖大尺度三维点云表示、生成式三维版权保护以及机器可检形式化证明的互补积累。</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card" style="justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker-xs" style="margin:0;">PRCV 2024 · 第四作者</span>
+                <a href="https://doi.org/10.1007/978-981-97-8508-7_29" target="_blank" class="mono" style="font-size:11.5px; color:var(--oxford); text-decoration:none;">DOI ↗</a>
+              </div>
+              <div class="serif h3-ed" style="margin-top:4px;">TriEn-Net：轻量非参数大尺度点云分割</div>
+            </div>
+            <div class="fig-card" style="flex:1; padding:10px; box-shadow:none;" data-zoom="./phd-portfolio-assets/fig_triennet.png" data-zcap="TriEn-Net (PRCV 2024, Fig. 1)">
+              <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_triennet.png" alt="TriEn-Net" /></div>
+            </div>
+            <div class="bench-panel" style="padding:10px 14px; gap:7px;">
+              <div class="bench-item">
+                <div class="bench-head ours"><span>SemanticKITTI mIoU (1.57M params vs. RangeNet++ 50M)</span><span class="v">57.8%</span></div>
+                <div class="bar-track"><div class="bar-fill ours" style="--w-pct:57.8%;"></div></div>
+              </div>
+              <div class="bench-item">
+                <div class="bench-head ours"><span>S3DIS Area-5 mIoU (0.63M params)</span><span class="v">66.0%</span></div>
+                <div class="bar-track"><div class="bar-fill ours" style="--w-pct:66.0%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px; min-height:0;">
+            <div class="card" style="gap:10px;">
+              <div class="kicker-xs">匿名在投 · 合作作者</div>
+              <div class="serif h3-ed">CAMEL：联合版权生成式 3D 高斯泼溅水印</div>
+              <p class="prose">基于 <span class='mono'>G-COANet</span> 与消息课程学习的端到端生成式 3DGS 水印方案。</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                <span class="tag oxford">100.0% 32-bit Acc</span>
+                <span class="tag oxford">68.30 dB PSNR (LGM)</span>
+                <span class="tag">0.48 s / msg</span>
+              </div>
+            </div>
+
+            <div class="card card-sage" style="flex:1; justify-content:space-between; gap:10px;">
+              <div>
+                <div class="kicker-xs sage">形式化证明 · 开源贡献与本科毕设</div>
+                <div class="serif h3-ed">Lean 4 电路下界形式化与自动定理证明</div>
+                <ul class="ed-list" style="margin-top:8px;">
+                  <li><strong>4 个已合并 Lean 4 PR (<span class="mono">eminentgu</span>):</strong> 在 <span class='mono'>open-goat/pequalnp-proofs</span>（232★）完成单调电路与受限图下界引理形式化。</li>
+                  <li><strong>南理工本科毕业论文（2025）：</strong> <em>基于大语言模型的自动定理证明研究</em>——用内核验证严格解耦候选生成与逻辑验收。</li>
+                </ul>
+              </div>
+              <div style="font-size:13px; color:var(--sage); font-weight:600;">
+                → 直接支撑博士第一阶段的独立验证器技能准入门控设计。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>以上完成第一部分（学术研究详述）· 接下来进入第二部分：产业与生产系统（第 13–16 页）。</div><div class="mono" style="font-weight:600;">12 / 20</div></div>
+    </section>
+    <section id="sys-amber" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>公开产品介绍</p><h2>AMBR · MIA 企业智能体</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>增长</h3><p>提供搜索可见度、内容制作、市场洞察等营销服务。</p></div><div class="ambr-public-card"><h3>管理</h3><p>MIA OS 支持智能体工作流，NEX 管理目标，Buddy 协助个人完成工作。</p></div><div class="ambr-public-card"><h3>安全</h3><p>提供智能体使用监督、审计和安全咨询。</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>13 / 20</span></div>
+</section>
+    <section id="sys-mia-nex" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>企业目标管理</p><h2>MIA NEX</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>计划</h3><p>将企业目标转化为计划和任务卡。</p></div><div class="ambr-public-card"><h3>分配</h3><p>在共享工作区跟踪负责人、截止时间和任务状态。</p></div><div class="ambr-public-card"><h3>审核</h3><p>跟进交接，随进度调整计划并提交审批。</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>14 / 20</span></div>
+</section>
+    <section id="sys-novoai" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>03 · 产业系统 · NOVOAI</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill " data-jump="5">02 学术</button><button class="chap-pill on" data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">NOVOAI：Clerk–Auditor 双智能体保单条款核验</h2>
+          <p class="s-lead">面向香港 100+ 页医疗保单落地生产级双智能体核验流程，将候选结论生成与原始条款独立审计彻底解耦。</p>
+        </div>
+        <div class="head-tags">
+          <span class="tag oxford">LLM 全栈实习生 · 2025.10 – 2026.04</span>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div style="display:grid; grid-template-columns:0.78fr 1.62fr; gap:24px; flex:1; min-height:0;">
+          <div class="card" style="justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="./phd-portfolio-assets/novoai_logo.png" alt="NOVOAI" style="width:40px; height:40px;" />
+              <div class="serif" style="font-size:24px; font-weight:700;">NOVOAI</div>
+            </div>
+            <div>
+              <div class="serif" style="font-size:62px; font-weight:700; line-height:1; color:var(--oxford);">100+</div>
+              <div style="font-size:15.5px; font-weight:600; margin-top:8px;">单份生产级医疗保单条款页数</div>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:14px;">
+              <p class="prose"><strong>核心工程洞见：</strong> 单智能体自我反思容易继承初次检索盲区；基于原文条款的信息隔离审计才能拦截隐性遗漏。</p>
+            </div>
+          </div>
+
+          <div class="card" style="justify-content:space-between; gap:18px;">
+            <div class="kicker-xs">个人交付模块 · 解耦条款级核验管线</div>
+            <div class="grid-3" style="flex:1;">
+              <div style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--ink-3);">STEP 01</div>
+                <div class="serif" style="font-size:19px; font-weight:700;">1. 原始保单条款</div>
+                <p class="prose" style="font-size:13.6px;">从 100+ 页长文档中精准定位保障责任、除外免责与前置限定原文。</p>
+              </div>
+              <div style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--oxford);">STEP 02</div>
+                <div class="serif" style="font-size:19px; font-weight:700;">2. Clerk 抽取智能体</div>
+                <p class="prose" style="font-size:13.6px;">基于检索片段起草结构化理赔结论与候选条款解释。</p>
+              </div>
+              <div style="background:var(--sage-soft); border:1.5px solid var(--sage); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--sage);">STEP 03</div>
+                <div class="serif" style="font-size:19px; font-weight:700; color:var(--sage);">3. 独立 Auditor 审计</div>
+                <p class="prose" style="font-size:13.6px;">逐条比对原始保单原文证据，拦截幻觉并输出可复核依据。</p>
+              </div>
+            </div>
+
+            <div class="role-box">
+              <strong>向博士实验方法的直接迁移：</strong>
+              直接指导博士第一阶段的<strong>独立留出集验证门控</strong>——防止下游误读导致的错误返工污染上游正常技能胶囊。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>LLM 全栈实习生 · 生产级医疗保险 AI 核验系统 · 严格限定于本人实际实现模块。</div><div class="mono" style="font-weight:600;">15 / 20</div></div>
+    </section>
+    <section id="sys-other" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>03 · 产业系统 · 评测纪律与多模态工程</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill " data-jump="5">02 学术</button><button class="chap-pill on" data-jump="13">03 工作</button><button class="chap-pill " data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">喜马拉雅、WhisperCare 与立讯精密：评测纪律与系统落地</h2>
+          <p class="s-lead">早期三段工程与项目经历，夯实了盲听实验评测、真实噪声多模态交互及硬件预算约束的工程习惯。</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/ximalaya_logo.png" alt="Ximalaya" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="kicker-xs">2024.08 – 2024.11 · AI 数据开发实习生</div>
+              <div class="serif h3-ed">多语种语音质检与 MOS_Test 平台</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>负责多语种语音合成语料的音文对齐核查、降噪切分与说话人一致性筛选流水线。</li>
+                <li>搭建内部 <span class='mono'>MOS_Test</span> 盲听主观与客观评测平台，支撑受控模型对比。</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>研究迁移：</strong> 严格的盲测对照与训练前噪声轨迹清洗纪律。</div>
+          </div>
+
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <div style="height:28px; font-size:20px; font-weight:800; color:var(--oxford); margin-bottom:14px;">WhisperCare</div>
+              <div class="kicker-xs">技术负责人 · 4 人研发团队</div>
+              <div class="serif h3-ed">阿尔茨海默长者语音与记忆 RAG</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>主导面向认知障碍长者的怀旧对话原型整体架构与多模态算法落地。</li>
+                <li>针对长者口音微调 <span class='mono'>Whisper-large-v3</span>，结合情景记忆 RAG 实现个性化对话。</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>研究迁移：</strong> 高噪声真实交互下的端到端系统闭环落地能力。</div>
+          </div>
+
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/luxshare_logo.png" alt="Luxshare" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="kicker-xs">2024.05 – 2024.06 · 项目管理实习生</div>
+              <div class="serif h3-ed">可穿戴健康监测产品失效分析</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>协调智能手表健康监测模块的失效定位、回归测试跟踪与跨部门验收闭环。</li>
+                <li>强化了对端侧硬件资源、时延与预算边界的系统认知。</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>研究迁移：</strong> 在多智能体研究中坚持显式算力与成本核算。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>以上完成第二部分（产业系统详述）· 接下来进入第三部分：博士研究计划 RP（第 17–20 页）。</div><div class="mono" style="font-weight:600;">16 / 20</div></div>
+    </section>
+    <section id="proposal" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>博士研究计划</p><h2>什么时候需要专门的智能体？</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>反馈</h3><p>检验经过独立验收的修正，相比同样的错误诊断能否带来额外收益。</p></div><div class="ambr-public-card"><h3>存储</h3><p>比较成员专属流程与按任务检索规则的共享库。</p></div><div class="ambr-public-card"><h3>迁移</h3><p>测试陌生任务、独立执行和更换搭档。</p></div></div>
+<div class="ambr-public-footer"><span><a href="/documents/xianggu_research_proposal.pdf">研究计划 PDF</a></span><span>17 / 20</span></div>
+</section>
+    <section id="proposal-mechanism" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>04 · 博士研究计划 RP · 2 / 4 · 第一年核心机制</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill " data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill on" data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">第一阶段机制：公共主干（Common Trunk）+ 有界专长胶囊</h2>
+          <p class="s-lead">三大核心算子一图讲清：同快照反事实交接返工归因、冲突触发胶囊裂变、以及独立留出集效用准入门控。</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="card" style="flex:1; padding:16px 20px; justify-content:center;">
+          <svg viewBox="0 0 1220 315" style="width:100%; height:100%;">
+            <defs>
+              <marker id="arRP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A4B7C"/>
+              </marker>
+            </defs>
+
+            <!-- Col 1 -->
+            <rect x="4" y="10" width="368" height="294" rx="10" fill="#FAF9F5" stroke="#CEC7B8" stroke-width="1.5"/>
+            <text x="24" y="40" font-size="12" font-weight="700" fill="#1A4B7C" letter-spacing="0.8">1. 对称起点架构</text>
+
+            <rect x="24" y="58" width="328" height="68" rx="7" fill="#FFFFFF" stroke="#E5E0D5"/>
+            <text x="40" y="85" font-size="14.5" font-weight="700" fill="#141413">冻结底座 M₀ + 公共主干 C</text>
+            <text x="40" y="108" font-size="12.5" fill="#464540">沉淀全队通用的工具语法与全局不变量</text>
+
+            <rect x="24" y="144" width="156" height="140" rx="7" fill="#ECF2F9" stroke="#1A4B7C" stroke-width="1.5"/>
+            <text x="38" y="172" font-size="13.5" font-weight="700" fill="#1A4B7C">专长胶囊 S₁ (≤ B)</text>
+            <text x="38" y="198" font-size="12" fill="#464540">自主演化出的</text>
+            <text x="38" y="218" font-size="12" fill="#464540">任务前置条件与</text>
+            <text x="38" y="238" font-size="12" fill="#464540">交接核查清单</text>
+            <text x="38" y="266" font-size="11" font-weight="600" fill="#1A4B7C">服务任务簇 C₁</text>
+
+            <rect x="196" y="144" width="156" height="140" rx="7" fill="#EBF5F1" stroke="#1E5E4B" stroke-width="1.5"/>
+            <text x="210" y="172" font-size="13.5" font-weight="700" fill="#1E5E4B">专长胶囊 S₂ (≤ B)</text>
+            <text x="210" y="198" font-size="12" fill="#464540">从 K = 1 起步；</text>
+            <text x="210" y="218" font-size="12" fill="#464540">零人工角色标签</text>
+            <text x="210" y="238" font-size="12" fill="#464540">严格受限容量 B</text>
+            <text x="210" y="266" font-size="11" font-weight="600" fill="#1E5E4B">服务任务簇 C₂</text>
+
+            <line x1="376" y1="156" x2="416" y2="156" stroke="#1A4B7C" stroke-width="2.2" marker-end="url(#arRP)"/>
+
+            <!-- Col 2 -->
+            <rect x="424" y="10" width="372" height="294" rx="10" fill="#FFFFFF" stroke="#CEC7B8" stroke-width="1.5"/>
+            <text x="444" y="40" font-size="12" font-weight="700" fill="#B84A2E" letter-spacing="0.8">2. 反事实交接返工信号</text>
+
+            <rect x="444" y="58" width="150" height="86" rx="7" fill="#FAF9F5" stroke="#E5E0D5"/>
+            <text x="458" y="85" font-size="14" font-weight="700" fill="#141413">上游成员 A</text>
+            <text x="458" y="107" font-size="12.2" fill="#464540">交付产物 y_A</text>
+            <text x="458" y="129" font-size="11.5" font-weight="700" fill="#1E5E4B">本地自检：通过</text>
+
+            <line x1="598" y1="101" x2="620" y2="101" stroke="#1A4B7C" stroke-width="1.8" marker-end="url(#arRP)"/>
+
+            <rect x="626" y="58" width="150" height="86" rx="7" fill="#FBF0EC" stroke="#B84A2E"/>
+            <text x="640" y="85" font-size="14" font-weight="700" fill="#B84A2E">下游接手者 B</text>
+            <text x="640" y="107" font-size="12.2" fill="#464540">修正 y_A → y_A*</text>
+            <text x="640" y="129" font-size="11.5" font-weight="700" fill="#B84A2E">Δy = y_A* − y_A</text>
+
+            <rect x="444" y="164" width="332" height="120" rx="7" fill="#FAF9F5" stroke="#E5E0D5"/>
+            <text x="460" y="191" font-size="13.2" font-weight="700" fill="#141413">同交接快照四分支受控对照</text>
+            <text x="460" y="216" font-size="12.2" fill="#464540">(i) 仅自身轨迹　　　　(ii) 仅最终失败标记</text>
+            <text x="460" y="239" font-size="12.2" font-weight="700" fill="#1A4B7C">(iii) B 的具体修正差分 Δy（实验处理组）</text>
+            <text x="460" y="262" font-size="12.2" fill="#464540">(iv) 等长无关反馈对照 + B 误改反例</text>
+
+            <line x1="800" y1="156" x2="840" y2="156" stroke="#1A4B7C" stroke-width="2.2" marker-end="url(#arRP)"/>
+
+            <!-- Col 3 -->
+            <rect x="848" y="10" width="368" height="294" rx="10" fill="#EBF5F1" stroke="#1E5E4B" stroke-width="1.8"/>
+            <text x="868" y="40" font-size="12" font-weight="700" fill="#1E5E4B" letter-spacing="0.8">3. 干扰裂变与独立验证门控</text>
+
+            <rect x="868" y="58" width="328" height="102" rx="7" fill="#FFFFFF" stroke="#C2DED4"/>
+            <text x="884" y="86" font-size="14.2" font-weight="700" fill="#141413">干扰触发裂变（Fission）</text>
+            <text x="884" y="110" font-size="12.3" fill="#464540">仅当候选规则改进任务簇 C₁ 却导致 C₂</text>
+            <text x="884" y="130" font-size="12.3" fill="#464540">显著回退时，才触发胶囊受控分裂：</text>
+            <text x="884" y="150" font-size="12.5" font-weight="700" fill="#B84A2E">Conflict(C₁, C₂) &gt; τ_split</text>
+
+            <rect x="868" y="176" width="328" height="108" rx="7" fill="#FFFFFF" stroke="#C2DED4"/>
+            <text x="884" y="204" font-size="14.2" font-weight="700" fill="#141413">独立留出集净效用准入门控</text>
+            <text x="884" y="228" font-size="12.3" fill="#464540">拦截下游误改噪声；仅当留出净效用满足：</text>
+            <text x="884" y="253" font-size="14" font-weight="700" fill="#1A4B7C">ΔU_heldout − λ · Cost &gt; 0</text>
+            <text x="884" y="274" font-size="11.5" fill="#75736C">普适规则升入主干 C · 避免冗余膨胀</text>
+          </svg>
+        </div>
+
+        <div class="role-box">
+          <strong>双层递归自我改进（RSI）闭环：</strong>
+          第一层从交接返工中习得具体领域技能（如补齐日期边界）；第二层在固定评测流下优化「何时分裂、写入或裁剪技能」的元更新规则，以单位 Token 成本的持续多轮净收益检验。
+        </div>
+      </div>
+
+      <div class="s-foot"><div>将 SkillRevise 式技能修订闭环引入多智能体受控交接归因实验框架。</div><div class="mono" style="font-weight:600;">18 / 20</div></div>
+    </section>
+    <section id="proposal-experiments" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>04 · 博士研究计划 RP · 3 / 4 · 实验严谨性与可证伪性</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 总览</button><button class="chap-pill " data-jump="5">02 学术</button><button class="chap-pill " data-jump="13">03 工作</button><button class="chap-pill on" data-jump="17">04 博士计划</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./index.html">English</a>
+            <a class="mini-link" href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">四组严格等预算基线与三项决定性证伪实验</h2>
+          <p class="s-lead">固定底座模型、单步活跃上限 B、系统总存储 K·B 与算力预算，确保「专长化增益」可被实验直接证实或推翻。</p>
+        </div>
+        <div class="head-tags"><span class="tag sage">严格 K·B 等预算对照</span></div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card" style="justify-content:space-between; gap:12px;">
+            <div>
+              <div class="kicker-xs">四组等预算对照基线</div>
+              <div class="serif h3-ed">剥离容量红利与算力混杂</div>
+            </div>
+            <table class="ed-table" style="font-size:13.8px;">
+              <tbody>
+                <tr>
+                  <td style="width:12%;"><strong>B1</strong></td>
+                  <td><strong>单一共享技能库（Top-k ≤ B）</strong><div style="font-size:12.6px; color:var(--ink-3);">单通才从总容量为 K·B 的统一技能库中按步检索。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B2</strong></td>
+                  <td><strong>同构克隆团队 + 全局共享记忆</strong><div style="font-size:12.6px; color:var(--ink-3);">K 个成员共同读写同一份未分区的全局记忆池。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B3</strong></td>
+                  <td><strong>人工预设固定角色分工</strong><div style="font-size:12.6px; color:var(--ink-3);">手工编写 Planner / Executor / Reviewer 提示与分角色记忆。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B4</strong></td>
+                  <td><strong>无收敛一次性子智能体派生</strong><div style="font-size:12.6px; color:var(--ink-3);">按失败回合持续新建规则，不做干扰裂变与效用裁剪。</div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:12.8px; color:var(--ink-2);">
+              <strong>误归因反例测试：</strong> 专门保留「上游已正确、下游误读」反例，单列正常上游技能被误改回退率。
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div class="card card-tint" style="flex:1; justify-content:center;">
+              <div class="kicker-xs">证伪测试 1 · 能力可迁移性</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">清空历史后的独立测与换搭档测试</div>
+              <p class="prose" style="font-size:13.5px;">清空当次对话后，让胶囊 S_A 独立做新题并与陌生搭档协作。<strong>证伪判据：</strong>若收益仅在原组合存在，说明只学到了搭档默契而非可迁移个体专长。</p>
+            </div>
+
+            <div class="card card-warm" style="flex:1; justify-content:center;">
+              <div class="kicker-xs warm">证伪测试 2 · 互补分化度</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">跨生态位反事实胶囊互换</div>
+              <p class="prose" style="font-size:13.5px;">将胶囊 S_i 强行分配给任务簇 C_j（i ≠ j）。<strong>证伪判据：</strong>若非对角表现无显著下跌，说明胶囊只是冗余副本而非真正分化。</p>
+            </div>
+
+            <div class="card card-sage" style="flex:1; justify-content:center;">
+              <div class="kicker-xs sage">证伪测试 3 · 分区必要性</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">合并回退破坏测试（Merge-Back）</div>
+              <p class="prose" style="font-size:13.5px;">将演化后的全部专长胶囊 ⋃ S_k 重新合并回同一共享库并在上限 B 下重测；若精度明显下跌，即直接证明分区有效缓解了技能干扰。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>核心评测指标：留出任务成功率、下游返工修改量、旧任务保留率与额外推理 Token 成本。</div><div class="mono" style="font-weight:600;">19 / 20</div></div>
+    </section>
+    <section id="proposal-roadmap" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>顾翔 · 学术与研究作品集</span><a href="./顾翔 - 博士申请学术与研究作品集 (ZH).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>三年里程碑</p><h2>研究计划</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>第一年</h3><p>建立可重放的任务，检验经核验的反馈能否改善后续交付。</p></div><div class="ambr-public-card"><h3>第二年</h3><p>在等预算下比较记忆策略，测试迁移和遗忘。</p></div><div class="ambr-public-card"><h3>第三年</h3><p>更换模型并在公共基准复现，再根据结果决定拓展实验。</p></div></div>
+<div class="ambr-public-footer"><span><a href="/documents/xianggu_research_proposal.pdf">研究计划 PDF</a></span><span>20 / 20</span></div>
+</section>
+    </div>
+  </div>
+
+  <div class="pager" aria-label="Slide Navigation">
+    <button id="prevBtn" title="Previous (←)">‹</button>
+    <span id="pagerCount">01 / 20</span>
+    <button id="nextBtn" title="Next (→)">›</button>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="Expanded Figure" />
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--border); padding-top:10px;">
+        <span id="lightboxCap" style="font-size:13.5px; color:var(--ink-2);"></span>
+        <button class="mini-link" id="lbClose">关闭 [Esc]</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const pagerCount = document.getElementById('pagerCount');
+  const topFill = document.getElementById('topProgressFill');
+  let idx = 0;
+
+  const phone = window.matchMedia('(max-width: 760px)');
+  function fit() {
+    if (phone.matches) { stage.style.transform = ''; return; }
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / 1360, vh / 765);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + Math.max(0.25, scale).toFixed(4) + ')';
+  }
+
+  function show(n, updateAddress = true) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    if (phone.matches) window.scrollTo(0, 0);
+    const anchor = '#' + slides[idx].id;
+    if (updateAddress) history.replaceState(null, '', anchor);
+    const language = slides[idx].querySelector('[data-language]');
+    if (language) language.hash = anchor;
+    pagerCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    topFill.style.width = (((idx + 1) / slides.length) * 100).toFixed(2) + '%';
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', () => show(Number(el.dataset.jump) - 1));
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => {
+      lbImg.src = el.dataset.zoom;
+      lbCap.textContent = el.dataset.zcap || '';
+      lb.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { lb.classList.remove('open'); return; }
+    if (lb.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); show(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(idx - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    }
+  });
+
+  // Clean debounced wheel navigation
+  let wheelLock = false;
+  window.addEventListener('wheel', (e) => {
+    if (phone.matches || lb.classList.contains('open') || wheelLock) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) < 30) return;
+    wheelLock = true;
+    show(d > 0 ? idx + 1 : idx - 1);
+    setTimeout(() => { wheelLock = false; }, 340);
+  }, { passive: true });
+
+  window.addEventListener('resize', fit);
+  fit();
+  function openChapter() {
+    const aliases = { research: 'paper-mrpd', systems: 'sys-amber' };
+    const hash = location.hash.slice(1);
+    const chapter = aliases[hash] || hash;
+    show(Math.max(0, slides.findIndex(slide => slide.id === chapter)), false);
+  }
+  window.addEventListener('hashchange', openChapter);
+  openChapter();
+})();
+</script>
+</body>
+</html>

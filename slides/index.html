@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xiang Gu — PhD Academic & Research Portfolio</title>
+  <style>
+:root {
+  --paper: #FAF9F5;
+  --paper-deep: #F1EDE4;
+  --surface: #FFFFFF;
+  --ink: #141413;
+  --ink-2: #464540;
+  --ink-3: #75736C;
+  --border: #E5E0D5;
+  --border-strong: #CEC7B8;
+  --oxford: #1A4B7C;
+  --oxford-soft: #ECF2F9;
+  --vermilion: #B84A2E;
+  --vermilion-soft: #FBF0EC;
+  --sage: #1E5E4B;
+  --sage-soft: #EBF5F1;
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 10px 28px -12px rgba(20, 20, 19, 0.08);
+  --serif-en: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --serif-zh: "Songti SC", "STSong", "Noto Serif SC", "Iowan Old Style", Georgia, serif;
+  --sans-en: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --sans-zh: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --w: 1360px;
+  --h: 765px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.lang-en { font-family: var(--sans-en); }
+body.lang-zh { font-family: var(--sans-zh); }
+body.lang-en .serif { font-family: var(--serif-en); }
+body.lang-zh .serif { font-family: var(--serif-zh); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Hairline Top Progress Track */
+.top-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(20, 20, 19, 0.06);
+  z-index: 120;
+}
+
+.top-progress-fill {
+  height: 100%;
+  width: 5%;
+  background: linear-gradient(90deg, var(--oxford), var(--vermilion));
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Full-Viewport Centered Responsive Stage */
+.deck-viewport {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.deck-stage {
+  width: var(--w);
+  height: var(--h);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Individual Slide */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--w);
+  height: var(--h);
+  padding: 28px 54px 30px 54px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.slide.cover-slide {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(26, 75, 124, 0.085) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.slide.active {
+  display: flex;
+  animation: slideEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle Integrated Editorial Running Bar */
+.runbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.runbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.runbar-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.runbar-chapters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chap-pill {
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chap-pill:hover { color: var(--ink); background: rgba(20, 20, 19, 0.05); }
+.chap-pill.on { color: var(--oxford); background: var(--oxford-soft); font-weight: 600; }
+
+.runbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-link {
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-link:hover { border-color: var(--oxford); color: var(--oxford); }
+
+/* Slide Title Block */
+.s-head {
+  flex-shrink: 0;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.s-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+body.lang-zh .s-title { font-size: 30px; letter-spacing: -0.01em; }
+
+.s-lead {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.46;
+  color: var(--ink-2);
+  max-width: 960px;
+}
+
+.head-tags {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag.oxford { background: var(--oxford-soft); color: var(--oxford); }
+.tag.vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+.tag.sage { background: var(--sage-soft); color: var(--sage); }
+
+/* Main Slide Body */
+.s-body {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 0 12px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Footer */
+.s-foot {
+  flex-shrink: 0;
+  height: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.s-foot a { color: var(--oxford); text-decoration: none; }
+.s-foot a:hover { text-decoration: underline; }
+
+/* Modern Elevated Editorial Cards (Bento Primitives) */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.card-tint { background: var(--oxford-soft); border-color: #C7D8EB; }
+.card-warm { background: var(--vermilion-soft); border-color: #EBCBC0; }
+.card-sage { background: var(--sage-soft); border-color: #C2DED4; }
+
+.kicker-xs {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxford);
+  margin-bottom: 6px;
+}
+
+.kicker-xs.warm { color: var(--vermilion); }
+.kicker-xs.sage { color: var(--sage); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Paper Editorial Spread */
+.paper-spread {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.44fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.fig-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px 12px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  cursor: zoom-in;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fig-card:hover { border-color: var(--oxford); box-shadow: 0 12px 30px -10px rgba(26, 75, 124, 0.16); }
+
+.fig-img-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fig-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.fig-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.analysis-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Animated Proportional Benchmark Bars */
+.bench-panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bench-item { display: flex; flex-direction: column; gap: 4px; }
+.bench-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink-2); gap: 8px; }
+.bench-head .v { font-family: var(--mono); color: var(--ink); white-space: nowrap; }
+.bench-head.ours span:first-child, .bench-head.ours .v { color: var(--oxford); }
+.bench-head.warn span:first-child, .bench-head.warn .v { color: var(--vermilion); }
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: var(--w-pct, 0%);
+  background: #9B9890;
+  transform-origin: left center;
+}
+
+.slide.active .bar-fill {
+  animation: growBar 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.bar-fill.ours { background: linear-gradient(90deg, var(--oxford), #2C67A4); }
+.bar-fill.warn { background: linear-gradient(90deg, var(--vermilion), #D46548); }
+
+/* Verified Personal Role Ribbon */
+.role-box {
+  background: var(--sage-soft);
+  border-left: 3.5px solid var(--sage);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.role-box strong { color: var(--sage); font-weight: 700; }
+
+/* Clean Typography Helpers */
+.h3-ed { font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 6px; }
+.prose { font-size: 14.2px; line-height: 1.54; color: var(--ink-2); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.ed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ed-list li { position: relative; padding-left: 14px; }
+.ed-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--oxford);
+}
+
+.ed-list li strong { color: var(--ink); font-weight: 600; }
+
+/* Clean Editorial Table */
+.ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+
+.ed-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 8px 10px;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.ed-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  vertical-align: top;
+  line-height: 1.42;
+}
+
+.ed-table td strong { color: var(--ink); font-weight: 600; }
+.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+.clickable-row:hover td { background: var(--oxford-soft); }
+.jump-col { text-align: right; font-family: var(--mono); font-weight: 700; color: var(--oxford) !important; white-space: nowrap; }
+
+/* Whisper-Quiet Floating Pager */
+.pager {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(20, 20, 19, 0.78);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.32;
+  transition: opacity 0.18s ease;
+  z-index: 150;
+  user-select: none;
+}
+
+.pager:hover { opacity: 0.98; }
+
+.pager button {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.pager button:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 19, 0.86);
+  backdrop-filter: blur(8px);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-box {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 22px 26px;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: default;
+}
+
+.lightbox-box img { max-width: 86vw; max-height: 75vh; object-fit: contain; }
+
+/* Print / 16:9 Vector PDF Export */
+@page {
+  size: 1360px 765px;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 1360px;
+    height: auto;
+    overflow: visible !important;
+    background: var(--paper) !important;
+  }
+  .top-progress, .pager, .lightbox, .runbar-right, .zoom-lbl { display: none !important; }
+  .deck-viewport { width: 1360px; height: auto; position: static !important; display: block; overflow: visible !important; }
+  .deck-stage { width: 1360px !important; height: auto !important; position: static !important; left: 0 !important; top: 0 !important; transform: none !important; overflow: visible !important; }
+  .slide {
+    position: relative !important;
+    display: flex !important;
+    width: 1360px !important;
+    height: 765px !important;
+    page-break-after: always;
+    break-after: page;
+    animation: none !important;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .bar-fill { animation: none !important; transform: none !important; }
+}
+</style>
+<link rel="stylesheet" href="./mobile.css" />
+
+<style>
+.ambr-public-slide {gap:34px;padding:54px 68px 42px}
+.ambr-public-meta,.ambr-public-footer {display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#264961}
+.ambr-public-meta {border-bottom:1px solid #b5c8d4;padding-bottom:16px}
+.ambr-public-title p {margin:0 0 10px;color:#456476;font-size:21px}
+.ambr-public-title h2 {margin:0;font-size:58px;line-height:1.15;letter-spacing:-.025em}
+.ambr-public-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ambr-public-card {border-top:2px solid #66879b;padding:20px;background:#eaf1f5}
+.ambr-public-card h3 {margin:0 0 8px;font-size:23px;color:#173a51}
+.ambr-public-card p {margin:0;font-size:19px;line-height:1.5}
+.ambr-public-footer {margin-top:auto;padding-top:12px;border-top:1px solid #b5c8d4}
+@media screen and (max-width:700px) {.ambr-public-slide {padding:24px 18px;gap:20px}.ambr-public-title h2{font-size:32px}.ambr-public-grid {grid-template-columns:1fr}.ambr-public-card p{font-size:15px}}
+</style>
+</head>
+<body class="lang-en">
+  <div class="top-progress"><div class="top-progress-fill" id="topProgressFill"></div></div>
+
+  <div class="deck-viewport">
+    <div class="deck-stage" id="stage">
+
+    <section id="top" class="slide ambr-public-slide active">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Research portfolio</p><h2>Xiang Gu</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Research</h3><p>LLM agent learning, evaluation and robust 3D perception.</p></div><div class="ambr-public-card"><h3>Background</h3><p>MSc in Data Science at HKU. Research experience across academic and industry projects.</p></div></div>
+<div class="ambr-public-footer"><span></span><span>01 / 20</span></div>
+</section>
+    <section id="tldr" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>01 · Executive TL;DR · Academic Research</span></div>
+          <div class="runbar-chapters"><button class="chap-pill on" data-jump="1">01 TL;DR</button><button class="chap-pill " data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">Academic Research Overview</h2>
+          <p class="s-lead">Studying parameter-efficient 3D multimodal adaptation and multi-environment agent safety with strictly verified personal boundaries.</p>
+        </div>
+        <div class="head-tags">
+          <span class="tag oxford">AAAI '26 · ECAI '24 · ICCV '25 · T-IFS '26 · PRCV '24</span>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3" style="flex:none;">
+          <div class="card" style="padding:20px 24px;">
+            <div class="kicker-xs">Peer-Reviewed Venues</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--ink);">5</div>
+            <p class="prose" style="margin-top:8px;">AAAI 2026, ECAI 2024, ICCV 2025, IEEE T-IFS 2026 (Vol. 21) & PRCV 2024.</p>
+          </div>
+          <div class="card card-tint" style="padding:20px 24px;">
+            <div class="kicker-xs">Lead-Author Anchors</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--oxford);">2</div>
+            <p class="prose" style="margin-top:8px;">Co-First (1st listed) at AAAI 2026 (MRPD); Sole First Author at ECAI 2024 (DMMPT).</p>
+          </div>
+          <div class="card" style="padding:20px 24px;">
+            <div class="kicker-xs warm">Preprints, Patent & Formal</div>
+            <div class="serif" style="font-size:50px; font-weight:700; line-height:1.05; color:var(--ink);">4 + 1</div>
+            <p class="prose" style="margin-top:8px;">DREAM, SQUIRL, E²AT, CAMEL + Granted Patent CN119399577B + 4 Lean 4 PRs.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card clickable-row" data-jump="5" style="flex-direction:row; align-items:center; gap:22px; justify-content:flex-start;">
+            <div style="background:#1E293B; padding:14px 18px; border-radius:10px; flex-shrink:0;">
+              <img src="./phd-portfolio-assets/aaai_logo.png" alt="AAAI 2026" style="height:56px; display:block;" />
+            </div>
+            <div>
+              <div class="kicker-xs">Flagship Study 1 · Slide 05</div>
+              <div class="serif h3-ed">AAAI 2026 · MRPD (Co-1st)</div>
+              <p class="prose">Tri-modal training-time prompt distillation into a lightweight 3D-only student: <strong>72.58%</strong> vs. 65.89% AT (<strong>+6.69 pp</strong> across 8 corruptions).</p>
+            </div>
+          </div>
+
+          <div class="card clickable-row" data-jump="6" style="flex-direction:row; align-items:center; gap:22px; justify-content:flex-start;">
+            <div style="padding:8px 4px; flex-shrink:0;">
+              <img src="./phd-portfolio-assets/ecai_logo.png" alt="ECAI 2024" style="height:54px; object-fit:contain; display:block;" />
+            </div>
+            <div>
+              <div class="kicker-xs">Flagship Study 2 · Slide 06</div>
+              <div class="serif h3-ed">ECAI 2024 · DMMPT (Sole 1st + Patent)</div>
+              <p class="prose">VLM-guided dynamic prompt tuning for 40-class 4-shot 3D point clouds: <strong>88.5%</strong> vs. PointCLIPV2 78.9% (<strong>+9.6 pp</strong>); Patent granted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>Open-source & formal proof: 62★ personal repositories · 4 merged Lean 4 PRs in open-goat/pequalnp-proofs (232★).</div><div class="mono" style="font-weight:600;">02 / 20</div></div>
+    </section>
+    <section id="industry" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Agent workflows and verification</p><h2>Industry research</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>AMBR</h3><p>AI Research Intern. MIA is AMBR’s enterprise AI offering for growth, management and security.</p></div><div class="ambr-public-card"><h3>NOVOAI</h3><p>LLM Full-Stack Intern. Worked on insurance policy analysis and evidence review.</p></div><div class="ambr-public-card"><h3>Ximalaya</h3><p>AI Data Development Intern. Worked on speech data and listening tests.</p></div><div class="ambr-public-card"><h3>Luxshare</h3><p>Project Management Intern. Worked on testing and acceptance.</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>03 / 20</span></div>
+</section>
+    <section id="roadmap" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>From perception to agent learning</p><h2>Research trajectory</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Perception</h3><p>Investigate adaptation and robustness in 3D recognition.</p></div><div class="ambr-public-card"><h3>Evidence</h3><p>Design independent checks for outputs used in a larger workflow.</p></div><div class="ambr-public-card"><h3>Learning</h3><p>Test whether agents can apply lessons from handoffs to new tasks and partners.</p></div></div>
+<div class="ambr-public-footer"><span></span><span>04 / 20</span></div>
+</section>
+        <section id="paper-mrpd" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Flagship 1 / 2</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">MRPD: Multimodal Robust Prompt Distillation for 3D Point Clouds</h2>
+              <p class="s-lead">Distills tri-modal semantic and geometric priors during training; inference runs only the 3D student and learned prompts.</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">AAAI 2026</span><span class="tag vermilion">Co-1st (1st Listed)</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_mrpd.png" data-zcap="MRPD: Multimodal Robust Prompt Distillation for 3D Point Clouds — Fig. 2 (AAAI '26): Tri-modal training teachers → 3D-only prompt inference">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_mrpd.png" alt="MRPD: Multimodal Robust Prompt Distillation for 3D Point Clouds" /></div>
+                <div class="fig-foot">
+                  <span>Fig. 2 (AAAI '26): Tri-modal training teachers → 3D-only prompt inference</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>3D Adversarial Training (8 ModelNet40 Corruptions)</span><span class="v">65.89%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:65.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>MRPD (3D-Only Prompt Inference)</span><span class="v">72.58% (+6.69 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:72.6%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Core Bottleneck:</strong> Adversarial training degrades 3D clean accuracy, while runtime VLMs incur heavy multi-view rendering cost.</p><p class="prose"><strong>Mechanism:</strong> Couples Image, Text, and 3D teachers strictly during training to regularize compact 3D student prompts across PointNet, DGCNN & PointBERT.</p><p class="prose"><strong>Ongoing I-MRPD:</strong> Attribute-anchored interpretable prompt transfer across ULIP-2 and Uni3D.</p></div>
+                <div class="role-box"><strong>Verified Personal Role:</strong> Co-first author (1st listed with Liming Lu). Co-designed distillation architecture, executed primary robustness experiments, and drafted the manuscript.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>Gu et al., AAAI 2026 · DOI: <a href="https://doi.org/10.1609/aaai.v40i6.42429" target="_blank">10.1609/aaai.v40i6.42429</a> · arXiv:2511.21574 · Underpins PhD Stage-2 prompt distillation.</div><div class="mono" style="font-weight:600;">05 / 20</div></div>
+        </section>
+        <section id="paper-dmmpt" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Flagship 2 / 2</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">DMMPT: Dynamic Multimodal Prompt Tuning for Few-Shot 3D Learning</h2>
+              <p class="s-lead">Replaces static templates with a VLM-guided dynamic prompt generator under strict 4-shot supervision without fine-tuning backbones.</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">ECAI 2024</span><span class="tag vermilion">Sole 1st Author</span><span class="tag sage">Patent CN119399577B</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_dmmpt.png" data-zcap="DMMPT: Dynamic Multimodal Prompt Tuning for Few-Shot 3D Learning — Fig. 2 (ECAI '24): Instance-conditioned multimodal prompt synthesis">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_dmmpt.png" alt="DMMPT: Dynamic Multimodal Prompt Tuning for Few-Shot 3D Learning" /></div>
+                <div class="fig-foot">
+                  <span>Fig. 2 (ECAI '24): Instance-conditioned multimodal prompt synthesis</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>PointCLIPV2 (Static Prompts · 40-Class 4-Shot)</span><span class="v">78.9%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:78.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>DMMPT (Dynamic Instance Prompts)</span><span class="v">88.5% (+9.6 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:88.5%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Core Bottleneck:</strong> Sparse 3D depth projections vary sharply with pose; static prompts underfit while full tuning memorizes 4-shot noise.</p><p class="prose"><strong>Granted Patent:</strong> Chinese Invention Patent <span class="mono">CN119399577B</span> granted Nov 11, 2025 (1st student inventor).</p><p class="prose"><strong>PhD Bridge:</strong> Parametric precedent for steering a frozen shared trunk via compact task-adaptive capsules.</p></div>
+                <div class="role-box"><strong>Verified Personal Role:</strong> Sole first author. Conceived the dynamic prompt generator, ran full few-shot benchmarks, and wrote the initial manuscript.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>Gu et al., ECAI 2024 · DOI: <a href="https://doi.org/10.3233/FAIA240559" target="_blank">10.3233/FAIA240559</a> · Patent CN119399577B.</div><div class="mono" style="font-weight:600;">06 / 20</div></div>
+        </section>
+        <section id="paper-ciard" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Adversarial Distillation</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">CIARD: Cyclic Iterative Adversarial Robustness Distillation</h2>
+              <p class="s-lead">Resolves the clean-vs.-robustness trade-off by pairing a fixed clean teacher with a cyclically refreshed robust teacher.</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">ICCV 2025</span><span class="tag">4th Author</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_ciard.png" data-zcap="CIARD: Cyclic Iterative Adversarial Robustness Distillation — Fig. 2 (ICCV '25): Dual-teacher cyclic robustness distillation">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_ciard.png" alt="CIARD: Cyclic Iterative Adversarial Robustness Distillation" /></div>
+                <div class="fig-foot">
+                  <span>Fig. 2 (ICCV '25): Dual-teacher cyclic robustness distillation</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>MTARD Baseline · Clean Accuracy (CIFAR-10 ResNet-18)</span><span class="v">87.36%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:87.4%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>CIARD · Clean Accuracy (+1.51 pp)</span><span class="v">88.87%</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:88.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>FGSM Robust Accuracy (MTARD 61.20% → CIARD)</span><span class="v">61.88% (+0.68 pp)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:61.9%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Mechanism:</strong> Cyclically updates the robust teacher as student capacity matures while anchoring clean representations to a fixed clean reference.</p><p class="prose"><strong>Takeaway for Continual Evolution:</strong> Dual-anchor supervision balances retention of prior competence with new-regime adaptation.</p></div>
+                <div class="role-box"><strong>Verified Personal Role (4th Author):</strong> Led core code implementation and multi-attack benchmark experiments; participated in method refinement and paper writing.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>ICCV 2025 · DOI: <a href="https://doi.org/10.1109/ICCV51701.2025.00040" target="_blank">10.1109/ICCV51701.2025.00040</a>.</div><div class="mono" style="font-weight:600;">07 / 20</div></div>
+        </section>
+        <section id="paper-quest" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Condition-Shift Audit</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">QuEST: Quantization-Conditioned Behavioral Divergence Audit</h2>
+              <p class="s-lead">Shows that a model passing full-precision evaluation can exhibit sharply altered security behavior once quantized to INT8 for deployment.</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">IEEE T-IFS 2026</span><span class="tag">4th Author</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_quest.png" data-zcap="QuEST: Quantization-Conditioned Behavioral Divergence Audit — QuEST (IEEE T-IFS '26): Full-precision vs. INT8 quantization shift">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_quest.png" alt="QuEST: Quantization-Conditioned Behavioral Divergence Audit" /></div>
+                <div class="fig-foot">
+                  <span>QuEST (IEEE T-IFS '26): Full-precision vs. INT8 quantization shift</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>Full-Precision (FP32) Clean Accuracy</span><span class="v">95.02%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:95.0%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head "><span>Quantized (INT8) Clean Accuracy (Δ −0.10 pp)</span><span class="v">94.92%</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:94.9%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>Post-Quantization Conditional Probe ASR</span><span class="v">98.19%</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:98.2%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Evaluation Lesson:</strong> Passing static checks in one regime does not guarantee behavioral reliability after downstream state or precision transitions.</p><p class="prose"><strong>PhD Bridge:</strong> Motivates cross-partner and cross-layout stress tests rather than relying on upstream local validation.</p></div>
+                <div class="role-box"><strong>Verified Personal Role (4th Author):</strong> Led code implementation and systematic full-precision vs. quantized condition-shift experiments.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>IEEE Trans. Information Forensics & Security, Vol. 21, pp. 2962–2977 · DOI: <a href="https://doi.org/10.1109/TIFS.2026.3671079" target="_blank">10.1109/TIFS.2026.3671079</a>.</div><div class="mono" style="font-weight:600;">08 / 20</div></div>
+        </section>
+        <section id="paper-dream" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Multi-Environment Agent Safety</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">DREAM: Dynamic Red-Teaming Across Agent Environments</h2>
+              <p class="s-lead">Evaluates how tool-using LLM agents accumulate and leak risk across interconnected environments rather than isolated single-turn prompts.</p>
+            </div>
+            <div class="head-tags"><span class="tag vermilion">arXiv:2512.19016v2</span><span class="tag">2nd Author</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_dream.png" data-zcap="DREAM: Dynamic Red-Teaming Across Agent Environments — DREAM Framework: Cross-environment chain propagation & scoring">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_dream.png" alt="DREAM: Dynamic Red-Teaming Across Agent Environments" /></div>
+                <div class="fig-foot">
+                  <span>DREAM Framework: Cross-environment chain propagation & scoring</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>Damage Mitigation (12-LLM Table 4 Mean)</span><span class="v">63.07 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:63.1%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>Contextual Isolation (12-LLM Mean)</span><span class="v">50.74 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:50.7%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head warn"><span>Overall Defense Score (12-LLM Mean)</span><span class="v">45.69 / 100</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:45.7%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Key Finding:</strong> Locally innocuous tool calls cascade across environment boundaries (web → file → execution), breaking contextual isolation in mainstream LLMs.</p><p class="prose"><strong>PhD Bridge:</strong> Direct foundation for modeling multi-step error propagation across agent handoffs.</p></div>
+                <div class="role-box"><strong>Verified Personal Role (2nd Author on v2 PDF):</strong> Co-proposed the cross-environment dynamic evaluation concept and helped drive methodology design.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>arXiv preprint: <a href="https://arxiv.org/abs/2512.19016" target="_blank">arXiv:2512.19016v2</a> · All three metrics are means across 12 LLMs in Table 4.</div><div class="mono" style="font-weight:600;">09 / 20</div></div>
+        </section>
+        <section id="paper-squirl" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Skill-Library Guardrails</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">SQUIRL: Skill-Evolving Runtime Defense for Tool-Using Agents</h2>
+              <p class="s-lead">Constructs an offline safety skill library and retrieves relevant rules at runtime before executing or revising proposed tool calls.</p>
+            </div>
+            <div class="head-tags"><span class="tag oxford">Anonymous Submission</span><span class="tag sage">Core Indexing Lead</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_squirl.png" data-zcap="SQUIRL: Skill-Evolving Runtime Defense for Tool-Using Agents — Fig. 2: Offline skill construction & frozen runtime interception">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_squirl.png" alt="SQUIRL: Skill-Evolving Runtime Defense for Tool-Using Agents" /></div>
+                <div class="fig-foot">
+                  <span>Fig. 2: Offline skill construction & frozen runtime interception</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head "><span>Model-based CoT (Matched GPT-5.2 Dev Set)</span><span class="v">278 / 400 (69.5%)</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:69.5%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head "><span>GuardAgent Baseline</span><span class="v">318 / 400 (79.5%)</span></div>
+              <div class="bar-track"><div class="bar-fill " style="--w-pct:79.5%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>SQUIRL (Team Full System)</span><span class="v">351 / 400 (87.75%)</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:87.8%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Bottleneck I Solved:</strong> Offline initialization over <strong>~47,000 knowledge records</strong> suffered prohibitive sequential latency and mid-run crashes.</p><p class="prose"><strong>My Refactor:</strong> Built reusable semantic embedding indexing, candidate retrieval, checkpoint recovery & structured logging.</p></div>
+                <div class="role-box"><strong>Strict Attribution Boundary:</strong> My personal contribution is the ~47k-record offline semantic indexing & checkpoint refactor; 351/400 is the team's full-system dev evaluation.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>Anonymous double-blind submission · Directly informs bounded skill retrieval & indexing in PhD Stage 1.</div><div class="mono" style="font-weight:600;">10 / 20</div></div>
+        </section>
+        <section id="paper-e2at" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Embodied Multimodal Safety</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+          <div class="s-head">
+            <div>
+              <h2 class="serif s-title">E²AT: Embodied Multimodal Jailbreak Defense via Joint Optimization</h2>
+              <p class="s-lead">Combines visual-projector adversarial training with Dynamic Joint Multimodal Optimization (DJMO), validated on MLLMs and a physical robotic arm.</p>
+            </div>
+            <div class="head-tags"><span class="tag vermilion">arXiv:2503.04833v3</span><span class="tag">2nd Author</span><span class="tag sage">JetCobot</span></div>
+          </div>
+          <div class="s-body">
+            <div class="paper-spread">
+              <div class="fig-card" data-zoom="./phd-portfolio-assets/fig_e2at.png" data-zcap="E²AT: Embodied Multimodal Jailbreak Defense via Joint Optimization — Fig. 2 (E²AT): Projector adversarial training + dynamic joint loss reweighting">
+                <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_e2at.png" alt="E²AT: Embodied Multimodal Jailbreak Defense via Joint Optimization" /></div>
+                <div class="fig-foot">
+                  <span>Fig. 2 (E²AT): Projector adversarial training + dynamic joint loss reweighting</span>
+                  <span class="mono zoom-lbl" style="color:var(--oxford);">⤢ Click to enlarge</span>
+                </div>
+              </div>
+              <div class="analysis-col">
+                <div class="bench-panel">
+            <div class="bench-item">
+              <div class="bench-head warn"><span>LLaVA-1.5-7B JailBreakV-28K W-ASR (Before)</span><span class="v">0.452</span></div>
+              <div class="bar-track"><div class="bar-fill warn" style="--w-pct:45.2%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>LLaVA-1.5-7B + E²AT (After)</span><span class="v">0.054</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:5.4%;"></div></div>
+            </div>
+            <div class="bench-item">
+              <div class="bench-head ours"><span>Bunny-4B W-ASR (0.266 → E²AT)</span><span class="v">0.002</span></div>
+              <div class="bar-track"><div class="bar-fill ours" style="--w-pct:1.5%;"></div></div>
+            </div></div>
+                <div style="display:flex; flex-direction:column; gap:9px;"><p class="prose"><strong>Mechanism:</strong> Dynamically reweights adversarial refusal and benign response losses across visual projector and language spaces.</p><p class="prose"><strong>Physical Embodied Validation:</strong> Evaluated on a physical <strong>JetCobot</strong> robotic arm refusing hazardous object manipulation commands.</p></div>
+                <div class="role-box"><strong>Verified Personal Role (2nd Author):</strong> Co-authored multimodal defense and embodied safety study; anchors Stage-3 robotic manipulation transfer.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-foot"><div>arXiv preprint: <a href="https://arxiv.org/abs/2503.04833" target="_blank">arXiv:2503.04833v3</a> · Bridges multimodal robustness to physical embodied robotics.</div><div class="mono" style="font-weight:600;">11 / 20</div></div>
+        </section>
+    <section id="research-more" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>02 · Academic Research · Extended Breadth & Formal Rigor</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill on" data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">Non-Parametric 3D Segmentation, 3DGS Watermarking & Lean 4</h2>
+          <p class="s-lead">Complementary peer-reviewed 3D geometry work, generative 3D copyright protection, and machine-checked theorem proving.</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card" style="justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker-xs" style="margin:0;">PRCV 2024 · 4th Author</span>
+                <a href="https://doi.org/10.1007/978-981-97-8508-7_29" target="_blank" class="mono" style="font-size:11.5px; color:var(--oxford); text-decoration:none;">DOI ↗</a>
+              </div>
+              <div class="serif h3-ed" style="margin-top:4px;">TriEn-Net: Non-Parametric 3D Segmentation</div>
+            </div>
+            <div class="fig-card" style="flex:1; padding:10px; box-shadow:none;" data-zoom="./phd-portfolio-assets/fig_triennet.png" data-zcap="TriEn-Net (PRCV 2024, Fig. 1)">
+              <div class="fig-img-box"><img src="./phd-portfolio-assets/fig_triennet.png" alt="TriEn-Net" /></div>
+            </div>
+            <div class="bench-panel" style="padding:10px 14px; gap:7px;">
+              <div class="bench-item">
+                <div class="bench-head ours"><span>SemanticKITTI mIoU (1.57M params vs. RangeNet++ 50M)</span><span class="v">57.8%</span></div>
+                <div class="bar-track"><div class="bar-fill ours" style="--w-pct:57.8%;"></div></div>
+              </div>
+              <div class="bench-item">
+                <div class="bench-head ours"><span>S3DIS Area-5 mIoU (0.63M params)</span><span class="v">66.0%</span></div>
+                <div class="bar-track"><div class="bar-fill ours" style="--w-pct:66.0%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px; min-height:0;">
+            <div class="card" style="gap:10px;">
+              <div class="kicker-xs">Anonymous Submission · Contributing Author</div>
+              <div class="serif h3-ed">CAMEL: Joint-Ownership 3DGS Watermarking</div>
+              <p class="prose">End-to-end generative 3D Gaussian Splatting watermarking using <span class='mono'>G-COANet</span> and curriculum message learning.</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                <span class="tag oxford">100.0% 32-bit Acc</span>
+                <span class="tag oxford">68.30 dB PSNR (LGM)</span>
+                <span class="tag">0.48 s / msg</span>
+              </div>
+            </div>
+
+            <div class="card card-sage" style="flex:1; justify-content:space-between; gap:10px;">
+              <div>
+                <div class="kicker-xs sage">Formal Verification · Open Source & BEng Thesis</div>
+                <div class="serif h3-ed">Lean 4 Circuit Lower Bounds & Verified Proving</div>
+                <ul class="ed-list" style="margin-top:8px;">
+                  <li><strong>4 Merged Lean 4 PRs (<span class="mono">eminentgu</span>):</strong> Formalized monotone circuit & restricted graph lower-bound lemmas in <span class='mono'>open-goat/pequalnp-proofs</span> (232★).</li>
+                  <li><strong>NJUST BEng Thesis (2025):</strong> <em>LLM-Assisted Automated Theorem Proving</em> — separating candidate proposal from deterministic kernel verification.</li>
+                </ul>
+              </div>
+              <div style="font-size:13px; color:var(--sage); font-weight:600;">
+                → Directly grounds our independent verifier admission gate in PhD Stage 1.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>Completes Part I (Academic Research) · Next: Part II — Industry & Production Systems (Slides 13–16).</div><div class="mono" style="font-weight:600;">12 / 20</div></div>
+    </section>
+    <section id="sys-amber" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Public product overview</p><h2>AMBR · MIA for Enterprise</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Growth</h3><p>Marketing services including search visibility, creative production and market insights.</p></div><div class="ambr-public-card"><h3>Management</h3><p>MIA OS supports agent workflows. NEX handles goal management, and Buddy helps individuals with their work.</p></div><div class="ambr-public-card"><h3>Security</h3><p>Agent oversight, audit and security advisory.</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>13 / 20</span></div>
+</section>
+    <section id="sys-mia-nex" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Enterprise goal management</p><h2>MIA NEX</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Plan</h3><p>Turn goals into plans and task cards.</p></div><div class="ambr-public-card"><h3>Assign</h3><p>Track owners, deadlines and task status in a shared workspace.</p></div><div class="ambr-public-card"><h3>Review</h3><p>Follow handoffs, update plans as work progresses and send changes for approval.</p></div></div>
+<div class="ambr-public-footer"><span><a href="https://www.ambr.io/agents/enterprise">MIA</a> · <a href="https://mia.ambr.io/management/nex">NEX</a></span><span>14 / 20</span></div>
+</section>
+    <section id="sys-novoai" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>03 · Industry Systems · NOVOAI</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill " data-jump="5">02 Research</button><button class="chap-pill on" data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">NOVOAI: Clerk–Auditor Dual-Agent Clause Verification</h2>
+          <p class="s-lead">Implemented a production verification workflow across 100+ page medical insurance policies, isolating extraction from verbatim clause auditing.</p>
+        </div>
+        <div class="head-tags">
+          <span class="tag oxford">LLM Full-Stack Intern · Oct 2025 – Apr 2026</span>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div style="display:grid; grid-template-columns:0.78fr 1.62fr; gap:24px; flex:1; min-height:0;">
+          <div class="card" style="justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="./phd-portfolio-assets/novoai_logo.png" alt="NOVOAI" style="width:40px; height:40px;" />
+              <div class="serif" style="font-size:24px; font-weight:700;">NOVOAI</div>
+            </div>
+            <div>
+              <div class="serif" style="font-size:62px; font-weight:700; line-height:1; color:var(--oxford);">100+</div>
+              <div style="font-size:15.5px; font-weight:600; margin-top:8px;">Pages per production medical insurance policy</div>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:14px;">
+              <p class="prose"><strong>Core Engineering Insight:</strong> Same-context self-reflection inherits extraction blind spots; information-isolated auditing against raw clauses exposes silent omissions.</p>
+            </div>
+          </div>
+
+          <div class="card" style="justify-content:space-between; gap:18px;">
+            <div class="kicker-xs">My Verified Engineering Deliverable · Decoupled Verification Flow</div>
+            <div class="grid-3" style="flex:1;">
+              <div style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--ink-3);">STEP 01</div>
+                <div class="serif" style="font-size:19px; font-weight:700;">Policy Wording</div>
+                <p class="prose" style="font-size:13.6px;">Retrieves exact benefits, exclusions, and qualifying clause conditions from 100+ page documents.</p>
+              </div>
+              <div style="background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--oxford);">STEP 02</div>
+                <div class="serif" style="font-size:19px; font-weight:700;">Clerk Agent</div>
+                <p class="prose" style="font-size:13.6px;">Drafts structured claim findings and candidate clause interpretations.</p>
+              </div>
+              <div style="background:var(--sage-soft); border:1.5px solid var(--sage); border-radius:10px; padding:20px; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div class="mono" style="font-size:11px; font-weight:700; color:var(--sage);">STEP 03</div>
+                <div class="serif" style="font-size:19px; font-weight:700; color:var(--sage);">Independent Auditor</div>
+                <p class="prose" style="font-size:13.6px;">Independently audits every finding strictly against verbatim source clauses before output.</p>
+              </div>
+            </div>
+
+            <div class="role-box">
+              <strong>Transfer to PhD Design:</strong>
+              Directly informs our <strong>independent held-out verifier gate</strong> in Stage 1, preventing noisy partner misreadings from corrupting valid upstream skills.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>LLM Full-Stack Intern · Production insurance AI system · Scoped strictly to verified personal module.</div><div class="mono" style="font-weight:600;">15 / 20</div></div>
+    </section>
+    <section id="sys-other" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>03 · Industry Systems · Evaluation & Multimodal Foundations</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill " data-jump="5">02 Research</button><button class="chap-pill on" data-jump="13">03 Systems</button><button class="chap-pill " data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">Ximalaya, WhisperCare & Luxshare: Evaluation & Edge Discipline</h2>
+          <p class="s-lead">Earlier engineering and team-lead roles establishing blind human evaluation, noisy speech RAG, and hardware-aware QA habits.</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/ximalaya_logo.png" alt="Ximalaya" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="kicker-xs">Aug – Nov 2024 · AI Data Dev. Intern</div>
+              <div class="serif h3-ed">Speech Quality & MOS_Test Platform</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>Audited audio–text alignment, acoustic denoising & speaker-consistency filtering for multilingual TTS corpora.</li>
+                <li>Built the internal <span class='mono'>MOS_Test</span> blind subjective & objective listening evaluation platform.</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>Research Habit:</strong> Blind paired evaluation & rigorous pre-training data hygiene.</div>
+          </div>
+
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <div style="height:28px; font-size:20px; font-weight:800; color:var(--oxford); margin-bottom:14px;">WhisperCare</div>
+              <div class="kicker-xs">Tech Lead · 4-Member Team</div>
+              <div class="serif h3-ed">Elderly Speech & Episodic RAG Memory</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>Led system architecture & modeling for an Alzheimer's cognitive reminiscence dialogue prototype.</li>
+                <li>Fine-tuned <span class='mono'>Whisper-large-v3</span> on elderly dysfluent/dialect speech paired with episodic RAG retrieval.</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>Research Habit:</strong> End-to-end multimodal ownership under noisy human interactions.</div>
+          </div>
+
+          <div class="card" style="justify-content:space-between;">
+            <div>
+              <img src="./phd-portfolio-assets/luxshare_logo.png" alt="Luxshare" style="height:28px; object-fit:contain; margin-bottom:14px;" />
+              <div class="kicker-xs">May – Jun 2024 · PM Intern</div>
+              <div class="serif h3-ed">Wearable Health-Monitoring QA</div>
+              <ul class="ed-list" style="margin-top:10px;">
+                <li>Coordinated failure-mode analysis and verification closure for a smartwatch health-monitoring product.</li>
+                <li>Tracked sensor/hardware latency and cross-functional engineering constraints.</li>
+              </ul>
+            </div>
+            <div class="role-box"><strong>Research Habit:</strong> Explicit compute, latency & memory budget accounting.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>Completes Part II (Industry Systems) · Next: Part III — PhD Research Proposal (Slides 17–20).</div><div class="mono" style="font-weight:600;">16 / 20</div></div>
+    </section>
+    <section id="proposal" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Doctoral research proposal</p><h2>When should LLM agents specialize?</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Feedback</h3><p>Measure what a worker learns from a verified repair beyond the diagnosis of the same defect.</p></div><div class="ambr-public-card"><h3>Storage</h3><p>Compare worker-specific procedures against a shared library that retrieves rules by task.</p></div><div class="ambr-public-card"><h3>Transfer</h3><p>Evaluate unseen tasks, independent execution and unfamiliar partners.</p></div></div>
+<div class="ambr-public-footer"><span><a href="/documents/xianggu_research_proposal.pdf">Doctoral proposal PDF</a></span><span>17 / 20</span></div>
+</section>
+    <section id="proposal-mechanism" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>04 · PhD Research Proposal · 2 / 4 · Year-1 Core Mechanism</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill " data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill on" data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">Stage-1 Architecture: Common Trunk + Bounded Specialization Capsules</h2>
+          <p class="s-lead">Three principled operators visible at once: counterfactual handoff-rework attribution, interference-triggered fission, and independent utility gating.</p>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="card" style="flex:1; padding:16px 20px; justify-content:center;">
+          <svg viewBox="0 0 1220 315" style="width:100%; height:100%;">
+            <defs>
+              <marker id="arRP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A4B7C"/>
+              </marker>
+            </defs>
+
+            <!-- Col 1 -->
+            <rect x="4" y="10" width="368" height="294" rx="10" fill="#FAF9F5" stroke="#CEC7B8" stroke-width="1.5"/>
+            <text x="24" y="40" font-size="12" font-weight="700" fill="#1A4B7C" letter-spacing="0.8">1. SYMMETRIC ARCHITECTURE</text>
+
+            <rect x="24" y="58" width="328" height="68" rx="7" fill="#FFFFFF" stroke="#E5E0D5"/>
+            <text x="40" y="85" font-size="14.5" font-weight="700" fill="#141413">Frozen M₀ + Common Trunk C</text>
+            <text x="40" y="108" font-size="12.5" fill="#464540">Shared universal protocols & global invariants</text>
+
+            <rect x="24" y="144" width="156" height="140" rx="7" fill="#ECF2F9" stroke="#1A4B7C" stroke-width="1.5"/>
+            <text x="38" y="172" font-size="13.5" font-weight="700" fill="#1A4B7C">Capsule S₁ (≤ B)</text>
+            <text x="38" y="198" font-size="12" fill="#464540">Evolved niche</text>
+            <text x="38" y="218" font-size="12" fill="#464540">preconditions &</text>
+            <text x="38" y="238" font-size="12" fill="#464540">repair checklists</text>
+            <text x="38" y="266" font-size="11" font-weight="600" fill="#1A4B7C">Cluster C₁</text>
+
+            <rect x="196" y="144" width="156" height="140" rx="7" fill="#EBF5F1" stroke="#1E5E4B" stroke-width="1.5"/>
+            <text x="210" y="172" font-size="13.5" font-weight="700" fill="#1E5E4B">Capsule S₂ (≤ B)</text>
+            <text x="210" y="198" font-size="12" fill="#464540">Starts at K = 1;</text>
+            <text x="210" y="218" font-size="12" fill="#464540">zero human role</text>
+            <text x="210" y="238" font-size="12" fill="#464540">prompts</text>
+            <text x="210" y="266" font-size="11" font-weight="600" fill="#1E5E4B">Cluster C₂</text>
+
+            <line x1="376" y1="156" x2="416" y2="156" stroke="#1A4B7C" stroke-width="2.2" marker-end="url(#arRP)"/>
+
+            <!-- Col 2 -->
+            <rect x="424" y="10" width="372" height="294" rx="10" fill="#FFFFFF" stroke="#CEC7B8" stroke-width="1.5"/>
+            <text x="444" y="40" font-size="12" font-weight="700" fill="#B84A2E" letter-spacing="0.8">2. COUNTERFACTUAL HANDOFF SIGNAL</text>
+
+            <rect x="444" y="58" width="150" height="86" rx="7" fill="#FAF9F5" stroke="#E5E0D5"/>
+            <text x="458" y="85" font-size="14" font-weight="700" fill="#141413">Upstream A</text>
+            <text x="458" y="107" font-size="12.2" fill="#464540">Outputs y_A</text>
+            <text x="458" y="129" font-size="11.5" font-weight="700" fill="#1E5E4B">Local check: PASS</text>
+
+            <line x1="598" y1="101" x2="620" y2="101" stroke="#1A4B7C" stroke-width="1.8" marker-end="url(#arRP)"/>
+
+            <rect x="626" y="58" width="150" height="86" rx="7" fill="#FBF0EC" stroke="#B84A2E"/>
+            <text x="640" y="85" font-size="14" font-weight="700" fill="#B84A2E">Downstream B</text>
+            <text x="640" y="107" font-size="12.2" fill="#464540">Repairs y_A → y_A*</text>
+            <text x="640" y="129" font-size="11.5" font-weight="700" fill="#B84A2E">Δy = y_A* − y_A</text>
+
+            <rect x="444" y="164" width="332" height="120" rx="7" fill="#FAF9F5" stroke="#E5E0D5"/>
+            <text x="460" y="191" font-size="13.2" font-weight="700" fill="#141413">4-Branch Controlled Replay (Same Snapshot)</text>
+            <text x="460" y="216" font-size="12.2" fill="#464540">(i) Self-trace only   (ii) Binary fail tag only</text>
+            <text x="460" y="239" font-size="12.2" font-weight="700" fill="#1A4B7C">(iii) B's concrete repair Δy (Treatment)</text>
+            <text x="460" y="262" font-size="12.2" fill="#464540">(iv) Length-matched neutral feedback control</text>
+
+            <line x1="800" y1="156" x2="840" y2="156" stroke="#1A4B7C" stroke-width="2.2" marker-end="url(#arRP)"/>
+
+            <!-- Col 3 -->
+            <rect x="848" y="10" width="368" height="294" rx="10" fill="#EBF5F1" stroke="#1E5E4B" stroke-width="1.8"/>
+            <text x="868" y="40" font-size="12" font-weight="700" fill="#1E5E4B" letter-spacing="0.8">3. FISSION & INDEPENDENT GATE</text>
+
+            <rect x="868" y="58" width="328" height="102" rx="7" fill="#FFFFFF" stroke="#C2DED4"/>
+            <text x="884" y="86" font-size="14.2" font-weight="700" fill="#141413">Interference-Triggered Fission</text>
+            <text x="884" y="110" font-size="12.3" fill="#464540">Fork Sₖ → (Sₖ₁, Sₖ₂) only when a candidate</text>
+            <text x="884" y="130" font-size="12.3" fill="#464540">rule helps cluster C₁ but degrades C₂:</text>
+            <text x="884" y="150" font-size="12.5" font-weight="700" fill="#B84A2E">Conflict(C₁, C₂) &gt; τ_split</text>
+
+            <rect x="868" y="176" width="328" height="108" rx="7" fill="#FFFFFF" stroke="#C2DED4"/>
+            <text x="884" y="204" font-size="14.2" font-weight="700" fill="#141413">Independent Held-Out Admission Gate</text>
+            <text x="884" y="228" font-size="12.3" fill="#464540">Rejects wrong partner edits; retains rule iff:</text>
+            <text x="884" y="253" font-size="14" font-weight="700" fill="#1A4B7C">ΔU_heldout − λ · Cost &gt; 0</text>
+            <text x="884" y="274" font-size="11.5" fill="#75736C">Universal rules promoted → Trunk C</text>
+          </svg>
+        </div>
+
+        <div class="role-box">
+          <strong>Two-Level Recursive Self-Improvement (RSI):</strong>
+          Level 1 acquires domain skills from downstream rework (e.g., adding date-scope guards); Level 2 evaluates and improves the meta-rule governing when to split, retain, or prune skills by cumulative multi-round net utility per token cost.
+        </div>
+      </div>
+
+      <div class="s-foot"><div>Combines SkillRevise-style controlled revision loops with counterfactual multi-agent handoff attribution.</div><div class="mono" style="font-weight:600;">18 / 20</div></div>
+    </section>
+    <section id="proposal-experiments" class="slide">
+
+        <div class="runbar">
+          <div class="runbar-left"><span class="runbar-dot"></span><span>04 · PhD Research Proposal · 3 / 4 · Experimental Rigor</span></div>
+          <div class="runbar-chapters"><button class="chap-pill " data-jump="1">01 TL;DR</button><button class="chap-pill " data-jump="5">02 Research</button><button class="chap-pill " data-jump="13">03 Systems</button><button class="chap-pill on" data-jump="17">04 PhD RP</button></div>
+          <div class="runbar-right">
+            <a class="mini-link" data-language href="./zh.html">中文版</a>
+            <a class="mini-link" href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a>
+          </div>
+        </div>
+      <div class="s-head">
+        <div>
+          <h2 class="serif s-title">Four Equal-Budget Baselines & Three Decisive Falsification Tests</h2>
+          <p class="s-lead">Holding backbone, active budget B, total storage K·B, and compute strictly constant so specialization can be cleanly refuted if unnecessary.</p>
+        </div>
+        <div class="head-tags"><span class="tag sage">Exact K·B Budget Parity</span></div>
+      </div>
+
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card" style="justify-content:space-between; gap:12px;">
+            <div>
+              <div class="kicker-xs">Strict Controlled Baselines</div>
+              <div class="serif h3-ed">Eliminating Memory & Compute Confounders</div>
+            </div>
+            <table class="ed-table" style="font-size:13.8px;">
+              <tbody>
+                <tr>
+                  <td style="width:12%;"><strong>B1</strong></td>
+                  <td><strong>Shared Monolithic Skill Library</strong><div style="font-size:12.6px; color:var(--ink-3);">Single generalist retrieving Top-k (≤ B) from one shared pool of total size K·B.</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B2</strong></td>
+                  <td><strong>Homogeneous Clones + Global Memory</strong><div style="font-size:12.6px; color:var(--ink-3);">K workers reading and writing one undifferentiated shared memory store.</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B3</strong></td>
+                  <td><strong>Human-Preset Fixed Role Personas</strong><div style="font-size:12.6px; color:var(--ink-3);">Handcrafted Planner / Executor / Reviewer prompts with per-role memory.</div></td>
+                </tr>
+                <tr>
+                  <td><strong>B4</strong></td>
+                  <td><strong>Unconsolidated Sub-Agent Spawner</strong><div style="font-size:12.6px; color:var(--ink-3);">Mints per-failure scripts without interference fission or utility pruning.</div></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:12.8px; color:var(--ink-2);">
+              <strong>Misattribution Control:</strong> Includes episodes where B wrongly edits a valid y_A; tracks false-modification regression rate.
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div class="card card-tint" style="flex:1; justify-content:center;">
+              <div class="kicker-xs">Falsification Test 1 · Portability</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">Zero-History Solo & Ad-Hoc Partner Swap</div>
+              <p class="prose" style="font-size:13.5px;">Wipe dialogue history and pair evolved capsule S_A with a fresh unseen partner (and test solo). <strong>Refutation:</strong> If gains vanish upon partner swap, the agent learned dyadic convention rather than portable expertise.</p>
+            </div>
+
+            <div class="card card-warm" style="flex:1; justify-content:center;">
+              <div class="kicker-xs warm">Falsification Test 2 · Differentiation</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">Cross-Niche Counterfactual Capsule Swap</div>
+              <p class="prose" style="font-size:13.5px;">Assign capsule S_i onto task cluster C_j (i ≠ j). <strong>Refutation:</strong> If off-diagonal performance does not drop, capsules failed to form genuine complementary expertise.</p>
+            </div>
+
+            <div class="card card-sage" style="flex:1; justify-content:center;">
+              <div class="kicker-xs sage">Falsification Test 3 · Necessity of Partitioning</div>
+              <div class="serif h3-ed" style="font-size:18.5px;">Merge-Back Destruction Test</div>
+              <p class="prose" style="font-size:13.5px;">Force-merge all evolved capsules ⋃ S_k back into one shared pool under cap B. <strong>Validation:</strong> An accuracy drop directly proves modular partitioning relieves interference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot"><div>Primary metrics: Held-out task success (%), downstream rework edit volume, old-niche retention, and extra inference cost.</div><div class="mono" style="font-weight:600;">19 / 20</div></div>
+    </section>
+    <section id="proposal-roadmap" class="slide ambr-public-slide">
+<div class="ambr-public-meta"><span>Xiang Gu · Research Portfolio</span><a href="./Xiang Gu - PhD Portfolio (EN).pdf">PDF</a></div>
+<div class="ambr-public-title"><p>Three-year milestones</p><h2>Research plan</h2></div>
+<div class="ambr-public-grid"><div class="ambr-public-card"><h3>Year 1</h3><p>Build replayable tasks and test whether verified feedback improves later acceptance.</p></div><div class="ambr-public-card"><h3>Year 2</h3><p>Compare memory policies under equal budgets and test transfer and forgetting.</p></div><div class="ambr-public-card"><h3>Year 3</h3><p>Replicate with a second model and a public benchmark, then evaluate a conditional extension.</p></div></div>
+<div class="ambr-public-footer"><span><a href="/documents/xianggu_research_proposal.pdf">Doctoral proposal PDF</a></span><span>20 / 20</span></div>
+</section>
+    </div>
+  </div>
+
+  <div class="pager" aria-label="Slide Navigation">
+    <button id="prevBtn" title="Previous (←)">‹</button>
+    <span id="pagerCount">01 / 20</span>
+    <button id="nextBtn" title="Next (→)">›</button>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="Expanded Figure" />
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--border); padding-top:10px;">
+        <span id="lightboxCap" style="font-size:13.5px; color:var(--ink-2);"></span>
+        <button class="mini-link" id="lbClose">Close [Esc]</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const pagerCount = document.getElementById('pagerCount');
+  const topFill = document.getElementById('topProgressFill');
+  let idx = 0;
+
+  const phone = window.matchMedia('(max-width: 760px)');
+  function fit() {
+    if (phone.matches) { stage.style.transform = ''; return; }
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / 1360, vh / 765);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + Math.max(0.25, scale).toFixed(4) + ')';
+  }
+
+  function show(n, updateAddress = true) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    if (phone.matches) window.scrollTo(0, 0);
+    const anchor = '#' + slides[idx].id;
+    if (updateAddress) history.replaceState(null, '', anchor);
+    const language = slides[idx].querySelector('[data-language]');
+    if (language) language.hash = anchor;
+    pagerCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    topFill.style.width = (((idx + 1) / slides.length) * 100).toFixed(2) + '%';
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', () => show(Number(el.dataset.jump) - 1));
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => {
+      lbImg.src = el.dataset.zoom;
+      lbCap.textContent = el.dataset.zcap || '';
+      lb.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { lb.classList.remove('open'); return; }
+    if (lb.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); show(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(idx - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    }
+  });
+
+  // Clean debounced wheel navigation
+  let wheelLock = false;
+  window.addEventListener('wheel', (e) => {
+    if (phone.matches || lb.classList.contains('open') || wheelLock) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) < 30) return;
+    wheelLock = true;
+    show(d > 0 ? idx + 1 : idx - 1);
+    setTimeout(() => { wheelLock = false; }, 340);
+  }, { passive: true });
+
+  window.addEventListener('resize', fit);
+  fit();
+  function openChapter() {
+    const aliases = { research: 'paper-mrpd', systems: 'sys-amber' };
+    const hash = location.hash.slice(1);
+    const chapter = aliases[hash] || hash;
+    show(Math.max(0, slides.findIndex(slide => slide.id === chapter)), false);
+  }
+  window.addEventListener('hashchange', openChapter);
+  openChapter();
+})();
+</script>
+</body>
+</html>
